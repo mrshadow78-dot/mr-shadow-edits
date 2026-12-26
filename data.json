@@ -1,0 +1,10 @@
+{
+  "logo": "logo.png",
+  "gallery": [
+    {
+      "title": "Wedding Reel Edit",
+      "description": "Cinematic color grading & beat sync",
+      "image": "sample1.jpg"
+    }
+  ]
+}
