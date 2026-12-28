@@ -67,7 +67,64 @@
       --ambient-opacity: 1;
       --hero-scale: 1;
       --hero-tracking: 0.05em;
-    }
+    } /* Global Reset - Glitch & Overflow Fix */
+* {
+  box-sizing: border-box;
+  max-width: 100%;
+}
+
+html, body {
+  width: 100%;
+  overflow-x: hidden; /* Sideways scroll வராமல் தடுக்கும் */
+  margin: 0;
+  padding: 0;
+}
+
+img, video, iframe {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Gallery Grid - Desktop & Mobile Auto-Adjust */
+#gallery-container, .portfolio-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 16px;
+  padding: 16px;
+  width: 100%;
+}
+
+/* Mobile Screen Fixes (Phone size: 768px-ku kizhe) */
+@media (max-width: 768px) {
+  body {
+    font-size: 14px;
+  }
+
+  #gallery-container, .portfolio-grid {
+    grid-template-columns: 1fr; /* Mobile-la oru line-ku oru card clean-ah varum */
+    gap: 14px;
+    padding: 12px;
+  }
+
+  .portfolio-card {
+    width: 100%;
+    padding: 10px;
+  }
+
+  /* Admin Panel / Inputs mobile-la easy-ah click panna */
+  #admin-panel {
+    width: 95% !important;
+    margin: 10px auto;
+    padding: 12px;
+  }
+
+  input, button, select, textarea {
+    width: 100% !important;
+    font-size: 16px !important; /* Mobile-la auto-zoom glitch varaama thadukkum */
+    box-sizing: border-box;
+  }
+}
 
     html, body {
       background-color: var(--obsidian);
