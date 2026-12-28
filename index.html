@@ -11815,5 +11815,2336 @@ img, video, iframe {
       }, 9500);
     });
   </script>
+<!-- ========================================================================
+     MS CREATION | LIVE GITHUB SYNC + CTRL+M + BG VIDEO + GIFT SHOP + 5 INTROS
+     Paste this entire block right before </body> in your full index.html
+     ======================================================================== -->
+
+<style id="msLiveUpgradeStyles">
+  /* Background Video Studio Layer (Sits behind Lively Canvas & Main Shell) */
+  #msBgVideoWrap {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
+    pointer-events: none;
+    background: #050508;
+    display: none;
+  }
+  #msBgVideoWrap.ms-bgv-on { display: block; }
+  #msBgVideo {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.45;
+    transition: opacity 0.35s ease, filter 0.35s ease;
+  }
+  #msBgVideoScrim {
+    position: absolute;
+    inset: 0;
+    background: rgba(5, 6, 10, 0.55);
+    transition: background 0.35s ease;
+  }
+
+  /* Floating Ctrl+M Trigger Button (Bottom-Right — no clash with left key btn) */
+  #msCtrlMBtn {
+    position: fixed;
+    right: 16px;
+    bottom: 16px;
+    z-index: 46;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 9px 13px;
+    border-radius: 14px;
+    background: linear-gradient(145deg, rgba(16, 29, 56, 0.88), rgba(8, 10, 16, 0.92));
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid rgb(var(--gold-rgb, 226 180 59) / 0.42);
+    color: rgb(var(--gold-rgb, 226 180 59));
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.6);
+    cursor: pointer;
+    opacity: 0.78;
+    transition: all 0.24s ease;
+  }
+  #msCtrlMBtn:hover {
+    opacity: 1;
+    transform: translateY(-2px);
+    border-color: rgb(var(--crimson-rgb, 217 30 54));
+    color: #fff;
+    background: linear-gradient(135deg, rgb(var(--crimson-rgb, 217 30 54)), rgb(var(--navy-rgb, 16 29 56)));
+  }
+
+  /* Admin Modal Backdrop & Drawer */
+  #msAdminOverlay {
+    position: fixed;
+    inset: 0;
+    z-index: 9500;
+    background: rgba(3, 4, 8, 0.76);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 12px;
+  }
+  #msAdminOverlay.ms-open { display: flex; }
+
+  #msAdminPanel {
+    width: min(980px, 100%);
+    height: min(88vh, 820px);
+    background: linear-gradient(160deg, rgba(10, 14, 24, 0.98), rgba(6, 7, 11, 0.99));
+    border: 1px solid rgb(var(--gold-rgb, 226 180 59) / 0.45);
+    border-radius: 24px;
+    box-shadow: 0 30px 90px rgba(0, 0, 0, 0.9), 0 0 40px rgb(var(--crimson-rgb, 217 30 54) / 0.14);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    color: #F5F7FA;
+    font-family: var(--font-body, 'Inter'), system-ui, sans-serif;
+  }
+  @media (max-width: 768px) {
+    #msAdminOverlay { padding: 0; align-items: flex-end; }
+    #msAdminPanel {
+      width: 100%;
+      height: 92vh;
+      border-radius: 22px 22px 0 0;
+      border-left: none;
+      border-right: none;
+      border-bottom: none;
+    }
+  }
+
+  .ms-admin-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 14px 18px;
+    border-bottom: 1px solid rgb(var(--gold-rgb, 226 180 59) / 0.22);
+    background: rgba(16, 29, 56, 0.52);
+    flex-wrap: wrap;
+  }
+  .ms-tabs-bar {
+    display: flex;
+    gap: 6px;
+    padding: 10px 14px;
+    overflow-x: auto;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    background: rgba(6, 8, 14, 0.72);
+    flex-shrink: 0;
+    scrollbar-width: none;
+  }
+  .ms-tabs-bar::-webkit-scrollbar { display: none; }
+  .ms-tab-btn {
+    white-space: nowrap;
+    padding: 8px 13px;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: 700;
+    color: #A6B3C9;
+    background: rgba(16, 29, 56, 0.45);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    cursor: pointer;
+    transition: all 0.2s ease;
+    width: auto !important;
+  }
+  .ms-tab-btn:hover { color: #fff; border-color: rgb(var(--gold-rgb, 226 180 59) / 0.45); }
+  .ms-tab-btn.ms-tab-active {
+    color: #fff;
+    background: linear-gradient(135deg, rgb(var(--crimson-rgb, 217 30 54)), rgba(165, 17, 37, 0.92));
+    border-color: rgb(var(--gold-rgb, 226 180 59) / 0.7);
+    box-shadow: 0 6px 18px rgb(var(--crimson-rgb, 217 30 54) / 0.35);
+  }
+
+  .ms-admin-body {
+    flex: 1;
+    overflow-y: auto;
+    padding: 16px 18px 28px;
+    -webkit-overflow-scrolling: touch;
+  }
+  .ms-pane { display: none; }
+  .ms-pane.ms-pane-active { display: block; }
+
+  .ms-card {
+    background: rgba(16, 29, 56, 0.34);
+    border: 1px solid rgb(var(--gold-rgb, 226 180 59) / 0.2);
+    border-radius: 18px;
+    padding: 14px;
+    margin-bottom: 14px;
+  }
+  .ms-grid-2 {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .ms-grid-3 {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+  }
+  @media (max-width: 720px) {
+    .ms-grid-2, .ms-grid-3 { grid-template-columns: 1fr; }
+  }
+
+  .ms-label {
+    display: block;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: rgb(var(--gold-rgb, 226 180 59));
+    margin-bottom: 5px;
+  }
+  .ms-input, .ms-select, .ms-textarea {
+    width: 100% !important;
+    background: rgba(5, 7, 13, 0.88);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 12px;
+    color: #F5F7FA;
+    padding: 9px 11px;
+    font-size: 13px !important;
+    outline: none;
+    transition: border-color 0.2s ease;
+  }
+  .ms-input:focus, .ms-select:focus, .ms-textarea:focus {
+    border-color: rgb(var(--gold-rgb, 226 180 59));
+  }
+  .ms-color {
+    width: 100% !important;
+    height: 38px;
+    padding: 3px;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    background: #080A10;
+    cursor: pointer;
+  }
+
+  .ms-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 9px 14px;
+    border-radius: 12px;
+    font-size: 12px !important;
+    font-weight: 800;
+    cursor: pointer;
+    border: 1px solid transparent;
+    transition: all 0.2s ease;
+    width: auto !important;
+    white-space: nowrap;
+  }
+  .ms-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+  .ms-btn-crimson {
+    background: linear-gradient(135deg, rgb(var(--crimson-rgb, 217 30 54)), #9E1124);
+    color: #fff;
+    box-shadow: 0 8px 20px rgb(var(--crimson-rgb, 217 30 54) / 0.34);
+  }
+  .ms-btn-gold {
+    background: linear-gradient(135deg, #F6DA84, rgb(var(--gold-rgb, 226 180 59)));
+    color: #090A0F;
+  }
+  .ms-btn-ghost {
+    background: rgba(16, 29, 56, 0.65);
+    color: #F5F7FA;
+    border-color: rgba(255, 255, 255, 0.16);
+  }
+  .ms-btn-ghost:hover { border-color: rgb(var(--gold-rgb, 226 180 59)); }
+  .ms-btn-danger {
+    background: rgba(217, 30, 54, 0.18);
+    color: #FF8FA0;
+    border-color: rgba(217, 30, 54, 0.45);
+  }
+
+  /* Toggle Row */
+  .ms-switch-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 10px 12px;
+    border-radius: 13px;
+    background: rgba(5, 7, 13, 0.62);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+  }
+  .ms-toggle {
+    position: relative;
+    width: 44px !important;
+    min-width: 44px;
+    height: 24px;
+    border-radius: 999px;
+    background: rgba(30, 41, 64, 0.95);
+    border: 1px solid rgb(var(--gold-rgb, 226 180 59) / 0.35);
+    cursor: pointer;
+    padding: 0;
+    flex-shrink: 0;
+    transition: background 0.22s ease;
+  }
+  .ms-toggle::after {
+    content: '';
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    width: 16px;
+    height: 16px;
+    border-radius: 999px;
+    background: #CBD5E1;
+    transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .ms-toggle[aria-checked="true"] {
+    background: linear-gradient(135deg, rgb(var(--crimson-rgb, 217 30 54)), #B8142C);
+    border-color: rgb(var(--gold-rgb, 226 180 59));
+  }
+  .ms-toggle[aria-checked="true"]::after {
+    transform: translateX(20px);
+    background: #FFFDF5;
+  }
+
+  /* 5 Intro Choice Cards */
+  .ms-intro-choice {
+    position: relative;
+    border-radius: 15px;
+    padding: 12px;
+    border: 1.5px solid rgba(255, 255, 255, 0.12);
+    background: rgba(5, 7, 13, 0.72);
+    cursor: pointer;
+    text-align: left;
+    transition: all 0.22s ease;
+    width: 100% !important;
+  }
+  .ms-intro-choice:hover { border-color: rgb(var(--gold-rgb, 226 180 59) / 0.55); transform: translateY(-2px); }
+  .ms-intro-choice.ms-selected {
+    border-color: rgb(var(--gold-rgb, 226 180 59));
+    box-shadow: 0 0 22px rgb(var(--gold-rgb, 226 180 59) / 0.22);
+    background: rgba(16, 29, 56, 0.56);
+  }
+  .ms-intro-swatch {
+    height: 44px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 900;
+    font-size: 16px;
+    letter-spacing: 0.12em;
+    margin-bottom: 8px;
+  }
+
+  /* ==============================================================
+     5 DISTINCT LOCKED 3D INTRO STYLES ON EXISTING #cinemaIntro
+     ============================================================== */
+  /* 1. Classic Royal Gold & Crimson 3D */
+  #cinemaIntro.ms-intro-1 .intro-backdrop {
+    background:
+      radial-gradient(circle at 50% 48%, rgba(217, 30, 54, 0.30) 0%, rgba(16, 29, 56, 0.54) 36%, rgba(5, 5, 8, 0.98) 72%),
+      radial-gradient(circle at 50% 50%, rgba(226, 180, 59, 0.18) 0%, transparent 52%) !important;
+  }
+  #cinemaIntro.ms-intro-1 .letter-3d {
+    font-family: 'Montserrat', 'Outfit', sans-serif !important;
+    color: #B07E14 !important;
+    text-shadow: 0 1px 0 #D4A12A, 0 2px 0 #B88418, 0 3px 0 #996A0F, 0 4px 0 #7C5209, 0 6px 0 #422704, 0 10px 20px #000, 0 0 30px rgba(226,180,59,.6), 0 0 54px rgba(217,30,54,.4) !important;
+  }
+  #cinemaIntro.ms-intro-1 .letter-3d::before {
+    background: linear-gradient(180deg, #FFFCEB 0%, #F9DF8B 28%, #E2B43B 54%, #B57E14 78%, #FFE99E 100%) !important;
+    -webkit-background-clip: text !important; background-clip: text !important; -webkit-text-fill-color: transparent !important;
+  }
+
+  /* 2. Frost Crystal Mint */
+  #cinemaIntro.ms-intro-2 .intro-backdrop {
+    background:
+      radial-gradient(circle at 50% 48%, rgba(20, 184, 166, 0.34) 0%, rgba(13, 31, 52, 0.62) 38%, rgba(4, 7, 12, 0.98) 74%),
+      radial-gradient(circle at 50% 50%, rgba(167, 255, 240, 0.24) 0%, transparent 52%) !important;
+  }
+  #cinemaIntro.ms-intro-2 .letter-3d {
+    font-family: 'Cinzel', 'Montserrat', serif !important;
+    color: #0F766E !important;
+    text-shadow: 0 1px 0 #2DD4BF, 0 2px 0 #14B8A6, 0 3px 0 #0D9488, 0 5px 0 #115E59, 0 10px 22px #000, 0 0 34px rgba(167,255,240,.72), 0 0 60px rgba(20,184,166,.5) !important;
+  }
+  #cinemaIntro.ms-intro-2 .letter-3d::before {
+    background: linear-gradient(180deg, #FFFFFF 0%, #D6FFF7 32%, #7FFFD4 58%, #14B8A6 84%, #E6FFFA 100%) !important;
+    -webkit-background-clip: text !important; background-clip: text !important; -webkit-text-fill-color: transparent !important;
+  }
+  #cinemaIntro.ms-intro-2 .intro-flare {
+    background: linear-gradient(90deg, transparent 0%, rgba(20,184,166,.85) 22%, #fff 50%, rgba(167,255,240,.95) 78%, transparent 100%) !important;
+    box-shadow: 0 0 30px 7px rgba(167,255,240,.72) !important;
+  }
+
+  /* 3. Molten Solar Ember */
+  #cinemaIntro.ms-intro-3 .intro-backdrop {
+    background:
+      radial-gradient(circle at 50% 48%, rgba(255, 77, 38, 0.36) 0%, rgba(36, 19, 9, 0.62) 38%, rgba(8, 5, 4, 0.98) 74%),
+      radial-gradient(circle at 50% 50%, rgba(255, 183, 3, 0.25) 0%, transparent 52%) !important;
+  }
+  #cinemaIntro.ms-intro-3 .letter-3d {
+    font-family: 'Bebas Neue', 'Oswald', sans-serif !important;
+    letter-spacing: 0.08em !important;
+    color: #C2410C !important;
+    text-shadow: 0 1px 0 #F97316, 0 2px 0 #EA580C, 0 4px 0 #9A3412, 0 6px 0 #5C1F0C, 0 11px 22px #000, 0 0 36px rgba(255,183,3,.75), 0 0 64px rgba(255,77,38,.5) !important;
+  }
+  #cinemaIntro.ms-intro-3 .letter-3d::before {
+    background: linear-gradient(180deg, #FFFCEB 0%, #FFE066 30%, #FFB703 58%, #FB5607 84%, #FFD166 100%) !important;
+    -webkit-background-clip: text !important; background-clip: text !important; -webkit-text-fill-color: transparent !important;
+  }
+
+  /* 4. Cyber Neon Glitch */
+  #cinemaIntro.ms-intro-4 .intro-backdrop {
+    background:
+      radial-gradient(circle at 50% 48%, rgba(0, 194, 255, 0.34) 0%, rgba(12, 30, 54, 0.65) 38%, rgba(4, 7, 13, 0.98) 74%),
+      radial-gradient(circle at 50% 50%, rgba(255, 30, 110, 0.2) 0%, transparent 54%) !important;
+  }
+  #cinemaIntro.ms-intro-4 .letter-3d {
+    font-family: 'Orbitron', 'Rajdhani', sans-serif !important;
+    color: #0369A1 !important;
+    text-shadow: -2.5px 0 0 rgba(255,30,110,.82), 2.5px 0 0 rgba(0,240,255,.82), 0 2px 0 #0284C7, 0 4px 0 #075985, 0 6px 0 #082F49, 0 11px 22px #000, 0 0 34px rgba(0,194,255,.78) !important;
+  }
+  #cinemaIntro.ms-intro-4 .letter-3d::before {
+    background: linear-gradient(180deg, #F0FDFF 0%, #72EFDD 32%, #00C2FF 62%, #0284C7 86%, #BAE6FD 100%) !important;
+    -webkit-background-clip: text !important; background-clip: text !important; -webkit-text-fill-color: transparent !important;
+  }
+  #cinemaIntro.ms-intro-4.phase-expand .sk-title-row {
+    animation: msNeonGlitch 0.45s steps(3, end) 2 !important;
+  }
+  @keyframes msNeonGlitch {
+    0%, 100% { transform: translateZ(0) skewX(0deg); }
+    33% { transform: translateZ(14px) skewX(-5deg) translateX(-4px); }
+    66% { transform: translateZ(8px) skewX(4deg) translateX(4px); }
+  }
+
+  /* 5. Royal Copper Velvet */
+  #cinemaIntro.ms-intro-5 .intro-backdrop {
+    background:
+      radial-gradient(circle at 50% 48%, rgba(232, 93, 4, 0.32) 0%, rgba(38, 18, 24, 0.65) 38%, rgba(9, 5, 6, 0.98) 74%),
+      radial-gradient(circle at 50% 50%, rgba(244, 201, 93, 0.24) 0%, transparent 52%) !important;
+  }
+  #cinemaIntro.ms-intro-5 .letter-3d {
+    font-family: 'Playfair Display', 'Cinzel', serif !important;
+    color: #9A3412 !important;
+    text-shadow: 0 1px 0 #D97706, 0 2px 0 #B45309, 0 4px 0 #78350F, 0 6px 0 #3E1A07, 0 11px 22px #000, 0 0 34px rgba(244,201,93,.68) !important;
+  }
+  #cinemaIntro.ms-intro-5 .letter-3d::before {
+    background: linear-gradient(180deg, #FFFDF5 0%, #FDE68A 30%, #F4C95D 56%, #E85D04 86%, #FCD34D 100%) !important;
+    -webkit-background-clip: text !important; background-clip: text !important; -webkit-text-fill-color: transparent !important;
+  }
+
+  /* Gift Shop Public Section */
+  #msGiftShopSection { display: none; padding: 64px 16px; }
+  #msGiftShopSection.ms-shop-on { display: block; }
+  .ms-shop-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 20px;
+  }
+  .ms-shop-card {
+    background: linear-gradient(155deg, rgb(var(--navy-rgb, 16 29 56) / 0.72), rgb(var(--obsidian-rgb, 10 10 13) / 0.92));
+    border: 1px solid rgb(var(--gold-rgb, 226 180 59) / 0.24);
+    border-radius: var(--card-radius, 22px);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    backdrop-filter: blur(var(--glass-blur, 18px));
+  }
+  .ms-shop-card:hover {
+    transform: translateY(-4px);
+    border-color: rgb(var(--gold-rgb, 226 180 59) / 0.58);
+    box-shadow: 0 22px 46px rgba(0, 0, 0, 0.7);
+  }
+  .ms-shop-img-box {
+    position: relative;
+    aspect-ratio: 4 / 3;
+    background: #06080E;
+    overflow: hidden;
+  }
+  .ms-shop-img-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.45s ease;
+  }
+  .ms-shop-card:hover .ms-shop-img-box img { transform: scale(1.06); }
+
+  /* Floating Gift Bag Drawer */
+  #msCartDrawer {
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: min(390px, 100vw);
+    z-index: 9400;
+    background: rgba(7, 10, 18, 0.97);
+    backdrop-filter: blur(20px);
+    border-left: 1px solid rgb(var(--gold-rgb, 226 180 59) / 0.42);
+    transform: translateX(105%);
+    transition: transform 0.32s cubic-bezier(0.16, 1, 0.3, 1);
+    display: flex;
+    flex-direction: column;
+    padding: 18px;
+    color: #F5F7FA;
+  }
+  #msCartDrawer.ms-cart-open { transform: translateX(0); }
+
+  /* Media Lightbox Modal */
+  #msMediaLightbox {
+    position: fixed;
+    inset: 0;
+    z-index: 9600;
+    background: rgba(2, 3, 6, 0.92);
+    backdrop-filter: blur(10px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 18px;
+  }
+  #msMediaLightbox.ms-lb-open { display: flex; }
+
+  /* Toast */
+  #msToast {
+    position: fixed;
+    left: 50%;
+    bottom: 24px;
+    transform: translateX(-50%) translateY(90px);
+    z-index: 99999;
+    padding: 11px 18px;
+    border-radius: 14px;
+    background: rgba(10, 15, 28, 0.96);
+    border: 1px solid rgb(var(--gold-rgb, 226 180 59) / 0.55);
+    color: #fff;
+    font-size: 13px;
+    font-weight: 700;
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.78);
+    opacity: 0;
+    transition: all 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+    max-width: min(92vw, 520px);
+    text-align: center;
+    pointer-events: none;
+  }
+  #msToast.ms-toast-show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+  .ms-mono-log {
+    background: #04060A;
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 12px;
+    padding: 10px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 11px;
+    color: #9ABBC2;
+    max-height: 150px;
+    overflow-y: auto;
+    line-height: 1.5;
+  }
+</style>
+
+<!-- Live Config Block stored inside index.html (GitHub updates THIS directly for ALL visitors) -->
+<script id="msLiveConfig" type="application/json">
+{
+  "version": "1.0",
+  "updatedAt": "",
+  "brand": {
+    "logoUrl": "",
+    "portraitUrl": "",
+    "heroTitle": "",
+    "heroSubtitle": "",
+    "heroOwner": "",
+    "heroTagline": ""
+  },
+  "theme": {
+    "obsidian": "",
+    "navy": "",
+    "crimson": "",
+    "gold": "",
+    "fontDisplay": "",
+    "glassBlur": "",
+    "cardRadius": ""
+  },
+  "bgVideo": {
+    "enabled": false,
+    "url": "",
+    "opacity": 42,
+    "blur": 0,
+    "dim": 56,
+    "speed": 1,
+    "muted": true,
+    "hideLively": false,
+    "pauseMobile": true
+  },
+  "intro": {
+    "enabled": true,
+    "nleHudEnabled": true,
+    "choice": "classic-gold",
+    "duration": "cinema",
+    "oncePerSession": false,
+    "presenter": "MS CREATION PRESENTS",
+    "subtitleName": "MISHAVEL",
+    "subtitleRole": "Video Editor • VFX • Graphic Designer"
+  },
+  "mediaItems": [],
+  "giftShop": {
+    "enabled": false,
+    "title": "MS Gift House — Custom Frames & Gifts",
+    "tagline": "Personalized photo frames, magic mugs, LED lamps, keychains & surprise gift hampers. Order directly on WhatsApp or Gmail.",
+    "whatsapp": "",
+    "email": "",
+    "categories": ["Photo Frames", "Custom Mugs", "LED Lamps", "Keychains", "Gift Hampers", "Combos"],
+    "products": [
+      {
+        "id": "gift-frame-1",
+        "name": "3D Acrylic LED Couple Photo Frame",
+        "category": "Photo Frames",
+        "price": "₹699",
+        "mrp": "₹1,099",
+        "badge": "BESTSELLER",
+        "stock": "In Stock",
+        "desc": "Custom name & date engraving • Warm LED wooden base • Gift wrap included",
+        "image": "https://images.pexels.com/photos/264787/pexels-photo-264787.jpeg?auto=compress&cs=tinysrgb&w=900"
+      },
+      {
+        "id": "gift-mug-2",
+        "name": "Personalized Magic Photo Coffee Mug",
+        "category": "Custom Mugs",
+        "price": "₹349",
+        "mrp": "₹599",
+        "badge": "TRENDING",
+        "stock": "In Stock",
+        "desc": "Heat-reveal HD photo print • Black matte finish • Safe courier packaging",
+        "image": "https://images.pexels.com/photos/1292862/pexels-photo-1292862.jpeg?auto=compress&cs=tinysrgb&w=900"
+      }
+    ]
+  }
+}
+</script>
+
+<!-- Full-Screen Background Video Layer -->
+<div id="msBgVideoWrap" aria-hidden="true">
+  <video id="msBgVideo" autoplay muted loop playsinline webkit-playsinline preload="metadata"></video>
+  <div id="msBgVideoScrim"></div>
+</div>
+
+<!-- Subtle Floating Trigger (Mobile + Mouse Users) -->
+<button type="button" id="msCtrlMBtn" onclick="MSLive.togglePanel()" title="Open Owner Control Panel (Ctrl+M)" aria-label="Open Owner Control Panel">
+  <span>⚙</span>
+  <span>Ctrl+M</span>
+</button>
+
+<!-- Toast Notification -->
+<div id="msToast" role="status" aria-live="polite"></div>
+
+<!-- Lightbox for Custom Uploaded Media -->
+<div id="msMediaLightbox" onclick="if(event.target===this) MSLive.closeLightbox()">
+  <div style="position:relative;width:min(980px,100%);background:#080B12;border:1px solid rgb(var(--gold-rgb,226 180 59)/.45);border-radius:20px;overflow:hidden;box-shadow:0 30px 90px rgba(0,0,0,.92);">
+    <div style="display:flex;align-items:center;justify-content:space-between;padding:12px 16px;border-bottom:1px solid rgba(255,255,255,.1);">
+      <div>
+        <div id="msLbTitle" style="font-weight:800;font-size:15px;color:#fff;"></div>
+        <div id="msLbMeta" style="font-size:11px;color:rgb(var(--gold-rgb,226 180 59));"></div>
+      </div>
+      <button type="button" class="ms-btn ms-btn-ghost" onclick="MSLive.closeLightbox()">✕ Close</button>
+    </div>
+    <div id="msLbStage" style="background:#000;display:flex;align-items:center;justify-content:center;max-height:72vh;"></div>
+    <div id="msLbDesc" style="padding:12px 16px;font-size:13px;color:#A6B3C9;line-height:1.55;"></div>
+  </div>
+</div>
+
+<!-- Gift Shop Cart Drawer -->
+<div id="msCartDrawer" aria-label="Gift Shop Order Bag">
+  <div style="display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid rgba(255,255,255,.1);padding-bottom:12px;">
+    <div>
+      <div style="font-weight:900;font-size:17px;color:rgb(var(--gold-rgb,226 180 59));">🎁 Gift Order Bag</div>
+      <div style="font-size:11px;color:#94A3B8;">Send your selected gifts in one tap</div>
+    </div>
+    <button type="button" class="ms-btn ms-btn-ghost" onclick="MSLive.toggleCart(false)">✕</button>
+  </div>
+  <div id="msCartItems" style="flex:1;overflow-y:auto;padding:12px 0;display:flex;flex-direction:column;gap:10px;"></div>
+  <div style="border-top:1px solid rgba(255,255,255,.12);padding-top:12px;display:flex;flex-direction:column;gap:8px;">
+    <div style="display:flex;justify-content:space-between;font-weight:800;font-size:15px;">
+      <span>Estimated Total</span>
+      <span id="msCartTotal" style="color:rgb(var(--gold-rgb,226 180 59));">₹0</span>
+    </div>
+    <button type="button" class="ms-btn ms-btn-crimson" style="width:100%!important;" onclick="MSLive.checkoutCartWhatsApp()">Order Bag on WhatsApp →</button>
+    <button type="button" class="ms-btn ms-btn-ghost" style="width:100%!important;" onclick="MSLive.clearCart()">Clear Bag</button>
+  </div>
+</div>
+
+<!-- Ctrl+M Owner Admin Control Panel -->
+<div id="msAdminOverlay" onclick="if(event.target===this) MSLive.togglePanel(false)">
+  <div id="msAdminPanel" role="dialog" aria-label="MS Creation Live GitHub Admin Panel">
+    <!-- Top Header -->
+    <div class="ms-admin-header">
+      <div style="display:flex;align-items:center;gap:10px;">
+        <div style="width:36px;height:36px;border-radius:11px;background:linear-gradient(135deg,rgb(var(--crimson-rgb,217 30 54)),rgb(var(--gold-rgb,226 180 59)));display:flex;align-items:center;justify-content:center;font-weight:900;color:#0A0A0D;font-size:13px;">MS</div>
+        <div>
+          <div style="font-weight:900;font-size:14px;letter-spacing:.05em;color:#fff;">LIVE CONTROL PANEL <span style="font-size:10px;padding:2px 6px;border-radius:6px;background:rgba(226,180,59,.18);color:rgb(var(--gold-rgb,226 180 59));">Ctrl+M</span></div>
+          <div id="msSyncIndicator" style="font-size:11px;color:#9ABBC2;">Ready • Changes push directly to GitHub</div>
+        </div>
+      </div>
+      <div style="display:flex;align-items:center;gap:7px;flex-wrap:wrap;">
+        <button type="button" id="msTopPushBtn" class="ms-btn ms-btn-gold" onclick="MSLive.pushConfigToGitHub()">☁ Push Live to GitHub</button>
+        <button type="button" class="ms-btn ms-btn-ghost" onclick="MSLive.togglePanel(false)">✕ Close</button>
+      </div>
+    </div>
+
+    <!-- Navigation Tabs -->
+    <div class="ms-tabs-bar">
+      <button type="button" class="ms-tab-btn ms-tab-active" data-ms-tab="github" onclick="MSLive.openTab('github')">☁ GitHub Sync</button>
+      <button type="button" class="ms-tab-btn" data-ms-tab="design" onclick="MSLive.openTab('design')">🎨 Logo & Design</button>
+      <button type="button" class="ms-tab-btn" data-ms-tab="bgvideo" onclick="MSLive.openTab('bgvideo')">🎬 BG Video</button>
+      <button type="button" class="ms-tab-btn" data-ms-tab="media" onclick="MSLive.openTab('media')">📤 Media Uploads</button>
+      <button type="button" class="ms-tab-btn" data-ms-tab="intro" onclick="MSLive.openTab('intro')">✨ Intro (5 Styles)</button>
+      <button type="button" class="ms-tab-btn" data-ms-tab="giftshop" onclick="MSLive.openTab('giftshop')">🎁 Gift Shop Admin</button>
+    </div>
+
+    <!-- Panel Body -->
+    <div class="ms-admin-body">
+
+      <!-- TAB 1: GITHUB DIRECT SYNC -->
+      <div class="ms-pane ms-pane-active" data-ms-pane="github">
+        <div class="ms-card" style="border-color:rgba(52,211,153,.35);background:rgba(16,185,129,.08);">
+          <div style="font-weight:800;font-size:13px;color:#6EE7B7;margin-bottom:4px;">Direct GitHub Live Sync — Security Lock</div>
+          <p style="font-size:12px;color:#CBD5E1;line-height:1.55;">
+            Un GitHub Token unga browser <strong>localStorage</strong>-la mattum save aagum — GitHub-ku <strong>never</strong> upload aagadhu. So public visitors unga repo-va access panna mudiyadhu. GitHub Pages-la push aanadhum typically ~30s–2 min-la ellarukkum pudhu changes live-ah varum.
+          </p>
+        </div>
+
+        <div class="ms-card">
+          <div class="ms-grid-2">
+            <div>
+              <label class="ms-label">GitHub Username / Owner</label>
+              <input id="ghOwner" class="ms-input" placeholder="e.g. mishavel-ms">
+            </div>
+            <div>
+              <label class="ms-label">Repository Name</label>
+              <input id="ghRepo" class="ms-input" placeholder="e.g. ms-creation-portfolio">
+            </div>
+            <div>
+              <label class="ms-label">Branch</label>
+              <input id="ghBranch" class="ms-input" value="main" placeholder="main">
+            </div>
+            <div>
+              <label class="ms-label">HTML File Path</label>
+              <input id="ghPath" class="ms-input" value="index.html" placeholder="index.html">
+            </div>
+          </div>
+          <div style="margin-top:12px;">
+            <label class="ms-label">Fine-Grained GitHub Token (Contents: Read & Write)</label>
+            <input id="ghToken" type="password" class="ms-input" placeholder="github_pat_... or ghp_...">
+          </div>
+          <div class="ms-grid-2" style="margin-top:12px;">
+            <div class="ms-switch-row">
+              <div>
+                <div style="font-size:12px;font-weight:700;">Auto-Push Every Change</div>
+                <div style="font-size:11px;color:#94A3B8;">Toggle/Save panna udanadiya GitHub update</div>
+              </div>
+              <button type="button" id="ghAutoPushSw" class="ms-toggle" aria-checked="false" onclick="MSLive.toggleGhBool('autoPush')"></button>
+            </div>
+            <div class="ms-switch-row">
+              <div>
+                <div style="font-size:12px;font-weight:700;">Private Repo Mode</div>
+                <div style="font-size:11px;color:#94A3B8;">ON = relative ./assets/ URL use pannum</div>
+              </div>
+              <button type="button" id="ghPrivateSw" class="ms-toggle" aria-checked="false" onclick="MSLive.toggleGhBool('isPrivate')"></button>
+            </div>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;">
+            <button type="button" class="ms-btn ms-btn-gold" onclick="MSLive.saveGhCreds()">💾 Save Credentials</button>
+            <button type="button" class="ms-btn ms-btn-ghost" onclick="MSLive.testGhConnection()">🔌 Test Connection</button>
+            <button type="button" class="ms-btn ms-btn-crimson" onclick="MSLive.pushConfigToGitHub()">☁ Push All Changes Live</button>
+            <button type="button" class="ms-btn ms-btn-ghost" onclick="MSLive.discardDraft()">↺ Reload Live Version</button>
+            <button type="button" class="ms-btn ms-btn-ghost" onclick="MSLive.downloadFullHtmlBackup()">⬇ Download Backup HTML</button>
+            <button type="button" class="ms-btn ms-btn-danger" onclick="MSLive.wipeGhToken()">🗑 Wipe Token</button>
+          </div>
+        </div>
+
+        <div class="ms-card">
+          <div class="ms-label">GitHub Activity Log</div>
+          <div id="msGhLog" class="ms-mono-log">Waiting for action...</div>
+        </div>
+      </div>
+
+      <!-- TAB 2: LOGO, PORTRAIT & DESIGN -->
+      <div class="ms-pane" data-ms-pane="design">
+        <div class="ms-card">
+          <div class="ms-label" style="margin-bottom:10px;">Brand Logo & Hero Portrait (Direct GitHub Upload)</div>
+          <div class="ms-grid-2">
+            <div>
+              <label class="ms-label">Upload Brand Logo (PNG/JPG/WebP)</label>
+              <input id="upLogoFile" type="file" accept="image/*" class="ms-input" onchange="MSLive.uploadBrandAsset(this, 'logoUrl', 'logo')">
+              <input id="inpLogoUrl" class="ms-input" style="margin-top:6px;" placeholder="Or paste Logo URL..." oninput="MSLive.setBrandField('logoUrl', this.value)">
+            </div>
+            <div>
+              <label class="ms-label">Upload Hero Portrait (PNG/JPG/WebP)</label>
+              <input id="upPortraitFile" type="file" accept="image/*" class="ms-input" onchange="MSLive.uploadBrandAsset(this, 'portraitUrl', 'portrait')">
+              <input id="inpPortraitUrl" class="ms-input" style="margin-top:6px;" placeholder="Or paste Portrait URL..." oninput="MSLive.setBrandField('portraitUrl', this.value)">
+            </div>
+          </div>
+        </div>
+
+        <div class="ms-card">
+          <div class="ms-label" style="margin-bottom:10px;">Hero Text Overrides (Optional)</div>
+          <div class="ms-grid-2">
+            <div>
+              <label class="ms-label">Main Brand Title</label>
+              <input id="inpHeroTitle" class="ms-input" placeholder="MS CREATION" oninput="MSLive.setBrandField('heroTitle', this.value)">
+            </div>
+            <div>
+              <label class="ms-label">Subtitle</label>
+              <input id="inpHeroSubtitle" class="ms-input" placeholder="MR.SHADOW EDITS" oninput="MSLive.setBrandField('heroSubtitle', this.value)">
+            </div>
+            <div>
+              <label class="ms-label">Creator Name</label>
+              <input id="inpHeroOwner" class="ms-input" placeholder="Mishavel" oninput="MSLive.setBrandField('heroOwner', this.value)">
+            </div>
+            <div>
+              <label class="ms-label">Tagline</label>
+              <input id="inpHeroTagline" class="ms-input" placeholder="High-Retention Edits, Cinematic Memories..." oninput="MSLive.setBrandField('heroTagline', this.value)">
+            </div>
+          </div>
+        </div>
+
+        <div class="ms-card">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
+            <span class="ms-label" style="margin:0;">4-Color Theme & UI Styling</span>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;">
+              <button type="button" class="ms-btn ms-btn-ghost" onclick="MSLive.applyThemePreset('#0A0A0D','#101D38','#D91E36','#E2B43B')">Mass Studio</button>
+              <button type="button" class="ms-btn ms-btn-ghost" onclick="MSLive.applyThemePreset('#060A10','#0D1F34','#14B8A6','#A7FFF0')">Winter Frost</button>
+              <button type="button" class="ms-btn ms-btn-ghost" onclick="MSLive.applyThemePreset('#090507','#240E1A','#E11D48','#FACC15')">RCB Gold</button>
+              <button type="button" class="ms-btn ms-btn-ghost" onclick="MSLive.applyThemePreset('#07090F','#0F1E3A','#2563EB','#67E8F9')">Cyber Blue</button>
+            </div>
+          </div>
+          <div class="ms-grid-2" style="grid-template-columns:repeat(auto-fit,minmax(130px,1fr));">
+            <div><label class="ms-label">Obsidian BG</label><input id="colObsidian" type="color" class="ms-color" value="#0A0A0D" oninput="MSLive.setThemeField('obsidian', this.value)"></div>
+            <div><label class="ms-label">Deep Navy</label><input id="colNavy" type="color" class="ms-color" value="#101D38" oninput="MSLive.setThemeField('navy', this.value)"></div>
+            <div><label class="ms-label">Accent Crimson</label><input id="colCrimson" type="color" class="ms-color" value="#D91E36" oninput="MSLive.setThemeField('crimson', this.value)"></div>
+            <div><label class="ms-label">Metallic Gold</label><input id="colGold" type="color" class="ms-color" value="#E2B43B" oninput="MSLive.setThemeField('gold', this.value)"></div>
+          </div>
+          <div class="ms-grid-3" style="margin-top:12px;">
+            <div>
+              <label class="ms-label">Display Font</label>
+              <select id="selFontDisplay" class="ms-select" onchange="MSLive.setThemeField('fontDisplay', this.value)">
+                <option value="">Keep Current</option>
+                <option value="'Montserrat'">Montserrat</option>
+                <option value="'Cinzel'">Cinzel</option>
+                <option value="'Orbitron'">Orbitron</option>
+                <option value="'Bebas Neue'">Bebas Neue</option>
+                <option value="'Playfair Display'">Playfair Display</option>
+                <option value="'Outfit'">Outfit</option>
+              </select>
+            </div>
+            <div>
+              <label class="ms-label">Glass Blur: <span id="lblGlassBlur">18px</span></label>
+              <input id="rngGlassBlur" type="range" min="0" max="32" value="18" class="ms-input" style="padding:0;" oninput="MSLive.setThemeField('glassBlur', this.value+'px')">
+            </div>
+            <div>
+              <label class="ms-label">Card Radius: <span id="lblCardRadius">24px</span></label>
+              <input id="rngCardRadius" type="range" min="8" max="36" value="24" class="ms-input" style="padding:0;" oninput="MSLive.setThemeField('cardRadius', this.value+'px')">
+            </div>
+          </div>
+          <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap;">
+            <button type="button" class="ms-btn ms-btn-crimson" onclick="MSLive.pushConfigToGitHub()">☁ Save Design to GitHub</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 3: BACKGROUND VIDEO STUDIO -->
+      <div class="ms-pane" data-ms-pane="bgvideo">
+        <div class="ms-card">
+          <div class="ms-switch-row" style="margin-bottom:12px;">
+            <div>
+              <div style="font-size:13px;font-weight:800;">Enable Interface Background Video</div>
+              <div style="font-size:11px;color:#94A3B8;">Main portfolio interface pinadi looping cinematic video play aagum</div>
+            </div>
+            <button type="button" id="bgvEnabledSw" class="ms-toggle" aria-checked="false" onclick="MSLive.toggleBgvBool('enabled')"></button>
+          </div>
+
+          <div class="ms-grid-2">
+            <div>
+              <label class="ms-label">Upload MP4/WebM Video (<= 20 MB to GitHub)</label>
+              <input id="upBgVideoFile" type="file" accept="video/mp4,video/webm" class="ms-input" onchange="MSLive.uploadBgVideo(this)">
+            </div>
+            <div>
+              <label class="ms-label">Or Paste Direct Video URL (.mp4 / .webm)</label>
+              <input id="inpBgvUrl" type="url" class="ms-input" placeholder="https://.../bg.mp4" oninput="MSLive.setBgvField('url', this.value)">
+            </div>
+          </div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;">
+            <button type="button" class="ms-btn ms-btn-ghost" onclick="MSLive.setBgvUrlPreset('https://videos.pexels.com/video-files/3129671/3129671.mp4')">Preset: Sci-Fi Neon</button>
+            <button type="button" class="ms-btn ms-btn-ghost" onclick="MSLive.setBgvUrlPreset('https://videos.pexels.com/video-files/5992517/5992517-hd_1920_1080_30fps.mp4')">Preset: Dark Studio</button>
+            <button type="button" class="ms-btn ms-btn-ghost" onclick="MSLive.setBgvUrlPreset('https://videos.pexels.com/video-files/7356431/7356431-hd_1280_720_25fps.mp4')">Preset: Noir Smoke</button>
+          </div>
+
+          <div class="ms-grid-2" style="margin-top:14px;">
+            <div>
+              <label class="ms-label">Video Opacity: <span id="lblBgvOpacity">42%</span></label>
+              <input id="rngBgvOpacity" type="range" min="10" max="100" value="42" oninput="MSLive.setBgvField('opacity', Number(this.value))" style="width:100%;">
+            </div>
+            <div>
+              <label class="ms-label">Dark Overlay (Dimmer): <span id="lblBgvDim">56%</span></label>
+              <input id="rngBgvDim" type="range" min="0" max="92" value="56" oninput="MSLive.setBgvField('dim', Number(this.value))" style="width:100%;">
+            </div>
+            <div>
+              <label class="ms-label">Background Blur: <span id="lblBgvBlur">0px</span></label>
+              <input id="rngBgvBlur" type="range" min="0" max="20" value="0" oninput="MSLive.setBgvField('blur', Number(this.value))" style="width:100%;">
+            </div>
+            <div>
+              <label class="ms-label">Playback Speed</label>
+              <select id="selBgvSpeed" class="ms-select" onchange="MSLive.setBgvField('speed', Number(this.value))">
+                <option value="0.5">0.5x Slow-Mo</option>
+                <option value="0.75">0.75x Smooth</option>
+                <option value="1" selected>1.0x Normal</option>
+                <option value="1.25">1.25x Fast</option>
+                <option value="1.5">1.5x Dynamic</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="ms-grid-2" style="margin-top:12px;">
+            <div class="ms-switch-row">
+              <div>
+                <div style="font-size:12px;font-weight:700;">Hide Lively Canvas</div>
+                <div style="font-size:11px;color:#94A3B8;">Video clear-ah theriya canvas off</div>
+              </div>
+              <button type="button" id="bgvHideLivelySw" class="ms-toggle" aria-checked="false" onclick="MSLive.toggleBgvBool('hideLively')"></button>
+            </div>
+            <div class="ms-switch-row">
+              <div>
+                <div style="font-size:12px;font-weight:700;">Eco Pause on Mobile</div>
+                <div style="font-size:11px;color:#94A3B8;">Phone battery/data save panna</div>
+              </div>
+              <button type="button" id="bgvPauseMobSw" class="ms-toggle" aria-checked="true" onclick="MSLive.toggleBgvBool('pauseMobile')"></button>
+            </div>
+          </div>
+
+          <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap;">
+            <button type="button" class="ms-btn ms-btn-crimson" onclick="MSLive.pushConfigToGitHub()">☁ Save BG Video to GitHub</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 4: DIRECT MEDIA UPLOADS -->
+      <div class="ms-pane" data-ms-pane="media">
+        <div class="ms-card">
+          <div class="ms-label" style="margin-bottom:8px;">Add Photo or Video Directly to GitHub & Work Showcase</div>
+          <div class="ms-grid-2">
+            <div>
+              <label class="ms-label">Title</label>
+              <input id="medTitle" class="ms-input" placeholder="e.g. Vijay Mass Intro Edit">
+            </div>
+            <div>
+              <label class="ms-label">Type</label>
+              <select id="medType" class="ms-select">
+                <option value="photo">🖼️ Photo / Poster</option>
+                <option value="video">🎬 Video / Reel (MP4/WebM)</option>
+              </select>
+            </div>
+            <div>
+              <label class="ms-label">Category</label>
+              <input id="medCat" class="ms-input" placeholder="e.g. Reels & Shorts / Wedding / AI VFX">
+            </div>
+            <div>
+              <label class="ms-label">Software Used</label>
+              <input id="medSoftware" class="ms-input" placeholder="CapCut • DaVinci Resolve">
+            </div>
+          </div>
+          <div style="margin-top:10px;">
+            <label class="ms-label">Description</label>
+            <textarea id="medDesc" rows="2" class="ms-textarea" placeholder="Short breakdown about this edit or design..."></textarea>
+          </div>
+          <div class="ms-grid-2" style="margin-top:10px;">
+            <div>
+              <label class="ms-label">Upload File to GitHub (Images / Video <= 20 MB)</label>
+              <input id="medFile" type="file" accept="image/*,video/mp4,video/webm" class="ms-input">
+            </div>
+            <div>
+              <label class="ms-label">Or Paste External Media URL</label>
+              <input id="medUrl" type="url" class="ms-input" placeholder="https://...">
+            </div>
+          </div>
+          <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap;">
+            <button type="button" class="ms-btn ms-btn-gold" onclick="MSLive.addMediaItem()">+ Upload & Add to Showcase</button>
+            <button type="button" class="ms-btn ms-btn-crimson" onclick="MSLive.pushConfigToGitHub()">☁ Push Showcase Live</button>
+          </div>
+        </div>
+
+        <div class="ms-card">
+          <div class="ms-label">Live Uploaded Items (<span id="msMediaCount">0</span>)</div>
+          <div id="msMediaAdminList" style="display:flex;flex-direction:column;gap:8px;"></div>
+        </div>
+      </div>
+
+      <!-- TAB 5: INTRO ON/OFF + 5 DIFFERENT CHOICES -->
+      <div class="ms-pane" data-ms-pane="intro">
+        <div class="ms-card">
+          <div class="ms-grid-2" style="margin-bottom:12px;">
+            <div class="ms-switch-row">
+              <div>
+                <div style="font-size:13px;font-weight:800;">Intro Animation ON / OFF</div>
+                <div style="font-size:11px;color:#94A3B8;">OFF panna site direct-ah Hero-la open aagum</div>
+              </div>
+              <button type="button" id="introEnabledSw" class="ms-toggle" aria-checked="true" onclick="MSLive.toggleIntroBool('enabled')"></button>
+            </div>
+            <div class="ms-switch-row">
+              <div>
+                <div style="font-size:12px;font-weight:800;">Stage 2 NLE Build HUD</div>
+                <div style="font-size:11px;color:#94A3B8;">Razor / Keyframe / LUT overlay ON/OFF</div>
+              </div>
+              <button type="button" id="introNleSw" class="ms-toggle" aria-checked="true" onclick="MSLive.toggleIntroBool('nleHudEnabled')"></button>
+            </div>
+          </div>
+
+          <div class="ms-label" style="margin-bottom:8px;">Choose 1 of 5 Cinematic 3D Intro Styles</div>
+          <div id="msIntroChoicesGrid" class="ms-grid-3"></div>
+
+          <div class="ms-grid-2" style="margin-top:12px;">
+            <div>
+              <label class="ms-label">Intro Duration</label>
+              <select id="selIntroDur" class="ms-select" onchange="MSLive.setIntroField('duration', this.value)">
+                <option value="fast">Fast (~2.6s)</option>
+                <option value="cinema">Cinema (~4.2s)</option>
+                <option value="epic">Epic (~5.8s)</option>
+              </select>
+            </div>
+            <div class="ms-switch-row">
+              <div>
+                <div style="font-size:12px;font-weight:700;">Once Per Session</div>
+                <div style="font-size:11px;color:#94A3B8;">Same tab refresh-ku thirumba varadhu</div>
+              </div>
+              <button type="button" id="introOnceSw" class="ms-toggle" aria-checked="false" onclick="MSLive.toggleIntroBool('oncePerSession')"></button>
+            </div>
+          </div>
+
+          <div class="ms-grid-3" style="margin-top:12px;">
+            <div>
+              <label class="ms-label">Top Line</label>
+              <input id="inpIntroPresenter" class="ms-input" oninput="MSLive.setIntroField('presenter', this.value)">
+            </div>
+            <div>
+              <label class="ms-label">Subtitle Name</label>
+              <input id="inpIntroName" class="ms-input" oninput="MSLive.setIntroField('subtitleName', this.value)">
+            </div>
+            <div>
+              <label class="ms-label">Role Line</label>
+              <input id="inpIntroRole" class="ms-input" oninput="MSLive.setIntroField('subtitleRole', this.value)">
+            </div>
+          </div>
+
+          <div style="margin-top:14px;display:flex;gap:8px;flex-wrap:wrap;">
+            <button type="button" class="ms-btn ms-btn-gold" onclick="MSLive.previewIntro()">▶ Preview Selected Intro</button>
+            <button type="button" class="ms-btn ms-btn-crimson" onclick="MSLive.pushConfigToGitHub()">☁ Save Intro to GitHub</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 6: FUTURE GIFT SHOP FULL CONTROL ADMIN -->
+      <div class="ms-pane" data-ms-pane="giftshop">
+        <div class="ms-card">
+          <div class="ms-switch-row" style="margin-bottom:12px;">
+            <div>
+              <div style="font-size:13px;font-weight:800;">🎁 Gift Shop Public Visibility (ON / OFF)</div>
+              <div style="font-size:11px;color:#94A3B8;">ON panna visitors-ku Navbar link & full Gift Shop open aagum</div>
+            </div>
+            <button type="button" id="shopEnabledSw" class="ms-toggle" aria-checked="false" onclick="MSLive.toggleShopEnabled()"></button>
+          </div>
+
+          <div class="ms-grid-2">
+            <div>
+              <label class="ms-label">Shop Title</label>
+              <input id="shopTitleInp" class="ms-input" oninput="MSLive.setShopField('title', this.value)">
+            </div>
+            <div>
+              <label class="ms-label">Categories (comma separated)</label>
+              <input id="shopCatsInp" class="ms-input" placeholder="Photo Frames, Custom Mugs, LED Lamps" onchange="MSLive.setShopCategories(this.value)">
+            </div>
+            <div style="grid-column:1 / -1;">
+              <label class="ms-label">Shop Tagline</label>
+              <input id="shopTaglineInp" class="ms-input" oninput="MSLive.setShopField('tagline', this.value)">
+            </div>
+            <div>
+              <label class="ms-label">Order WhatsApp (Hidden publicly, e.g. 919385326134)</label>
+              <input id="shopWaInp" class="ms-input" placeholder="Defaults to studio booking WhatsApp" oninput="MSLive.setShopField('whatsapp', this.value)">
+            </div>
+            <div>
+              <label class="ms-label">Order Email (Hidden publicly)</label>
+              <input id="shopEmailInp" class="ms-input" placeholder="Defaults to studio booking Gmail" oninput="MSLive.setShopField('email', this.value)">
+            </div>
+          </div>
+        </div>
+
+        <!-- Product Add/Edit Form -->
+        <div class="ms-card">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+            <span id="msProdFormHeading" class="ms-label" style="margin:0;">Add New Gift Product</span>
+            <button type="button" class="ms-btn ms-btn-ghost" onclick="MSLive.resetProductForm()">Clear Form</button>
+          </div>
+          <input type="hidden" id="prodEditId">
+          <div class="ms-grid-3">
+            <div>
+              <label class="ms-label">Product Name</label>
+              <input id="prodName" class="ms-input" placeholder="e.g. Custom Wooden Frame">
+            </div>
+            <div>
+              <label class="ms-label">Category</label>
+              <select id="prodCat" class="ms-select"></select>
+            </div>
+            <div>
+              <label class="ms-label">Stock Status</label>
+              <select id="prodStock" class="ms-select">
+                <option value="In Stock">In Stock</option>
+                <option value="Low Stock">Low Stock</option>
+                <option value="Pre-Order">Pre-Order</option>
+                <option value="Out of Stock">Out of Stock</option>
+              </select>
+            </div>
+            <div>
+              <label class="ms-label">Offer Price</label>
+              <input id="prodPrice" class="ms-input" placeholder="₹499">
+            </div>
+            <div>
+              <label class="ms-label">MRP (Cut Price)</label>
+              <input id="prodMrp" class="ms-input" placeholder="₹799">
+            </div>
+            <div>
+              <label class="ms-label">Badge (optional)</label>
+              <input id="prodBadge" class="ms-input" placeholder="NEW / TRENDING / BESTSELLER">
+            </div>
+          </div>
+          <div style="margin-top:10px;">
+            <label class="ms-label">Description</label>
+            <textarea id="prodDesc" rows="2" class="ms-textarea" placeholder="Size, material, customization note, delivery info..."></textarea>
+          </div>
+          <div class="ms-grid-2" style="margin-top:10px;">
+            <div>
+              <label class="ms-label">Upload Product Image to GitHub</label>
+              <input id="prodImgFile" type="file" accept="image/*" class="ms-input">
+            </div>
+            <div>
+              <label class="ms-label">Or Paste Image URL</label>
+              <input id="prodImgUrl" type="url" class="ms-input" placeholder="https://...">
+            </div>
+          </div>
+          <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap;">
+            <button type="button" class="ms-btn ms-btn-gold" onclick="MSLive.saveProduct()">💾 Save Gift Product</button>
+            <button type="button" class="ms-btn ms-btn-crimson" onclick="MSLive.pushConfigToGitHub()">☁ Push Gift Shop Live</button>
+            <button type="button" class="ms-btn ms-btn-ghost" onclick="MSLive.jumpToGiftShop()">👁 Preview Shop on Site</button>
+          </div>
+        </div>
+
+        <div class="ms-card">
+          <div class="ms-label">Gift Shop Products (<span id="msProdCount">0</span>)</div>
+          <div id="msShopAdminList" style="display:flex;flex-direction:column;gap:8px;"></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<script id="msLiveUpgradeEngine">
+(() => {
+  'use strict';
+
+  const DRAFT_KEY = 'ms_live_draft_v1';
+  const GH_KEY = 'ms_gh_creds_v1';
+  const CART_KEY = 'ms_gift_cart_v1';
+  const INTRO_SESSION_KEY = 'ms_intro_seen_v1';
+
+  const INTRO_CHOICES = [
+    { id: 'classic-gold', cls: 'ms-intro-1', name: '1. Royal Gold & Crimson 3D', desc: 'Original Mass Studio Vijay/SK-style gold metallic reveal', swatchBg: 'linear-gradient(135deg,#0A0A0D,#2A0912)', swatchCol: '#E2B43B' },
+    { id: 'winter-frost', cls: 'ms-intro-2', name: '2. Frost Crystal Mint', desc: 'Ice teal Cinzel glow with crisp crystal flare', swatchBg: 'linear-gradient(135deg,#06111B,#0F4C4C)', swatchCol: '#A7FFF0' },
+    { id: 'summer-solar', cls: 'ms-intro-3', name: '3. Molten Solar Ember', desc: 'High-impact Bebas Neue molten gold & flame burst', swatchBg: 'linear-gradient(135deg,#1B0A04,#6C2108)', swatchCol: '#FFB703' },
+    { id: 'monsoon-neon', cls: 'ms-intro-4', name: '4. Cyber Neon Glitch', desc: 'Orbitron cyan & magenta RGB slice glitch reveal', swatchBg: 'linear-gradient(135deg,#040B1A,#0C3E5E)', swatchCol: '#72EFDD' },
+    { id: 'autumn-copper', cls: 'ms-intro-5', name: '5. Royal Copper Velvet', desc: 'Luxury Playfair Display copper-gold cinema title', swatchBg: 'linear-gradient(135deg,#160A09,#4E230C)', swatchCol: '#F4C95D' }
+  ];
+
+  // Hidden booking defaults (never displayed as raw text publicly)
+  const DEFAULT_WA = ['91', '9385', '326', '134'].join('');
+  const DEFAULT_EMAIL = ['micro9385', 'gmail.com'].join('@');
+
+  const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const safeUrl = (u) => {
+    const s = String(u ?? '').trim();
+    if (!s) return '';
+    if (/^(https?:\/\/|\.\/|\/|data:image\/|data:video\/)/i.test(s)) return s;
+    return '';
+  };
+  const hexToRgbTuple = (hex) => {
+    const h = String(hex || '').replace('#','');
+    if (h.length !== 6) return '';
+    return `${parseInt(h.slice(0,2),16)} ${parseInt(h.slice(2,4),16)} ${parseInt(h.slice(4,6),16)}`;
+  };
+  const parsePrice = (p) => {
+    const n = Number(String(p || '').replace(/[^\d.]/g, ''));
+    return Number.isFinite(n) ? n : 0;
+  };
+  const cleanFileName = (name) => String(name || 'file').toLowerCase().replace(/[^a-z0-9._-]+/g, '-').slice(-48);
+
+  function utf8ToBase64(str) {
+    const bytes = new TextEncoder().encode(str);
+    let bin = '';
+    const chunk = 0x8000;
+    for (let i = 0; i < bytes.length; i += chunk) {
+      bin += String.fromCharCode.apply(null, bytes.subarray(i, i + chunk));
+    }
+    return btoa(bin);
+  }
+  function base64ToUtf8(b64) {
+    const clean = String(b64 || '').replace(/\s+/g, '');
+    const bin = atob(clean);
+    const bytes = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    return new TextDecoder('utf-8').decode(bytes);
+  }
+  function arrayBufferToBase64(buf) {
+    const bytes = new Uint8Array(buf);
+    let bin = '';
+    const chunk = 0x8000;
+    for (let i = 0; i < bytes.length; i += chunk) {
+      bin += String.fromCharCode.apply(null, bytes.subarray(i, i + chunk));
+    }
+    return btoa(bin);
+  }
+
+  function loadBakedConfig() {
+    try {
+      const el = document.getElementById('msLiveConfig');
+      return el ? JSON.parse(el.textContent) : {};
+    } catch { return {}; }
+  }
+
+  function deepMerge(base, over) {
+    const out = Object.assign({}, base);
+    Object.keys(over || {}).forEach((k) => {
+      if (over[k] && typeof over[k] === 'object' && !Array.isArray(over[k])) {
+        out[k] = deepMerge(base[k] || {}, over[k]);
+      } else if (over[k] !== undefined) {
+        out[k] = over[k];
+      }
+    });
+    return out;
+  }
+
+  const DEFAULT_STATE = loadBakedConfig();
+  let state = (() => {
+    try {
+      const draft = localStorage.getItem(DRAFT_KEY);
+      if (draft) return deepMerge(DEFAULT_STATE, JSON.parse(draft));
+    } catch {}
+    return structuredClone ? structuredClone(DEFAULT_STATE) : JSON.parse(JSON.stringify(DEFAULT_STATE));
+  })();
+
+  let ghCreds = (() => {
+    try { return JSON.parse(localStorage.getItem(GH_KEY) || '{}'); } catch { return {}; }
+  })();
+  let cart = (() => {
+    try { return JSON.parse(localStorage.getItem(CART_KEY) || '[]'); } catch { return []; }
+  })();
+  let activeShopCat = 'All';
+  let shopSearchQuery = '';
+  let introGuardBusy = false;
+  let introObserver = null;
+  let introTimers = [];
+  let autoPushTimer = null;
+
+  function log(msg) {
+    const box = document.getElementById('msGhLog');
+    const time = new Date().toLocaleTimeString('en-IN', { hour12: false });
+    if (box) {
+      box.innerHTML = `<div>[${time}] ${esc(msg)}</div>` + box.innerHTML;
+    }
+    const ind = document.getElementById('msSyncIndicator');
+    if (ind) ind.textContent = msg.slice(0, 72);
+  }
+
+  function toast(msg, ms = 2900) {
+    const t = document.getElementById('msToast');
+    if (!t) return;
+    t.textContent = msg;
+    t.classList.add('ms-toast-show');
+    clearTimeout(toast._t);
+    toast._t = setTimeout(() => t.classList.remove('ms-toast-show'), ms);
+  }
+
+  function saveDraft(triggerAuto = true) {
+    state.updatedAt = new Date().toISOString();
+    try { localStorage.setItem(DRAFT_KEY, JSON.stringify(state)); } catch (e) {
+      log('Warning: local draft storage full — push straight to GitHub!');
+    }
+    if (triggerAuto && ghCreds.autoPush && ghCreds.owner && ghCreds.repo && ghCreds.token) {
+      clearTimeout(autoPushTimer);
+      autoPushTimer = setTimeout(() => pushConfigToGitHub(true), 1400);
+    }
+  }
+
+  // ---------------- APPLY INTRO (ON/OFF + 5 CHOICES) ----------------
+  function getIntroChoiceObj(id) {
+    return INTRO_CHOICES.find((c) => c.id === id) || INTRO_CHOICES[0];
+  }
+
+  function lockIntroClass() {
+    const intro = document.getElementById('cinemaIntro');
+    if (!intro || introGuardBusy) return;
+    introGuardBusy = true;
+    const chosen = getIntroChoiceObj(state.intro.choice);
+    INTRO_CHOICES.forEach((c) => { if (c.cls !== chosen.cls) intro.classList.remove(c.cls); });
+    ['intro-style-winter','intro-style-summer','intro-style-monsoon','intro-style-autumn','intro-style-spring'].forEach((c) => intro.classList.remove(c));
+    intro.classList.add(chosen.cls);
+    const presenter = intro.querySelector('.intro-stage > p');
+    if (presenter && state.intro.presenter) presenter.textContent = state.intro.presenter;
+    const subName = intro.querySelector('.intro-subtitle-name');
+    if (subName && state.intro.subtitleName) subName.textContent = state.intro.subtitleName;
+    const subRole = intro.querySelector('.intro-subtitle-wrap p:last-child');
+    if (subRole && state.intro.subtitleRole) subRole.textContent = state.intro.subtitleRole;
+    introGuardBusy = false;
+  }
+
+  function applyIntroSettings(isInitialLoad = false) {
+    const intro = document.getElementById('cinemaIntro');
+    const nle = document.getElementById('nleBuildHud');
+    if (nle && !state.intro.nleHudEnabled) {
+      nle.style.display = 'none';
+      nle.classList.remove('hud-active');
+    } else if (nle) {
+      nle.style.display = '';
+    }
+    if (!intro) return;
+
+    if (!state.intro.enabled) {
+      intro.classList.add('intro-gone', 'intro-exit');
+      intro.style.display = 'none';
+      if (typeof window.finishCinemaIntro === 'function') {
+        try { window.finishCinemaIntro(true); } catch {}
+      }
+      return;
+    }
+
+    if (isInitialLoad && state.intro.oncePerSession && sessionStorage.getItem(INTRO_SESSION_KEY) === '1') {
+      intro.classList.add('intro-gone', 'intro-exit');
+      intro.style.display = 'none';
+      return;
+    }
+
+    if (isInitialLoad) {
+      try { sessionStorage.setItem(INTRO_SESSION_KEY, '1'); } catch {}
+    }
+
+    lockIntroClass();
+    if (!introObserver) {
+      introObserver = new MutationObserver(() => lockIntroClass());
+      introObserver.observe(intro, { attributes: true, attributeFilter: ['class'] });
+    }
+  }
+
+  function previewIntro() {
+    const intro = document.getElementById('cinemaIntro');
+    if (!intro) { toast('Intro element not found in page'); return; }
+    togglePanel(false);
+    introTimers.forEach(clearTimeout);
+    introTimers = [];
+
+    lockIntroClass();
+    intro.style.display = 'flex';
+    intro.classList.remove('intro-gone', 'intro-exit', 'phase-ms', 'phase-expand', 'phase-sub', 'phase-impact');
+    void intro.offsetWidth;
+
+    const totalMs = state.intro.duration === 'fast' ? 2600 : (state.intro.duration === 'epic' ? 5800 : 4200);
+    introTimers.push(setTimeout(() => intro.classList.add('phase-ms'), 80));
+    introTimers.push(setTimeout(() => intro.classList.add('phase-expand'), Math.round(totalMs * 0.22)));
+    introTimers.push(setTimeout(() => intro.classList.add('phase-sub'), Math.round(totalMs * 0.44)));
+    introTimers.push(setTimeout(() => intro.classList.add('phase-impact'), Math.round(totalMs * 0.56)));
+    introTimers.push(setTimeout(() => intro.classList.add('intro-exit'), totalMs));
+    introTimers.push(setTimeout(() => {
+      intro.classList.add('intro-gone');
+      intro.style.display = 'none';
+    }, totalMs + 760));
+  }
+
+  // ---------------- APPLY BRAND & THEME ----------------
+  function applyBrandAndTheme() {
+    const b = state.brand || {};
+    const logoUrl = safeUrl(b.logoUrl);
+    if (logoUrl) {
+      [['navLogoImg', 'navLogoFallback'], ['heroLogoImg', 'heroLogoFallback']].forEach(([imgId, fbId]) => {
+        const img = document.getElementById(imgId);
+        const fb = document.getElementById(fbId);
+        if (img) {
+          img.src = logoUrl;
+          img.classList.remove('hidden');
+        }
+        if (fb) fb.classList.add('hidden');
+      });
+    }
+    const pUrl = safeUrl(b.portraitUrl);
+    if (pUrl) {
+      const hp = document.getElementById('heroPortraitImg');
+      const hfb = document.getElementById('heroPortraitFallback');
+      if (hp) { hp.src = pUrl; hp.classList.remove('hidden'); }
+      if (hfb) hfb.classList.add('hidden');
+    }
+    const hero = document.getElementById('hero');
+    if (hero) {
+      const h1 = hero.querySelector('h1');
+      if (h1 && b.heroTitle) { h1.textContent = b.heroTitle; h1.setAttribute('data-text', b.heroTitle); }
+      const sub = hero.querySelector('.space-y-2 p:nth-of-type(1)');
+      if (sub && b.heroSubtitle) sub.textContent = b.heroSubtitle;
+      const own = hero.querySelector('.space-y-2 p:nth-of-type(2)');
+      if (own && b.heroOwner) own.textContent = b.heroOwner;
+      const tag = hero.querySelector('div.text-center > p');
+      if (tag && b.heroTagline) tag.textContent = b.heroTagline;
+    }
+
+    const t = state.theme || {};
+    const root = document.documentElement;
+    ['obsidian','navy','crimson','gold'].forEach((k) => {
+      if (t[k]) {
+        root.style.setProperty(`--${k}`, t[k]);
+        const rgb = hexToRgbTuple(t[k]);
+        if (rgb) root.style.setProperty(`--${k}-rgb`, rgb);
+      }
+    });
+    if (t.fontDisplay) root.style.setProperty('--font-display', t.fontDisplay);
+    if (t.glassBlur) root.style.setProperty('--glass-blur', t.glassBlur);
+    if (t.cardRadius) root.style.setProperty('--card-radius', t.cardRadius);
+  }
+
+  // ---------------- APPLY BACKGROUND VIDEO ----------------
+  function applyBgVideo() {
+    const wrap = document.getElementById('msBgVideoWrap');
+    const vid = document.getElementById('msBgVideo');
+    const scrim = document.getElementById('msBgVideoScrim');
+    const lively = document.getElementById('livelyBgCanvas');
+    const cfg = state.bgVideo || {};
+    const url = safeUrl(cfg.url);
+    const active = Boolean(cfg.enabled && url);
+
+    if (wrap) wrap.classList.toggle('ms-bgv-on', active);
+    if (lively) lively.style.display = (active && cfg.hideLively) ? 'none' : '';
+    if (!vid || !active) {
+      if (vid && !active) vid.pause();
+      return;
+    }
+
+    if (vid.getAttribute('data-ms-src') !== url) {
+      vid.src = url;
+      vid.setAttribute('data-ms-src', url);
+    }
+    vid.muted = cfg.muted !== false;
+    vid.playbackRate = Number(cfg.speed || 1);
+    vid.style.opacity = String((Number(cfg.opacity ?? 42)) / 100);
+    const blur = Number(cfg.blur || 0);
+    vid.style.filter = blur > 0 ? `blur(${blur}px) scale(1.06)` : 'none';
+    if (scrim) scrim.style.background = `rgba(5, 6, 10, ${(Number(cfg.dim ?? 56)) / 100})`;
+
+    if (cfg.pauseMobile && window.innerWidth < 768) {
+      vid.pause();
+    } else {
+      vid.play().catch(() => {});
+    }
+  }
+
+  // ---------------- RENDER UPLOADED MEDIA SHOWCASE ----------------
+  function ensureUploadedShowcaseDom() {
+    let wrap = document.getElementById('msUploadedShowcaseWrap');
+    if (wrap) return wrap;
+    const host = document.getElementById('showcase') || document.getElementById('mainPortfolioShell') || document.body;
+    wrap = document.createElement('div');
+    wrap.id = 'msUploadedShowcaseWrap';
+    wrap.className = 'max-w-7xl mx-auto mt-10';
+    wrap.style.display = 'none';
+    wrap.innerHTML = `
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px;flex-wrap:wrap;">
+        <h3 style="font-family:var(--font-display,'Montserrat'),sans-serif;font-weight:900;font-size:20px;color:rgb(var(--gold-rgb,226 180 59));letter-spacing:.04em;">✦ Latest Live Studio Uploads</h3>
+      </div>
+      <div id="msUploadedShowcaseGrid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(275px,1fr));gap:18px;"></div>
+    `;
+    host.appendChild(wrap);
+    return wrap;
+  }
+
+  function renderUploadedShowcase() {
+    const items = state.mediaItems || [];
+    const wrap = ensureUploadedShowcaseDom();
+    const grid = document.getElementById('msUploadedShowcaseGrid');
+    if (!grid) return;
+    if (!items.length) {
+      wrap.style.display = 'none';
+      return;
+    }
+    wrap.style.display = 'block';
+    grid.innerHTML = items.map((it) => `
+      <article class="ms-shop-card" style="cursor:pointer;" onclick="MSLive.openLightbox('${esc(it.id)}')">
+        <div class="ms-shop-img-box">
+          ${it.type === 'video'
+            ? `<video src="${esc(safeUrl(it.url))}" muted loop playsinline preload="metadata" style="width:100%;height:100%;object-fit:cover;"></video>
+               <div style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:48px;height:48px;border-radius:16px;background:rgba(217,30,54,.86);display:flex;align-items:center;justify-content:center;color:#fff;font-size:18px;box-shadow:0 10px 26px rgba(0,0,0,.6);">▶</div>`
+            : `<img src="${esc(safeUrl(it.url))}" alt="${esc(it.title)}" loading="lazy">`
+          }
+          <span style="position:absolute;top:10px;left:10px;padding:3px 9px;border-radius:8px;background:rgba(6,8,14,.84);border:1px solid rgb(var(--gold-rgb,226 180 59)/.45);font-size:10px;font-weight:800;color:rgb(var(--gold-rgb,226 180 59));text-transform:uppercase;">${esc(it.category || (it.type === 'video' ? 'VIDEO' : 'PHOTO'))}</span>
+        </div>
+        <div style="padding:14px;display:flex;flex-direction:column;gap:6px;">
+          <div style="font-weight:800;font-size:15px;color:#fff;">${esc(it.title)}</div>
+          <div style="font-size:11px;font-weight:700;color:rgb(var(--crimson-rgb,217 30 54));">${esc(it.software || 'MS Creation Studio')}</div>
+          <p style="font-size:12px;color:#9ABBC2;line-height:1.5;">${esc(it.desc || '')}</p>
+        </div>
+      </article>
+    `).join('');
+  }
+
+  // ---------------- RENDER PUBLIC GIFT SHOP ----------------
+  function ensureGiftShopDom() {
+    let sec = document.getElementById('msGiftShopSection');
+    if (sec) return sec;
+    sec = document.createElement('section');
+    sec.id = 'msGiftShopSection';
+    sec.innerHTML = `
+      <div class="max-w-7xl mx-auto">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:14px;margin-bottom:20px;">
+          <div>
+            <span style="font-size:11px;font-weight:800;letter-spacing:.22em;text-transform:uppercase;color:rgb(var(--crimson-rgb,217 30 54));">🎁 MS GIFT SHOP</span>
+            <h2 id="msShopPublicTitle" style="font-family:var(--font-display,'Montserrat'),sans-serif;font-weight:900;font-size:clamp(26px,4vw,40px);color:rgb(var(--gold-rgb,226 180 59));margin-top:4px;"></h2>
+            <p id="msShopPublicTagline" style="font-size:14px;color:#A6B3C9;max-width:640px;margin-top:6px;line-height:1.55;"></p>
+          </div>
+          <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+            <input id="msShopSearch" type="search" class="ms-input" placeholder="Search gifts..." style="width:200px!important;" oninput="MSLive.setShopSearch(this.value)">
+            <button type="button" class="ms-btn ms-btn-gold" onclick="MSLive.toggleCart(true)">🛍 Bag (<span id="msCartCountBadge">0</span>)</button>
+          </div>
+        </div>
+        <div id="msShopPublicCats" style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px;"></div>
+        <div id="msShopPublicGrid" class="ms-shop-grid"></div>
+      </div>
+    `;
+    const anchor = document.getElementById('book') || document.getElementById('customHtmlModulesRoot') || document.querySelector('footer');
+    if (anchor && anchor.parentNode) anchor.parentNode.insertBefore(sec, anchor);
+    else document.body.appendChild(sec);
+    return sec;
+  }
+
+  function renderGiftShopPublic() {
+    const shop = state.giftShop || {};
+    const sec = ensureGiftShopDom();
+    sec.classList.toggle('ms-shop-on', Boolean(shop.enabled));
+
+    // Toggle existing navbar shop links cleanly
+    ['navShopLinkDesktop', 'navShopLinkMobile'].forEach((id) => {
+      const a = document.getElementById(id);
+      if (!a) return;
+      a.href = '#msGiftShopSection';
+      a.textContent = id === 'navShopLinkDesktop' ? '🎁 Gift Shop' : '🎁 Gift Shop';
+      a.classList.toggle('hidden', !shop.enabled);
+    });
+
+    if (!shop.enabled) return;
+
+    document.getElementById('msShopPublicTitle').textContent = shop.title || 'MS Gift House';
+    document.getElementById('msShopPublicTagline').textContent = shop.tagline || '';
+    const cats = ['All', ...(shop.categories || [])];
+    document.getElementById('msShopPublicCats').innerHTML = cats.map((c) => `
+      <button type="button" class="ms-tab-btn ${activeShopCat === c ? 'ms-tab-active' : ''}" onclick="MSLive.filterShopCat('${esc(c)}')">${esc(c)}</button>
+    `).join('');
+
+    const q = shopSearchQuery.trim().toLowerCase();
+    const list = (shop.products || []).filter((p) => {
+      const okCat = activeShopCat === 'All' || p.category === activeShopCat;
+      const okQ = !q || `${p.name} ${p.desc} ${p.category}`.toLowerCase().includes(q);
+      return okCat && okQ;
+    });
+
+    const grid = document.getElementById('msShopPublicGrid');
+    if (!list.length) {
+      grid.innerHTML = `<div style="grid-column:1/-1;padding:30px;text-align:center;color:#94A3B8;border:1px dashed rgba(255,255,255,.2);border-radius:18px;">No gifts match this filter yet.</div>`;
+      return;
+    }
+
+    grid.innerHTML = list.map((p) => {
+      const out = p.stock === 'Out of Stock';
+      return `
+        <article class="ms-shop-card">
+          <div class="ms-shop-img-box">
+            <img src="${esc(safeUrl(p.image))}" alt="${esc(p.name)}" loading="lazy">
+            ${p.badge ? `<span style="position:absolute;top:10px;left:10px;padding:3px 9px;border-radius:8px;background:rgb(var(--crimson-rgb,217 30 54));color:#fff;font-size:10px;font-weight:900;">${esc(p.badge)}</span>` : ''}
+            <span style="position:absolute;top:10px;right:10px;padding:3px 8px;border-radius:8px;background:rgba(6,8,14,.85);color:${out ? '#FCA5A5' : '#6EE7B7'};font-size:10px;font-weight:800;">${esc(p.stock || 'In Stock')}</span>
+          </div>
+          <div style="padding:15px;display:flex;flex-direction:column;flex:1;justify-content:space-between;gap:12px;">
+            <div>
+              <div style="font-size:10px;font-weight:800;letter-spacing:.14em;color:rgb(var(--gold-rgb,226 180 59));text-transform:uppercase;">${esc(p.category)}</div>
+              <h3 style="font-weight:800;font-size:16px;color:#fff;margin:3px 0 6px;">${esc(p.name)}</h3>
+              <p style="font-size:12px;color:#9ABBC2;line-height:1.5;">${esc(p.desc || '')}</p>
+            </div>
+            <div>
+              <div style="display:flex;align-items:baseline;gap:8px;margin-bottom:10px;">
+                <span style="font-size:20px;font-weight:900;color:rgb(var(--gold-rgb,226 180 59));">${esc(p.price)}</span>
+                ${p.mrp ? `<span style="font-size:12px;color:#64748B;text-decoration:line-through;">${esc(p.mrp)}</span>` : ''}
+              </div>
+              <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                <button type="button" class="ms-btn ms-btn-crimson" style="flex:1;" ${out ? 'disabled' : ''} onclick="MSLive.orderProductWhatsApp('${esc(p.id)}')">${out ? 'Sold Out' : 'WhatsApp Order'}</button>
+                <button type="button" class="ms-btn ms-btn-ghost" ${out ? 'disabled' : ''} onclick="MSLive.addToCart('${esc(p.id)}')">+ Bag</button>
+                <button type="button" class="ms-btn ms-btn-ghost" ${out ? 'disabled' : ''} onclick="MSLive.orderProductEmail('${esc(p.id)}')" title="Order via Gmail">✉</button>
+              </div>
+            </div>
+          </div>
+        </article>
+      `;
+    }).join('');
+    updateCartBadge();
+  }
+
+  function updateCartBadge() {
+    const count = cart.reduce((a, b) => a + (b.qty || 1), 0);
+    const badge = document.getElementById('msCartCountBadge');
+    if (badge) badge.textContent = String(count);
+    const box = document.getElementById('msCartItems');
+    const totEl = document.getElementById('msCartTotal');
+    if (!box) return;
+    if (!cart.length) {
+      box.innerHTML = `<div style="text-align:center;color:#64748B;padding:30px 10px;">Your gift bag is empty.</div>`;
+      if (totEl) totEl.textContent = '₹0';
+      return;
+    }
+    let total = 0;
+    box.innerHTML = cart.map((it) => {
+      const p = (state.giftShop.products || []).find((x) => x.id === it.id);
+      if (!p) return '';
+      const sub = parsePrice(p.price) * it.qty;
+      total += sub;
+      return `
+        <div style="display:flex;gap:10px;background:rgba(16,29,56,.42);border:1px solid rgba(255,255,255,.1);border-radius:12px;padding:8px;align-items:center;">
+          <img src="${esc(safeUrl(p.image))}" alt="" style="width:52px;height:52px;object-fit:cover;border-radius:8px;flex-shrink:0;">
+          <div style="flex:1;min-width:0;">
+            <div style="font-size:12px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${esc(p.name)}</div>
+            <div style="font-size:11px;color:rgb(var(--gold-rgb,226 180 59));">${esc(p.price)} × ${it.qty}</div>
+          </div>
+          <div style="display:flex;gap:4px;">
+            <button type="button" class="ms-btn ms-btn-ghost" style="padding:4px 8px;" onclick="MSLive.qtyCart('${esc(it.id)}',-1)">−</button>
+            <button type="button" class="ms-btn ms-btn-ghost" style="padding:4px 8px;" onclick="MSLive.qtyCart('${esc(it.id)}',1)">+</button>
+          </div>
+        </div>
+      `;
+    }).join('');
+    if (totEl) totEl.textContent = '₹' + total.toLocaleString('en-IN');
+  }
+
+  // ---------------- GITHUB CONTENTS + BLOB API ----------------
+  function getGhConfig() {
+    const owner = (ghCreds.owner || '').trim();
+    const repo = (ghCreds.repo || '').trim();
+    const branch = (ghCreds.branch || 'main').trim();
+    const path = (ghCreds.path || 'index.html').trim().replace(/^\/+/, '');
+    const token = (ghCreds.token || '').trim();
+    if (!owner || !repo || !token) {
+      throw new Error('GitHub Sync tab-la Owner, Repo, and Token fill panni Save pannunga!');
+    }
+    return { owner, repo, branch, path, token, isPrivate: Boolean(ghCreds.isPrivate) };
+  }
+
+  async function ghRequest(url, token, options = {}) {
+    const res = await fetch(url, {
+      ...options,
+      cache: 'no-store',
+      headers: {
+        'Authorization': `Bearer ${token}`,
+        'Accept': 'application/vnd.github+json',
+        ...(options.headers || {})
+      }
+    });
+    if (!res.ok) {
+      let detail = '';
+      try { const j = await res.json(); detail = j.message || ''; } catch {}
+      throw new Error(`GitHub ${res.status}: ${detail || res.statusText}`);
+    }
+    return res.json();
+  }
+
+  async function uploadFileToGitHub(file, folder) {
+    if (!file) return null;
+    if (file.type.startsWith('video/') && file.size > 20 * 1024 * 1024) {
+      throw new Error('Video 20 MB mela irukku! Please compress < 20 MB or paste direct MP4 link.');
+    }
+    if (file.size > 25 * 1024 * 1024) {
+      throw new Error('File 25 MB mela irukku — external URL paste pannunga.');
+    }
+    const { owner, repo, branch, token, isPrivate } = getGhConfig();
+    const filePath = `assets/${folder}/${Date.now()}-${cleanFileName(file.name)}`;
+    const encodedPath = filePath.split('/').map(encodeURIComponent).join('/');
+    log(`Uploading ${file.name} (${(file.size / 1024).toFixed(1)} KB) -> ${filePath}...`);
+    const buf = await file.arrayBuffer();
+    const b64 = arrayBufferToBase64(buf);
+    await ghRequest(`https://api.github.com/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/contents/${encodedPath}`, token, {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        message: `MS Creation upload: ${filePath}`,
+        content: b64,
+        branch
+      })
+    });
+    log(`Uploaded OK: ${filePath}`);
+    if (isPrivate) return `./${filePath}`;
+    return `https://raw.githubusercontent.com/${owner}/${repo}/${branch}/${filePath}?v=${Date.now()}`;
+  }
+
+  function injectStateIntoHtml(html) {
+    const safeJson = JSON.stringify(state, null, 2).replace(/<\//g, '<\\/');
+    const block = `<script id="msLiveConfig" type="application/json">\n${safeJson}\n</script>`;
+    const re = /<script\s+id=["']msLiveConfig["']\s+type=["']application\/json["']>[\s\S]*?<\/script>/i;
+    let out = re.test(html) ? html.replace(re, () => block) : html.replace(/<\/body>/i, () => `${block}\n</body>`);
+
+    // Also keep #bakedDesignState theme vars synced if user changed colors
+    const t = state.theme || {};
+    const bakedRe = /(<script\s+id=["']bakedDesignState["']\s+type=["']application\/json["']>)([\s\S]*?)(<\/script>)/i;
+    if (bakedRe.test(out) && (t.obsidian || t.navy || t.crimson || t.gold || t.fontDisplay || t.glassBlur || t.cardRadius)) {
+      out = out.replace(bakedRe, (m, open, jsonStr, close) => {
+        try {
+          const obj = JSON.parse(jsonStr);
+          obj.vars = obj.vars || {};
+          if (t.obsidian) obj.vars['--obsidian'] = t.obsidian;
+          if (t.navy) obj.vars['--navy'] = t.navy;
+          if (t.crimson) obj.vars['--crimson'] = t.crimson;
+          if (t.gold) obj.vars['--gold'] = t.gold;
+          if (t.fontDisplay) obj.vars['--font-display'] = t.fontDisplay;
+          if (t.glassBlur) obj.vars['--glass-blur'] = t.glassBlur;
+          if (t.cardRadius) obj.vars['--card-radius'] = t.cardRadius;
+          return `${open}${JSON.stringify(obj).replace(/<\//g, '<\\/')}${close}`;
+        } catch { return m; }
+      });
+    }
+    return out;
+  }
+
+  async function pushConfigToGitHub(isAuto = false) {
+    const btn = document.getElementById('msTopPushBtn');
+    try {
+      const { owner, repo, branch, path, token } = getGhConfig();
+      if (btn) { btn.disabled = true; btn.textContent = '⏳ Pushing...'; }
+      log(`Fetching latest ${path} from ${owner}/${repo}@${branch}...`);
+
+      const encodedPath = path.split('/').map(encodeURIComponent).join('/');
+      const meta = await ghRequest(
+        `https://api.github.com/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/contents/${encodedPath}?ref=${encodeURIComponent(branch)}&t=${Date.now()}`,
+        token
+      );
+
+      let b64 = meta.content;
+      if (!b64 || meta.encoding === 'none') {
+        log('File > 1 MB detected — fetching full content via Git Blobs API...');
+        const blob = await ghRequest(
+          `https://api.github.com/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/git/blobs/${meta.sha}`,
+          token
+        );
+        b64 = blob.content;
+      }
+
+      const currentHtml = base64ToUtf8(b64);
+      state.updatedAt = new Date().toISOString();
+      const updatedHtml = injectStateIntoHtml(currentHtml);
+
+      log(`Committing updated ${path} (${(updatedHtml.length / 1024).toFixed(1)} KB)...`);
+      await ghRequest(
+        `https://api.github.com/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/contents/${encodedPath}`,
+        token,
+        {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            message: `MS Creation Live Update (${new Date().toLocaleString('en-IN')})`,
+            content: utf8ToBase64(updatedHtml),
+            sha: meta.sha,
+            branch
+          })
+        }
+      );
+
+      localStorage.removeItem(DRAFT_KEY);
+      log('✅ Live push SUCCESS! GitHub Pages rebuild ~30s–2 min.');
+      toast(isAuto ? '☁ Auto-pushed live to GitHub!' : '✅ GitHub updated! Live for all visitors in ~30s–2 min.');
+    } catch (e) {
+      log(`❌ Push failed: ${e.message}`);
+      toast(`Error: ${e.message}`, 4200);
+    } finally {
+      if (btn) { btn.disabled = false; btn.textContent = '☁ Push Live to GitHub'; }
+    }
+  }
+
+  // ---------------- SYNC ADMIN UI CONTROLS ----------------
+  function syncAdminInputs() {
+    const val = (id, v) => { const el = document.getElementById(id); if (el) el.value = v ?? ''; };
+    const sw = (id, on) => { const el = document.getElementById(id); if (el) el.setAttribute('aria-checked', on ? 'true' : 'false'); };
+
+    val('ghOwner', ghCreds.owner || '');
+    val('ghRepo', ghCreds.repo || '');
+    val('ghBranch', ghCreds.branch || 'main');
+    val('ghPath', ghCreds.path || 'index.html');
+    val('ghToken', ghCreds.token || '');
+    sw('ghAutoPushSw', ghCreds.autoPush);
+    sw('ghPrivateSw', ghCreds.isPrivate);
+
+    val('inpLogoUrl', state.brand.logoUrl || '');
+    val('inpPortraitUrl', state.brand.portraitUrl || '');
+    val('inpHeroTitle', state.brand.heroTitle || '');
+    val('inpHeroSubtitle', state.brand.heroSubtitle || '');
+    val('inpHeroOwner', state.brand.heroOwner || '');
+    val('inpHeroTagline', state.brand.heroTagline || '');
+
+    if (state.theme.obsidian) val('colObsidian', state.theme.obsidian);
+    if (state.theme.navy) val('colNavy', state.theme.navy);
+    if (state.theme.crimson) val('colCrimson', state.theme.crimson);
+    if (state.theme.gold) val('colGold', state.theme.gold);
+    val('selFontDisplay', state.theme.fontDisplay || '');
+    const blurPx = parseInt(state.theme.glassBlur || '18', 10) || 18;
+    const radPx = parseInt(state.theme.cardRadius || '24', 10) || 24;
+    val('rngGlassBlur', blurPx);
+    val('rngCardRadius', radPx);
+    document.getElementById('lblGlassBlur').textContent = `${blurPx}px`;
+    document.getElementById('lblCardRadius').textContent = `${radPx}px`;
+
+    sw('bgvEnabledSw', state.bgVideo.enabled);
+    val('inpBgvUrl', state.bgVideo.url || '');
+    val('rngBgvOpacity', state.bgVideo.opacity ?? 42);
+    val('rngBgvDim', state.bgVideo.dim ?? 56);
+    val('rngBgvBlur', state.bgVideo.blur ?? 0);
+    val('selBgvSpeed', String(state.bgVideo.speed ?? 1));
+    document.getElementById('lblBgvOpacity').textContent = `${state.bgVideo.opacity ?? 42}%`;
+    document.getElementById('lblBgvDim').textContent = `${state.bgVideo.dim ?? 56}%`;
+    document.getElementById('lblBgvBlur').textContent = `${state.bgVideo.blur ?? 0}px`;
+    sw('bgvHideLivelySw', state.bgVideo.hideLively);
+    sw('bgvPauseMobSw', state.bgVideo.pauseMobile !== false);
+
+    sw('introEnabledSw', state.intro.enabled);
+    sw('introNleSw', state.intro.nleHudEnabled);
+    sw('introOnceSw', state.intro.oncePerSession);
+    val('selIntroDur', state.intro.duration || 'cinema');
+    val('inpIntroPresenter', state.intro.presenter || '');
+    val('inpIntroName', state.intro.subtitleName || '');
+    val('inpIntroRole', state.intro.subtitleRole || '');
+
+    document.getElementById('msIntroChoicesGrid').innerHTML = INTRO_CHOICES.map((c) => `
+      <button type="button" class="ms-intro-choice ${state.intro.choice === c.id ? 'ms-selected' : ''}" onclick="MSLive.selectIntroChoice('${c.id}')">
+        <div class="ms-intro-swatch" style="background:${c.swatchBg};color:${c.swatchCol};">MR.SHADOW</div>
+        <div style="font-size:12px;font-weight:800;color:#fff;">${esc(c.name)}</div>
+        <div style="font-size:11px;color:#9ABBC2;margin-top:2px;">${esc(c.desc)}</div>
+      </button>
+    `).join('');
+
+    sw('shopEnabledSw', state.giftShop.enabled);
+    val('shopTitleInp', state.giftShop.title || '');
+    val('shopTaglineInp', state.giftShop.tagline || '');
+    val('shopCatsInp', (state.giftShop.categories || []).join(', '));
+    val('shopWaInp', state.giftShop.whatsapp || '');
+    val('shopEmailInp', state.giftShop.email || '');
+
+    const catSel = document.getElementById('prodCat');
+    if (catSel) {
+      const prev = catSel.value;
+      catSel.innerHTML = (state.giftShop.categories || []).map((c) => `<option value="${esc(c)}">${esc(c)}</option>`).join('');
+      if (prev) catSel.value = prev;
+    }
+
+    renderMediaAdminList();
+    renderShopAdminList();
+  }
+
+  function renderMediaAdminList() {
+    const items = state.mediaItems || [];
+    document.getElementById('msMediaCount').textContent = String(items.length);
+    const box = document.getElementById('msMediaAdminList');
+    if (!items.length) {
+      box.innerHTML = `<div style="font-size:12px;color:#64748B;">No custom uploads yet.</div>`;
+      return;
+    }
+    box.innerHTML = items.map((it, idx) => `
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;background:rgba(5,7,13,.65);border:1px solid rgba(255,255,255,.08);border-radius:12px;padding:8px 10px;flex-wrap:wrap;">
+        <div style="min-width:0;flex:1;">
+          <div style="font-size:13px;font-weight:800;color:#fff;">${it.type === 'video' ? '🎬' : '🖼️'} ${esc(it.title)}</div>
+          <div style="font-size:11px;color:#94A3B8;">${esc(it.category || '')} • ${esc(it.software || '')}</div>
+        </div>
+        <div style="display:flex;gap:6px;">
+          <button type="button" class="ms-btn ms-btn-ghost" onclick="MSLive.moveMedia(${idx},-1)">↑</button>
+          <button type="button" class="ms-btn ms-btn-ghost" onclick="MSLive.moveMedia(${idx},1)">↓</button>
+          <button type="button" class="ms-btn ms-btn-danger" onclick="MSLive.deleteMedia('${esc(it.id)}')">Delete</button>
+        </div>
+      </div>
+    `).join('');
+  }
+
+  function renderShopAdminList() {
+    const prods = state.giftShop.products || [];
+    document.getElementById('msProdCount').textContent = String(prods.length);
+    const box = document.getElementById('msShopAdminList');
+    if (!prods.length) {
+      box.innerHTML = `<div style="font-size:12px;color:#64748B;">No products added yet.</div>`;
+      return;
+    }
+    box.innerHTML = prods.map((p, idx) => `
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;background:rgba(5,7,13,.68);border:1px solid rgba(255,255,255,.08);border-radius:12px;padding:8px 10px;flex-wrap:wrap;">
+        <div style="display:flex;align-items:center;gap:10px;flex:1;min-width:180px;">
+          <img src="${esc(safeUrl(p.image))}" alt="" style="width:46px;height:46px;border-radius:9px;object-fit:cover;">
+          <div style="min-width:0;">
+            <div style="font-size:13px;font-weight:800;color:#fff;">${esc(p.name)}</div>
+            <div style="font-size:11px;color:rgb(var(--gold-rgb,226 180 59));">${esc(p.price)} • ${esc(p.category)} • ${esc(p.stock || 'In Stock')}</div>
+          </div>
+        </div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;">
+          <button type="button" class="ms-btn ms-btn-ghost" onclick="MSLive.moveProd(${idx},-1)">↑</button>
+          <button type="button" class="ms-btn ms-btn-ghost" onclick="MSLive.moveProd(${idx},1)">↓</button>
+          <button type="button" class="ms-btn ms-btn-gold" onclick="MSLive.editProduct('${esc(p.id)}')">Edit</button>
+          <button type="button" class="ms-btn ms-btn-danger" onclick="MSLive.deleteProduct('${esc(p.id)}')">Delete</button>
+        </div>
+      </div>
+    `).join('');
+  }
+
+  // ---------------- PUBLIC API ----------------
+  function togglePanel(force) {
+    const ov = document.getElementById('msAdminOverlay');
+    if (!ov) return;
+    const willOpen = typeof force === 'boolean' ? force : !ov.classList.contains('ms-open');
+    ov.classList.toggle('ms-open', willOpen);
+    if (willOpen) syncAdminInputs();
+  }
+
+  function openTab(name) {
+    document.querySelectorAll('.ms-tab-btn').forEach((b) => b.classList.toggle('ms-tab-active', b.dataset.msTab === name));
+    document.querySelectorAll('.ms-pane').forEach((p) => p.classList.toggle('ms-pane-active', p.dataset.msPane === name));
+  }
+
+  // Ctrl+M global shortcut
+  document.addEventListener('keydown', (e) => {
+    if ((e.ctrlKey || e.metaKey) && !e.shiftKey && !e.altKey && e.key.toLowerCase() === 'm') {
+      e.preventDefault();
+      togglePanel();
+    } else if (e.key === 'Escape') {
+      closeLightbox();
+      togglePanel(false);
+    }
+  });
+
+  function closeLightbox() {
+    const lb = document.getElementById('msMediaLightbox');
+    const st = document.getElementById('msLbStage');
+    if (lb) lb.classList.remove('ms-lb-open');
+    if (st) st.innerHTML = '';
+  }
+
+  window.MSLive = {
+    togglePanel,
+    openTab,
+    previewIntro,
+    pushConfigToGitHub,
+    closeLightbox,
+
+    saveGhCreds() {
+      ghCreds = {
+        ...ghCreds,
+        owner: document.getElementById('ghOwner').value.trim(),
+        repo: document.getElementById('ghRepo').value.trim(),
+        branch: document.getElementById('ghBranch').value.trim() || 'main',
+        path: document.getElementById('ghPath').value.trim() || 'index.html',
+        token: document.getElementById('ghToken').value.trim()
+      };
+      localStorage.setItem(GH_KEY, JSON.stringify(ghCreds));
+      log('Credentials saved locally (never uploaded to GitHub).');
+      toast('💾 GitHub settings saved locally!');
+    },
+    toggleGhBool(key) {
+      ghCreds[key] = !ghCreds[key];
+      localStorage.setItem(GH_KEY, JSON.stringify(ghCreds));
+      syncAdminInputs();
+    },
+    async testGhConnection() {
+      try {
+        this.saveGhCreds();
+        const { owner, repo, branch, path, token } = getGhConfig();
+        const enc = path.split('/').map(encodeURIComponent).join('/');
+        const data = await ghRequest(`https://api.github.com/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/contents/${enc}?ref=${encodeURIComponent(branch)}`, token);
+        log(`Connected! Found ${data.path} (${(data.size / 1024).toFixed(1)} KB, sha: ${data.sha.slice(0,7)})`);
+        toast('✅ GitHub Connected Successfully!');
+      } catch (e) {
+        log(`Connection error: ${e.message}`);
+        toast(`❌ ${e.message}`, 4000);
+      }
+    },
+    wipeGhToken() {
+      ghCreds.token = '';
+      localStorage.setItem(GH_KEY, JSON.stringify(ghCreds));
+      syncAdminInputs();
+      log('GitHub token wiped from this browser.');
+      toast('🗑 Token removed safely.');
+    },
+    discardDraft() {
+      localStorage.removeItem(DRAFT_KEY);
+      state = structuredClone ? structuredClone(DEFAULT_STATE) : JSON.parse(JSON.stringify(DEFAULT_STATE));
+      applyBrandAndTheme();
+      applyBgVideo();
+      applyIntroSettings(false);
+      renderUploadedShowcase();
+      renderGiftShopPublic();
+      syncAdminInputs();
+      toast('↺ Reloaded live committed version.');
+    },
+    downloadFullHtmlBackup() {
+      const html = injectStateIntoHtml('<!DOCTYPE html>\n' + document.documentElement.outerHTML);
+      const blob = new Blob([html], { type: 'text/html;charset=utf-8' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'ms-creation-backup-index.html';
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+    },
+
+    // Brand & Theme
+    async uploadBrandAsset(input, field, folder) {
+      const file = input.files && input.files[0];
+      if (!file) return;
+      try {
+        const preview = URL.createObjectURL(file);
+        state.brand[field] = preview;
+        applyBrandAndTheme();
+        const url = await uploadFileToGitHub(file, folder);
+        state.brand[field] = url;
+        applyBrandAndTheme();
+        syncAdminInputs();
+        saveDraft(true);
+        toast('✅ Uploaded to GitHub! Click Push Live if Auto-Push is OFF.');
+      } catch (e) {
+        log(`Upload error: ${e.message}`);
+        toast(`⚠ ${e.message}`, 4200);
+      } finally { input.value = ''; }
+    },
+    setBrandField(k, v) {
+      state.brand[k] = v;
+      applyBrandAndTheme();
+      saveDraft(false);
+    },
+    setThemeField(k, v) {
+      state.theme[k] = v;
+      applyBrandAndTheme();
+      if (k === 'glassBlur') document.getElementById('lblGlassBlur').textContent = v;
+      if (k === 'cardRadius') document.getElementById('lblCardRadius').textContent = v;
+      saveDraft(false);
+    },
+    applyThemePreset(obs, nav, cri, gld) {
+      state.theme.obsidian = obs;
+      state.theme.navy = nav;
+      state.theme.crimson = cri;
+      state.theme.gold = gld;
+      applyBrandAndTheme();
+      syncAdminInputs();
+      saveDraft(true);
+      toast('🎨 Theme preset applied!');
+    },
+
+    // Background Video
+    toggleBgvBool(k) {
+      state.bgVideo[k] = !state.bgVideo[k];
+      applyBgVideo();
+      syncAdminInputs();
+      saveDraft(true);
+    },
+    setBgvField(k, v) {
+      state.bgVideo[k] = v;
+      applyBgVideo();
+      if (k === 'opacity') document.getElementById('lblBgvOpacity').textContent = `${v}%`;
+      if (k === 'dim') document.getElementById('lblBgvDim').textContent = `${v}%`;
+      if (k === 'blur') document.getElementById('lblBgvBlur').textContent = `${v}px`;
+      saveDraft(false);
+    },
+    setBgvUrlPreset(u) {
+      state.bgVideo.url = u;
+      state.bgVideo.enabled = true;
+      applyBgVideo();
+      syncAdminInputs();
+      saveDraft(true);
+      toast('🎬 Background video preset loaded!');
+    },
+    async uploadBgVideo(input) {
+      const file = input.files && input.files[0];
+      if (!file) return;
+      try {
+        state.bgVideo.url = URL.createObjectURL(file);
+        state.bgVideo.enabled = true;
+        applyBgVideo();
+        const url = await uploadFileToGitHub(file, 'bg-video');
+        state.bgVideo.url = url;
+        applyBgVideo();
+        syncAdminInputs();
+        saveDraft(true);
+        toast('✅ Background video uploaded to GitHub!');
+      } catch (e) {
+        log(`BG Video upload error: ${e.message}`);
+        toast(`⚠ ${e.message}`, 4500);
+      } finally { input.value = ''; }
+    },
+
+    // Media Uploads
+    async addMediaItem() {
+      const title = document.getElementById('medTitle').value.trim();
+      const type = document.getElementById('medType').value;
+      const category = document.getElementById('medCat').value.trim() || 'Studio Work';
+      const software = document.getElementById('medSoftware').value.trim() || 'CapCut • DaVinci Resolve';
+      const desc = document.getElementById('medDesc').value.trim();
+      const fileInput = document.getElementById('medFile');
+      let url = document.getElementById('medUrl').value.trim();
+
+      if (!title) { toast('Title enter pannunga!'); return; }
+      try {
+        if (fileInput.files && fileInput.files[0]) {
+          url = await uploadFileToGitHub(fileInput.files[0], 'showcase');
+        }
+        if (!safeUrl(url)) { toast('Valid file upload or https:// URL kudunga!'); return; }
+        state.mediaItems.unshift({
+          id: 'med-' + Date.now(),
+          type, title, category, software, desc, url,
+          createdAt: new Date().toISOString()
+        });
+        document.getElementById('medTitle').value = '';
+        document.getElementById('medDesc').value = '';
+        document.getElementById('medUrl').value = '';
+        fileInput.value = '';
+        renderUploadedShowcase();
+        renderMediaAdminList();
+        saveDraft(true);
+        toast('✅ Media added to Work Showcase!');
+      } catch (e) {
+        log(`Media error: ${e.message}`);
+        toast(`⚠ ${e.message}`, 4200);
+      }
+    },
+    deleteMedia(id) {
+      state.mediaItems = (state.mediaItems || []).filter((x) => x.id !== id);
+      renderUploadedShowcase();
+      renderMediaAdminList();
+      saveDraft(true);
+    },
+    moveMedia(idx, dir) {
+      const arr = state.mediaItems || [];
+      const to = idx + dir;
+      if (to < 0 || to >= arr.length) return;
+      [arr[idx], arr[to]] = [arr[to], arr[idx]];
+      renderUploadedShowcase();
+      renderMediaAdminList();
+      saveDraft(true);
+    },
+    openLightbox(id) {
+      const it = (state.mediaItems || []).find((x) => x.id === id);
+      if (!it) return;
+      document.getElementById('msLbTitle').textContent = it.title;
+      document.getElementById('msLbMeta').textContent = `${it.category || ''} • ${it.software || ''}`;
+      document.getElementById('msLbDesc').textContent = it.desc || '';
+      const stage = document.getElementById('msLbStage');
+      stage.innerHTML = it.type === 'video'
+        ? `<video src="${esc(safeUrl(it.url))}" controls autoplay playsinline style="max-width:100%;max-height:70vh;"></video>`
+        : `<img src="${esc(safeUrl(it.url))}" alt="${esc(it.title)}" style="max-width:100%;max-height:70vh;object-fit:contain;">`;
+      document.getElementById('msMediaLightbox').classList.add('ms-lb-open');
+    },
+
+    // Intro
+    toggleIntroBool(k) {
+      state.intro[k] = !state.intro[k];
+      applyIntroSettings(false);
+      syncAdminInputs();
+      saveDraft(true);
+    },
+    selectIntroChoice(id) {
+      state.intro.choice = id;
+      lockIntroClass();
+      syncAdminInputs();
+      saveDraft(true);
+      toast('✨ Intro style selected! Preview button press pannunga.');
+    },
+    setIntroField(k, v) {
+      state.intro[k] = v;
+      lockIntroClass();
+      saveDraft(false);
+    },
+
+    // Gift Shop Admin
+    toggleShopEnabled() {
+      state.giftShop.enabled = !state.giftShop.enabled;
+      renderGiftShopPublic();
+      syncAdminInputs();
+      saveDraft(true);
+      toast(state.giftShop.enabled ? '🎁 Gift Shop ON — visible in navbar!' : 'Gift Shop hidden.');
+    },
+    setShopField(k, v) {
+      state.giftShop[k] = v;
+      renderGiftShopPublic();
+      saveDraft(false);
+    },
+    setShopCategories(csv) {
+      const cats = csv.split(',').map((s) => s.trim()).filter(Boolean);
+      state.giftShop.categories = cats.length ? cats : ['General'];
+      activeShopCat = 'All';
+      renderGiftShopPublic();
+      syncAdminInputs();
+      saveDraft(true);
+    },
+    filterShopCat(c) {
+      activeShopCat = c;
+      renderGiftShopPublic();
+    },
+    setShopSearch(q) {
+      shopSearchQuery = q;
+      renderGiftShopPublic();
+    },
+    resetProductForm() {
+      document.getElementById('prodEditId').value = '';
+      document.getElementById('msProdFormHeading').textContent = 'Add New Gift Product';
+      ['prodName','prodPrice','prodMrp','prodBadge','prodDesc','prodImgUrl'].forEach((id) => {
+        const el = document.getElementById(id); if (el) el.value = '';
+      });
+      document.getElementById('prodStock').value = 'In Stock';
+      document.getElementById('prodImgFile').value = '';
+    },
+    async saveProduct() {
+      const id = document.getElementById('prodEditId').value;
+      const name = document.getElementById('prodName').value.trim();
+      const category = document.getElementById('prodCat').value || 'General';
+      const stock = document.getElementById('prodStock').value || 'In Stock';
+      const price = document.getElementById('prodPrice').value.trim();
+      const mrp = document.getElementById('prodMrp').value.trim();
+      const badge = document.getElementById('prodBadge').value.trim();
+      const desc = document.getElementById('prodDesc').value.trim();
+      const fileInp = document.getElementById('prodImgFile');
+      let image = document.getElementById('prodImgUrl').value.trim();
+
+      if (!name || !price) { toast('Product name & price enter pannunga!'); return; }
+      try {
+        if (fileInp.files && fileInp.files[0]) {
+          image = await uploadFileToGitHub(fileInp.files[0], 'gift-shop');
+        }
+        if (!image) { toast('Product photo upload or URL kudunga!'); return; }
+        const rec = { id: id || ('gift-' + Date.now()), name, category, stock, price, mrp, badge, desc, image };
+        state.giftShop.products = state.giftShop.products || [];
+        if (id) {
+          const i = state.giftShop.products.findIndex((p) => p.id === id);
+          if (i >= 0) state.giftShop.products[i] = rec;
+        } else {
+          state.giftShop.products.unshift(rec);
+        }
+        this.resetProductForm();
+        renderGiftShopPublic();
+        renderShopAdminList();
+        saveDraft(true);
+        toast('✅ Gift product saved!');
+      } catch (e) {
+        log(`Product save error: ${e.message}`);
+        toast(`⚠ ${e.message}`, 4200);
+      }
+    },
+    editProduct(id) {
+      const p = (state.giftShop.products || []).find((x) => x.id === id);
+      if (!p) return;
+      document.getElementById('prodEditId').value = p.id;
+      document.getElementById('msProdFormHeading').textContent = `Editing: ${p.name}`;
+      document.getElementById('prodName').value = p.name || '';
+      document.getElementById('prodCat').value = p.category || '';
+      document.getElementById('prodStock').value = p.stock || 'In Stock';
+      document.getElementById('prodPrice').value = p.price || '';
+      document.getElementById('prodMrp').value = p.mrp || '';
+      document.getElementById('prodBadge').value = p.badge || '';
+      document.getElementById('prodDesc').value = p.desc || '';
+      document.getElementById('prodImgUrl').value = p.image || '';
+      document.getElementById('prodName').focus();
+    },
+    deleteProduct(id) {
+      state.giftShop.products = (state.giftShop.products || []).filter((x) => x.id !== id);
+      renderGiftShopPublic();
+      renderShopAdminList();
+      saveDraft(true);
+    },
+    moveProd(idx, dir) {
+      const arr = state.giftShop.products || [];
+      const to = idx + dir;
+      if (to < 0 || to >= arr.length) return;
+      [arr[idx], arr[to]] = [arr[to], arr[idx]];
+      renderGiftShopPublic();
+      renderShopAdminList();
+      saveDraft(true);
+    },
+    jumpToGiftShop() {
+      if (!state.giftShop.enabled) {
+        state.giftShop.enabled = true;
+        renderGiftShopPublic();
+        syncAdminInputs();
+      }
+      togglePanel(false);
+      document.getElementById('msGiftShopSection').scrollIntoView({ behavior: 'smooth' });
+    },
+
+    // Public Cart & Hidden-Contact Order Routing
+    toggleCart(force) {
+      const d = document.getElementById('msCartDrawer');
+      if (!d) return;
+      d.classList.toggle('ms-cart-open', typeof force === 'boolean' ? force : !d.classList.contains('ms-cart-open'));
+      updateCartBadge();
+    },
+    addToCart(id) {
+      const found = cart.find((x) => x.id === id);
+      if (found) found.qty += 1;
+      else cart.push({ id, qty: 1 });
+      localStorage.setItem(CART_KEY, JSON.stringify(cart));
+      updateCartBadge();
+      toast('🛍 Added to gift bag!');
+    },
+    qtyCart(id, delta) {
+      const idx = cart.findIndex((x) => x.id === id);
+      if (idx < 0) return;
+      cart[idx].qty += delta;
+      if (cart[idx].qty <= 0) cart.splice(idx, 1);
+      localStorage.setItem(CART_KEY, JSON.stringify(cart));
+      updateCartBadge();
+    },
+    clearCart() {
+      cart = [];
+      localStorage.setItem(CART_KEY, '[]');
+      updateCartBadge();
+    },
+    orderProductWhatsApp(id) {
+      const p = (state.giftShop.products || []).find((x) => x.id === id);
+      if (!p) return;
+      const wa = (state.giftShop.whatsapp || DEFAULT_WA).replace(/[^\d]/g, '');
+      const text = `Hi MS Gift Shop! I'd like to order:\n• ${p.name} (${p.price})\nCategory: ${p.category}\nPlease share customization & delivery details.`;
+      window.open(`https://wa.me/${wa}?text=${encodeURIComponent(text)}`, '_blank', 'noopener');
+    },
+    orderProductEmail(id) {
+      const p = (state.giftShop.products || []).find((x) => x.id === id);
+      if (!p) return;
+      const em = (state.giftShop.email || DEFAULT_EMAIL).trim();
+      const subj = `Gift Order: ${p.name} (${p.price})`;
+      const body = `Hi MS Gift Shop,\n\nI want to order:\nProduct: ${p.name}\nPrice: ${p.price}\nCategory: ${p.category}\n\nPlease reply with customization & delivery info.`;
+      window.location.href = `mailto:${em}?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(body)}`;
+    },
+    checkoutCartWhatsApp() {
+      if (!cart.length) { toast('Bag empty!'); return; }
+      const wa = (state.giftShop.whatsapp || DEFAULT_WA).replace(/[^\d]/g, '');
+      let total = 0;
+      const lines = cart.map((it) => {
+        const p = (state.giftShop.products || []).find((x) => x.id === it.id);
+        if (!p) return '';
+        total += parsePrice(p.price) * it.qty;
+        return `• ${p.name} x${it.qty} (${p.price} each)`;
+      }).filter(Boolean);
+      const text = `Hi MS Gift Shop! New Bag Order:\n${lines.join('\n')}\nEstimated Total: ₹${total.toLocaleString('en-IN')}\nPlease confirm delivery details.`;
+      window.open(`https://wa.me/${wa}?text=${encodeURIComponent(text)}`, '_blank', 'noopener');
+    }
+  };
+
+  // Boot immediately on DOM ready
+  function boot() {
+    applyIntroSettings(true);
+    applyBrandAndTheme();
+    applyBgVideo();
+    renderUploadedShowcase();
+    renderGiftShopPublic();
+    updateCartBadge();
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
+  else boot();
+})();
+</script>
+<!-- ==================== END MS CREATION UPGRADE BLOCK ==================== -->
 </body>
 </html>
