@@ -77,17 +77,17 @@
     }
   ],
   "theme": {
-    "useDefault": true,
+    "useDefault": false,
     "obsidian": "#0A0A0D",
     "navy": "#101D38",
     "crimson": "#D91E36",
     "gold": "#E2B43B",
     "crisp": "#F5F7FA",
     "slate": "#A6B3C9",
-    "fontDisplay": "Montserrat",
+    "fontDisplay": "var",
     "fontHeading": "Outfit",
     "fontBody": "Inter",
-    "cardRadius": 24,
+    "cardRadius": 15,
     "glassBlur": 18,
     "heroScale": 100,
     "heroTracking": 5
@@ -120,11 +120,11 @@
     "shutters": true
   },
   "adapt": {
-    "enabled": false,
-    "title": "",
-    "customCss": "",
-    "customHtml": "",
-    "customFontHref": "",
+    "enabled": true,
+    "title": "ms-creation-final-v3",
+    "customCss": ":root {\n      --obsidian: #0A0A0D;\n      --obsidian-rgb: 10 10 13;\n      --navy: #101D38;\n      --navy-rgb: 16 29 56;\n      --crimson: #D91E36;\n      --crimson-rgb: 217 30 54;\n      --gold: #E2B43B;\n      --gold-rgb: 226 180 59;\n      --crisp: #F5F7FA;\n      --crisp-rgb: 245 247 250;\n      --slate: #A6B3C9;\n      --slate-rgb: 166 179 201;\n      --font-display: 'Montserrat';\n      --font-heading: 'Outfit';\n      --font-body: 'Inter';\n      --glass-blur: 18px;\n      --card-radius: 24px;\n      --hero-scale: 1;\n      --hero-tracking: 0.05em;\n      --bg-video-opacity: 0.62;\n      --bg-video-scrim: 0.56;\n      --bg-video-blur: 0px;\n      --lively-opacity: 0.85;\n      --intro-accent-1: #E2B43B;\n      --intro-accent-2: #D91E36;\n      --intro-bg: #050508;\n      --intro-font: 'Montserrat';\n    }\n\n    * { box-sizing: border-box; }\n\n    html, body {\n      background-color: var(--obsidian);\n      color: var(--crisp);\n      font-family: var(--font-body), 'Inter', system-ui, sans-serif;\n      overflow-x: hidden;\n      -webkit-tap-highlight-color: transparent;\n      min-height: 100%;\n    }\n\n    /* Scroll Playhead */\n    #scrollPlayhead {\n      position: fixed;\n      top: 0; left: 0;\n      height: 3px; width: 0%;\n      z-index: 90;\n      background: linear-gradient(90deg, var(--crimson) 0%, var(--gold) 70%, #FFF5CC 100%);\n      box-shadow: 0 0 12px rgb(var(--gold-rgb) / 0.75);\n      pointer-events: none;\n    }\n\n    /* Background Layer 0: Matte Black Base + Grain */\n    .ambient-studio {\n      position: fixed; inset: 0; z-index: 0; pointer-events: none;\n      background-color: var(--obsidian);\n      background-image: radial-gradient(circle at 50% 42%, rgb(var(--navy-rgb) / 0.24) 0%, rgb(var(--obsidian-rgb) / 0.96) 68%, #040407 100%);\n    }\n    .ambient-studio::after {\n      content: ''; position: absolute; inset: 0; opacity: 0.04;\n      background-image: radial-gradient(rgba(255,255,255,0.6) 0.6px, transparent 0.6px);\n      background-size: 4px 4px;\n    }\n\n    /* Background Layer 1: Loop Video */\n    #bgLoopVideoWrap {\n      position: fixed; inset: 0; z-index: 1; pointer-events: none;\n      overflow: hidden;\n      opacity: 0;\n      visibility: hidden;\n      transition: opacity 0.55s ease, visibility 0.55s ease;\n    }\n    #bgLoopVideoWrap.video-on { opacity: 1; visibility: visible; }\n    #bgLoopVideo {\n      position: absolute; inset: 0;\n      width: 100%; height: 100%;\n      object-fit: cover;\n      opacity: var(--bg-video-opacity);\n      filter: blur(var(--bg-video-blur));\n      transform: scale(1.03);\n    }\n    #bgLoopScrim {\n      position: absolute; inset: 0;\n      background: linear-gradient(180deg,\n        rgba(5, 5, 8, var(--bg-video-scrim)) 0%,\n        rgba(5, 5, 8, calc(var(--bg-video-scrim) * 0.85)) 50%,\n        rgba(5, 5, 8, min(0.92, calc(var(--bg-video-scrim) + 0.14))) 100%);\n    }\n\n    /* Background Layer 2: Lively Canvas */\n    #livelyBgCanvas {\n      position: fixed; inset: 0; width: 100vw; height: 100vh;\n      z-index: 2; pointer-events: none;\n      opacity: var(--lively-opacity);\n      transition: opacity 0.4s ease;\n    }\n\n    #mainPortfolioShell { position: relative; z-index: 3; }\n\n    /* Strict Public / Admin Separation (Mobile & Laptop) */\n    body:not(.admin-mode) .admin-only { display: none !important; }\n    body.admin-mode .public-only { display: none !important; }\n\n    /* Glass & Metallic Helpers */\n    .nav-glass {\n      background: rgb(var(--obsidian-rgb) / 0.88);\n      backdrop-filter: blur(18px);\n      -webkit-backdrop-filter: blur(18px);\n      border-bottom: 1px solid rgb(var(--gold-rgb) / 0.18);\n    }\n    .glass-panel {\n      background: linear-gradient(155deg, rgb(var(--navy-rgb) / 0.74), rgb(var(--obsidian-rgb) / 0.88));\n      backdrop-filter: blur(var(--glass-blur));\n      -webkit-backdrop-filter: blur(var(--glass-blur));\n      border: 1px solid rgb(var(--gold-rgb) / 0.22);\n      border-radius: var(--card-radius);\n      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.56), inset 0 1px 0 rgba(255, 255, 255, 0.08);\n      transition: transform 0.26s ease, border-color 0.26s ease, box-shadow 0.26s ease;\n    }\n    .glass-panel-hover:hover {\n      transform: translateY(-4px);\n      border-color: rgb(var(--gold-rgb) / 0.52);\n      box-shadow: 0 24px 52px rgba(0, 0, 0, 0.72), 0 0 24px rgb(var(--crimson-rgb) / 0.14);\n    }\n    .glass-squircle {\n      position: relative; width: 48px; height: 48px; border-radius: 15px;\n      display: inline-flex; align-items: center; justify-content: center;\n      background: linear-gradient(145deg, rgba(255,255,255,0.16), rgb(var(--navy-rgb) / 0.65), rgba(8,10,16,0.82));\n      border: 1px solid rgba(255,255,255,0.2);\n      border-top-color: rgba(255,255,255,0.45);\n      box-shadow: 0 10px 24px rgba(0,0,0,0.52), inset 0 1px 1px rgba(255,255,255,0.38);\n      flex-shrink: 0;\n    }\n    .glass-squircle-sm { width: 38px; height: 38px; border-radius: 12px; }\n\n    .gold-metallic {\n      background: linear-gradient(135deg, #FFF7D6 0%, var(--gold) 42%, #B8861B 72%, #F6DA84 100%);\n      -webkit-background-clip: text;\n      -webkit-text-fill-color: transparent;\n      background-clip: text;\n    }\n    .hero-3d-gold {\n      position: relative; display: inline-block;\n      font-family: var(--font-display), 'Montserrat', sans-serif;\n      letter-spacing: var(--hero-tracking);\n      transform: scale(var(--hero-scale));\n      transform-origin: left center;\n      color: #A67512;\n      text-shadow:\n        0 1px 0 #CFA029, 0 2px 0 #B38117, 0 3px 0 #91640D,\n        0 4px 0 #6E4907, 0 5px 0 #4A2E04,\n        0 10px 24px rgba(0,0,0,0.82), 0 0 28px rgb(var(--gold-rgb) / 0.34);\n    }\n    .hero-3d-gold::before {\n      content: attr(data-text);\n      position: absolute; inset: 0;\n      background: linear-gradient(180deg, #FFFCEB 0%, #F7DB82 32%, var(--gold) 58%, #B57E14 84%, #FFE99E 100%);\n      -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;\n      pointer-events: none;\n    }\n    @media (max-width: 1023px) {\n      .hero-3d-gold { transform-origin: center center; }\n    }\n\n    /* Buttons */\n    .btn-crimson {\n      background: var(--crimson);\n      background: linear-gradient(135deg, var(--crimson) 0%, color-mix(in srgb, var(--crimson) 78%, #000) 100%);\n      color: #F5F7FA;\n      box-shadow: 0 10px 26px rgb(var(--crimson-rgb) / 0.36), inset 0 1px 0 rgba(255,255,255,0.22);\n      transition: transform 0.2s ease, box-shadow 0.2s ease;\n    }\n    .btn-crimson:hover { transform: translateY(-2px); box-shadow: 0 14px 32px rgb(var(--crimson-rgb) / 0.54); }\n\n    .btn-gold {\n      background: linear-gradient(135deg, #FFF0B3 0%, var(--gold) 55%, #B8861B 100%);\n      color: #0A0A0D;\n      box-shadow: 0 10px 26px rgb(var(--gold-rgb) / 0.32), inset 0 1px 0 rgba(255,255,255,0.48);\n      transition: transform 0.2s ease, box-shadow 0.2s ease;\n    }\n    .btn-gold:hover { transform: translateY(-2px); box-shadow: 0 14px 32px rgb(var(--gold-rgb) / 0.48); }\n\n    .btn-glass {\n      background: rgb(var(--navy-rgb) / 0.68);\n      backdrop-filter: blur(12px);\n      -webkit-backdrop-filter: blur(12px);\n      border: 1px solid rgb(var(--gold-rgb) / 0.34);\n      color: var(--crisp);\n      transition: all 0.2s ease;\n    }\n    .btn-glass:hover { border-color: var(--gold); background: rgb(var(--navy-rgb) / 0.94); transform: translateY(-1px); }\n\n    .pill-active {\n      background: var(--crimson) !important;\n      color: #F5F7FA !important;\n      border-color: var(--crimson) !important;\n      box-shadow: 0 6px 18px rgb(var(--crimson-rgb) / 0.4);\n    }\n\n    /* Mobile-Safe Showcase Cards (NEVER hidden behind scroll observers) */\n    #showcase { opacity: 1 !important; transform: none !important; }\n    .showcase-card {\n      display: flex; flex-direction: column;\n      background: linear-gradient(160deg, rgb(var(--navy-rgb) / 0.78) 0%, rgb(var(--obsidian-rgb) / 0.94) 100%);\n      backdrop-filter: blur(var(--glass-blur));\n      -webkit-backdrop-filter: blur(var(--glass-blur));\n      border: 1px solid rgb(var(--gold-rgb) / 0.22);\n      border-radius: var(--card-radius);\n      overflow: hidden;\n      box-shadow: 0 18px 40px rgba(0,0,0,0.58);\n      transition: transform 0.26s ease, border-color 0.26s ease;\n    }\n    .showcase-card:hover { transform: translateY(-4px); border-color: rgb(var(--gold-rgb) / 0.56); }\n    .showcase-media-stage {\n      position: relative; width: 100%;\n      aspect-ratio: 16 / 9;\n      min-height: 185px;\n      background: #06070B;\n      overflow: hidden;\n    }\n    .showcase-media-stage img {\n      width: 100%; height: 100%; object-fit: cover; display: block;\n    }\n\n    /* Before/After Color Grade Compare Slider */\n    .ba-stage {\n      position: relative; width: 100%;\n      aspect-ratio: 16 / 9; max-height: 360px;\n      border-radius: calc(var(--card-radius) - 4px);\n      overflow: hidden; background: #06070B;\n      user-select: none; -webkit-user-select: none;\n      touch-action: pan-y; cursor: ew-resize;\n    }\n    .ba-layer { position: absolute; inset: 0; width: 100%; height: 100%; }\n    .ba-handle {\n      position: absolute; top: 0; bottom: 0; left: 50%; width: 3px;\n      background: linear-gradient(180deg, var(--crimson), #FFF5CC, var(--gold));\n      box-shadow: 0 0 18px rgb(var(--gold-rgb) / 0.85);\n      z-index: 15; pointer-events: none;\n    }\n    .ba-knob {\n      position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);\n      width: 42px; height: 42px; border-radius: 999px;\n      background: linear-gradient(135deg, #FFF0B3, var(--gold));\n      color: #0A0A0D; border: 3px solid #0A0A0D;\n      font-weight: 900; font-size: 13px;\n      display: flex; align-items: center; justify-content: center;\n      box-shadow: 0 0 22px rgb(var(--gold-rgb) / 0.72);\n    }\n\n    /* Gift Shop 3 Distinct Visual Designs */\n    .shop-theme-luxury-gold .shop-surface {\n      background: linear-gradient(155deg, rgba(20, 22, 32, 0.92), rgba(8, 8, 12, 0.96));\n      border: 1px solid rgba(226, 180, 59, 0.35);\n      color: #F5F7FA;\n    }\n    .shop-theme-pastel-gift {\n      background: linear-gradient(135deg, #FFF5F7 0%, #FFFBEB 55%, #FDF2F8 100%);\n      color: #2D1B24;\n      border-top: 2px solid #F472B6;\n      border-bottom: 2px solid #FBBF24;\n    }\n    .shop-theme-pastel-gift .shop-heading {\n      background: linear-gradient(135deg, #BE185D, #9D174D, #B45309);\n      -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;\n    }\n    .shop-theme-pastel-gift .shop-sub { color: #6B4A58; }\n    .shop-theme-pastel-gift .shop-card {\n      background: #FFFFFF !important;\n      border: 1px solid #FBCFE8 !important;\n      color: #2D1B24 !important;\n      box-shadow: 0 12px 30px rgba(190, 24, 93, 0.10) !important;\n    }\n    .shop-theme-pastel-gift .shop-card-desc { color: #6B4A58 !important; }\n    .shop-theme-neon-studio {\n      background: radial-gradient(circle at 20% 20%, rgba(255,42,133,0.16), transparent 50%), radial-gradient(circle at 80% 80%, rgba(0,240,255,0.14), transparent 50%), #050510;\n      border-top: 1px solid rgba(0,240,255,0.35);\n      border-bottom: 1px solid rgba(255,42,133,0.35);\n    }\n    .shop-theme-neon-studio .shop-heading {\n      background: linear-gradient(135deg, #00F0FF, #FF2A85, #FDE047);\n      -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;\n    }\n    .shop-theme-neon-studio .shop-card {\n      background: rgba(14, 12, 34, 0.88) !important;\n      border: 1px solid rgba(0, 240, 255, 0.42) !important;\n      box-shadow: 0 12px 32px rgba(255, 42, 133, 0.18) !important;\n    }\n\n\n    /* Extra Future E-Commerce Store Themes (Part 3 Final) */\n    .shop-theme-silk-royal {\n      background:\n        radial-gradient(circle at 18% 20%, rgba(190, 18, 60, 0.22), transparent 52%),\n        radial-gradient(circle at 82% 82%, rgba(242, 193, 78, 0.16), transparent 52%),\n        linear-gradient(180deg, #16060B 0%, #240912 50%, #120509 100%);\n      border-top: 2px solid rgba(242, 193, 78, 0.45);\n      border-bottom: 2px solid rgba(242, 193, 78, 0.45);\n      color: #FFF7ED;\n    }\n    .shop-theme-silk-royal .shop-heading {\n      background: linear-gradient(135deg, #FEF3C7 0%, #F2C14E 48%, #FDA4AF 100%);\n      -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;\n    }\n    .shop-theme-silk-royal .shop-sub { color: #FDE2E7; opacity: 0.85; }\n    .shop-theme-silk-royal .shop-card {\n      background: linear-gradient(160deg, rgba(58, 12, 26, 0.90), rgba(22, 6, 11, 0.96)) !important;\n      border: 1.5px solid rgba(242, 193, 78, 0.42) !important;\n      color: #FFF7ED !important;\n      box-shadow: 0 16px 38px rgba(0, 0, 0, 0.56), inset 0 1px 0 rgba(254, 243, 199, 0.24) !important;\n    }\n    .shop-theme-silk-royal .shop-card-desc { color: #FBCFE8 !important; opacity: 0.86; }\n\n    .shop-theme-street-minimal {\n      background: linear-gradient(180deg, #0D0D10 0%, #141418 55%, #0A0A0D 100%);\n      border-top: 1px solid rgba(255, 255, 255, 0.14);\n      border-bottom: 1px solid rgba(255, 255, 255, 0.14);\n      color: #F8FAFC;\n    }\n    .shop-theme-street-minimal .shop-heading {\n      color: #FFFFFF;\n      letter-spacing: 0.04em;\n      text-transform: uppercase;\n    }\n    .shop-theme-street-minimal .shop-sub { color: #A1A1AA; }\n    .shop-theme-street-minimal .shop-card {\n      border-radius: 10px !important;\n      background: #141419 !important;\n      border: 1px solid rgba(255, 255, 255, 0.18) !important;\n      color: #F8FAFC !important;\n      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.6) !important;\n    }\n    .shop-theme-street-minimal .shop-card-desc { color: #A1A1AA !important; }\n\n    /* Out-of-stock pill & badge */\n    .store-oos-overlay {\n      background: rgba(5, 5, 8, 0.68);\n      backdrop-filter: blur(2px);\n    }\n\n    /* Desktop Shops Dropdown Menu */\n    #navShopsDropdown {\n      position: relative;\n    }\n    #navShopsMenu {\n      position: absolute; top: calc(100% + 10px); right: 0;\n      min-width: 215px; z-index: 60;\n      background: rgba(10, 12, 20, 0.96);\n      backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);\n      border: 1px solid rgb(var(--gold-rgb) / 0.38);\n      border-radius: 16px;\n      padding: 6px;\n      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.72);\n    }\n\n    /* Safe Scroll Reveal (Mobile Fallback guarantees visibility) */\n    .kf-pending { opacity: 0; transform: translateY(20px); }\n    .kf-reveal { transition: opacity 0.55s ease, transform 0.55s cubic-bezier(0.16, 1, 0.3, 1); }\n    .kf-visible { opacity: 1 !important; transform: translateY(0) !important; }\n\n    /* Studio iOS Toggle Switch */\n    .studio-switch {\n      position: relative; display: inline-flex; align-items: center;\n      width: 44px; height: 24px; border-radius: 999px;\n      background: rgba(16, 29, 56, 0.92);\n      border: 1px solid rgb(var(--gold-rgb) / 0.38);\n      cursor: pointer; flex-shrink: 0;\n      transition: background 0.22s ease, border-color 0.22s ease;\n    }\n    .studio-switch::after {\n      content: ''; position: absolute; left: 3px; width: 16px; height: 16px;\n      border-radius: 999px; background: #A6B3C9;\n      transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1), background 0.22s ease;\n    }\n    .studio-switch[aria-checked=\"true\"] {\n      background: var(--crimson); border-color: var(--gold);\n    }\n    .studio-switch[aria-checked=\"true\"]::after {\n      transform: translateX(20px); background: #FFFDF5;\n    }\n\n    /* ============================================================\n       5-STYLE & 5-3D-MODEL CINEMA INTRO\n       ============================================================ */\n    #cinemaIntro {\n      position: fixed; inset: 0; z-index: 9999;\n      background: var(--intro-bg);\n      display: flex; align-items: center; justify-content: center;\n      overflow: hidden; perspective: 1200px;\n      transition: opacity 0.65s ease, visibility 0.65s ease;\n    }\n    #cinemaIntro.intro-exit { opacity: 0; visibility: hidden; pointer-events: none; }\n    #cinemaIntro.intro-gone { display: none !important; }\n    #cinemaIntro { animation: introSafetyDismiss 0.6s ease 7s forwards; }\n    @keyframes introSafetyDismiss {\n      to { opacity: 0; visibility: hidden; pointer-events: none; }\n    }\n    .intro-backdrop {\n      position: absolute; inset: 0;\n      background: radial-gradient(circle at 50% 48%, rgba(217, 30, 54, 0.28) 0%, rgba(16, 29, 56, 0.52) 42%, #050508 78%);\n      background:\n        radial-gradient(circle at 50% 48%, color-mix(in srgb, var(--intro-accent-2) 32%, transparent) 0%, color-mix(in srgb, var(--intro-bg) 82%, #101D38) 42%, var(--intro-bg) 78%),\n        radial-gradient(circle at 50% 50%, color-mix(in srgb, var(--intro-accent-1) 20%, transparent) 0%, transparent 56%);\n    }\n    .intro-shutter {\n      position: absolute; left: 0; right: 0; height: 10vh;\n      background: #020204; z-index: 20;\n      transition: transform 0.62s cubic-bezier(0.77, 0, 0.175, 1);\n    }\n    .intro-shutter-top { top: 0; border-bottom: 1px solid rgb(var(--gold-rgb) / 0.18); }\n    .intro-shutter-bottom { bottom: 0; border-top: 1px solid rgb(var(--gold-rgb) / 0.18); }\n    #cinemaIntro.hide-shutters .intro-shutter-bar { display: none; }\n    #cinemaIntro.intro-exit .intro-shutter-top { transform: translateY(-100%); }\n    #cinemaIntro.intro-exit .intro-shutter-bottom { transform: translateY(100%); }\n\n    .intro-spark {\n      position: absolute; bottom: -12px; width: 3px; height: 3px; border-radius: 50%;\n      background: var(--intro-accent-1);\n      box-shadow: 0 0 10px 2px var(--intro-accent-1), 0 0 18px 4px var(--intro-accent-2);\n      opacity: 0;\n      animation: sparkRise var(--dur, 3s) linear var(--delay, 0s) infinite;\n    }\n    @keyframes sparkRise {\n      0% { transform: translateY(0) translateX(0); opacity: 0; }\n      18% { opacity: 0.95; }\n      100% { transform: translateY(-92vh) translateX(var(--drift, 28px)); opacity: 0; }\n    }\n\n    .intro-stage {\n      position: relative; z-index: 10; width: 100%; max-width: 1040px;\n      padding: 0 16px; text-align: center; transform-style: preserve-3d;\n    }\n    .intro-title-3d {\n      font-family: var(--intro-font), 'Montserrat', sans-serif;\n      font-weight: 900;\n      font-size: clamp(2.1rem, 9.6vw, 5.8rem);\n      letter-spacing: 0.06em; line-height: 1.06;\n      color: var(--intro-accent-1);\n      text-shadow: 0 2px 0 #9E7312, 0 4px 0 #5E4108, 0 12px 26px rgba(0, 0, 0, 0.92), 0 0 32px rgba(226, 180, 59, 0.52);\n      text-shadow:\n        0 2px 0 color-mix(in srgb, var(--intro-accent-1) 66%, #000),\n        0 4px 0 color-mix(in srgb, var(--intro-accent-1) 46%, #000),\n        0 6px 0 color-mix(in srgb, var(--intro-accent-1) 28%, #000),\n        0 12px 26px rgba(0, 0, 0, 0.92),\n        0 0 34px color-mix(in srgb, var(--intro-accent-1) 52%, transparent),\n        0 0 54px color-mix(in srgb, var(--intro-accent-2) 38%, transparent);\n    }\n\n    #cinemaIntro.istyle-cyber-glitch .intro-title-3d {\n      text-shadow: -3px 0 0 #FF2A85, 3px 0 0 #00F0FF, 0 5px 0 #082F49, 0 0 34px rgba(0,240,255,0.75);\n      animation: introGlitchPulse 0.9s steps(3, end) infinite alternate;\n    }\n    @keyframes introGlitchPulse {\n      0%, 75% { transform: skewX(0deg); }\n      85% { transform: skewX(-5deg) translateX(-3px); }\n      100% { transform: skewX(4deg) translateX(3px); }\n    }\n    #cinemaIntro.istyle-liquid-glass .intro-center-card {\n      padding: 28px 34px; border-radius: 32px;\n      background: linear-gradient(145deg, rgba(255,255,255,0.16), rgba(16,29,56,0.46));\n      backdrop-filter: blur(22px); -webkit-backdrop-filter: blur(22px);\n      border: 1px solid rgba(255,255,255,0.34);\n      box-shadow: 0 24px 70px rgba(0,0,0,0.65), inset 0 1px 2px rgba(255,255,255,0.55);\n      display: inline-block;\n    }\n    #cinemaIntro.istyle-royal-cinema .intro-center-card {\n      padding: 26px 34px;\n      border-top: 2px solid var(--intro-accent-1);\n      border-bottom: 2px solid var(--intro-accent-1);\n      display: inline-block;\n    }\n    #cinemaIntro.istyle-solar-fire .intro-backdrop {\n      background: radial-gradient(circle at 50% 50%, rgba(255, 115, 0, 0.36) 0%, rgba(45, 12, 5, 0.85) 45%, #090402 82%);\n    }\n\n    /* 5 3D Models */\n    .intro-model-host {\n      display: flex; align-items: center; justify-content: center;\n      margin: 0 auto 14px; perspective: 900px;\n    }\n    .intro-model-host:empty { display: none; }\n    .cube3d-scene { width: 92px; height: 92px; perspective: 600px; margin-bottom: 6px; }\n    .cube3d-box {\n      width: 100%; height: 100%; position: relative;\n      transform-style: preserve-3d; animation: spinCube3d 5s linear infinite;\n    }\n    .cube3d-face {\n      position: absolute; width: 92px; height: 92px;\n      display: flex; align-items: center; justify-content: center;\n      font-family: var(--intro-font), sans-serif; font-weight: 900; font-size: 16px;\n      color: var(--intro-accent-1);\n      background: linear-gradient(145deg, rgba(16,29,56,0.92), rgba(5,5,8,0.96));\n      border: 2px solid var(--intro-accent-1);\n      box-shadow: inset 0 0 20px color-mix(in srgb, var(--intro-accent-2) 45%, transparent);\n    }\n    .cf-front { transform: rotateY(0deg) translateZ(46px); }\n    .cf-back { transform: rotateY(180deg) translateZ(46px); }\n    .cf-right { transform: rotateY(90deg) translateZ(46px); }\n    .cf-left { transform: rotateY(-90deg) translateZ(46px); }\n    .cf-top { transform: rotateX(90deg) translateZ(46px); }\n    .cf-bottom { transform: rotateX(-90deg) translateZ(46px); }\n    @keyframes spinCube3d {\n      0% { transform: rotateX(-18deg) rotateY(0deg); }\n      100% { transform: rotateX(342deg) rotateY(360deg); }\n    }\n\n    .orbit3d-wrap {\n      position: relative; width: 112px; height: 112px;\n      transform-style: preserve-3d; display: flex; align-items: center; justify-content: center;\n    }\n    .orbit3d-ring {\n      position: absolute; inset: 0; border-radius: 999px;\n      border: 3px solid transparent;\n      border-top-color: var(--intro-accent-1);\n      border-bottom-color: var(--intro-accent-2);\n      animation: orbitSpinA 2.8s linear infinite;\n    }\n    .orbit3d-ring.r2 {\n      inset: 12px; border-top-color: var(--intro-accent-2); border-right-color: var(--intro-accent-1);\n      animation: orbitSpinB 2.2s linear infinite;\n    }\n    .orbit3d-ring.r3 {\n      inset: 26px; border: 2px dashed var(--intro-accent-1);\n      animation: orbitSpinC 3.6s linear infinite;\n    }\n    @keyframes orbitSpinA { to { transform: rotateX(68deg) rotateZ(360deg); } }\n    @keyframes orbitSpinB { to { transform: rotateY(70deg) rotateZ(-360deg); } }\n    @keyframes orbitSpinC { to { transform: rotateX(40deg) rotateY(360deg); } }\n\n    .sk-expand {\n      display: inline-block; overflow: hidden; max-width: 0; opacity: 0;\n      vertical-align: baseline;\n      transition: max-width 0.9s cubic-bezier(0.22,1,0.36,1), opacity 0.5s ease;\n    }\n    #cinemaIntro.phase-expand .sk-expand { max-width: 9em; opacity: 1; }\n\n    #cinemaIntro.imodel-monolith-flip .intro-center-card {\n      transform: rotateY(88deg) scale(0.8); opacity: 0;\n      transition: transform 0.9s cubic-bezier(0.16,1,0.3,1), opacity 0.45s ease;\n    }\n    #cinemaIntro.imodel-monolith-flip.phase-ms .intro-center-card {\n      transform: rotateY(0deg) scale(1); opacity: 1;\n    }\n\n    .tunnel-frame {\n      position: absolute; top: 50%; left: 50%;\n      border: 2px solid color-mix(in srgb, var(--intro-accent-1) 55%, transparent);\n      border-radius: 18px; transform: translate(-50%, -50%) scale(0.15); opacity: 0;\n      animation: tunnelZoom 2.8s ease-in infinite;\n    }\n    @keyframes tunnelZoom {\n      0% { width: 120px; height: 70px; opacity: 0; transform: translate(-50%,-50%) scale(0.2) rotate(0deg); }\n      35% { opacity: 0.72; }\n      100% { width: 120vw; height: 110vh; opacity: 0; transform: translate(-50%,-50%) scale(1.25) rotate(8deg); }\n    }\n\n    /* Floating Studio Customize Key Icon (Visible on Mobile & Laptop) */\n    #floatingKeyBtn {\n      position: fixed;\n      bottom: max(18px, env(safe-area-inset-bottom));\n      left: 16px;\n      z-index: 45;\n      width: 44px; height: 44px; border-radius: 14px;\n      background: rgb(var(--navy-rgb) / 0.88);\n      backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);\n      border: 1px solid rgb(var(--gold-rgb) / 0.45);\n      color: var(--gold);\n      display: flex; align-items: center; justify-content: center;\n      font-size: 18px;\n      box-shadow: 0 10px 26px rgba(0,0,0,0.62);\n      cursor: pointer;\n      transition: transform 0.2s ease, background 0.2s ease;\n    }\n    #floatingKeyBtn:hover { transform: scale(1.08); background: var(--crimson); color: #fff; }\n    body.admin-mode #floatingKeyBtn { background: var(--crimson); color: #fff; border-color: var(--gold); }\n\n    #floatingBookFab {\n      position: fixed;\n      bottom: max(18px, env(safe-area-inset-bottom));\n      right: 16px;\n      z-index: 45;\n    }\n\n    /* Studio Customize Drawer */\n    #designStudioDrawer {\n      position: fixed; top: 0; right: 0; bottom: 0;\n      width: min(440px, 100vw); z-index: 78;\n      background: rgba(7, 10, 18, 0.97);\n      backdrop-filter: blur(22px); -webkit-backdrop-filter: blur(22px);\n      border-left: 1px solid rgb(var(--gold-rgb) / 0.36);\n      box-shadow: -20px 0 60px rgba(0,0,0,0.88);\n      transform: translateX(106%);\n      transition: transform 0.32s cubic-bezier(0.16, 1, 0.3, 1);\n      display: flex; flex-direction: column;\n    }\n    #designStudioDrawer.drawer-open { transform: translateX(0); }\n    @media (max-width: 767px) {\n      #designStudioDrawer {\n        top: auto; left: 0; right: 0; width: 100vw; height: 82vh;\n        border-left: none;\n        border-top: 1px solid rgb(var(--gold-rgb) / 0.45);\n        border-top-left-radius: 24px; border-top-right-radius: 24px;\n        transform: translateY(106%);\n      }\n      #designStudioDrawer.drawer-open { transform: translateY(0); }\n    }\n\n    .modal-scroll { -webkit-overflow-scrolling: touch; overscroll-behavior: contain; }\n    .no-scrollbar::-webkit-scrollbar { display: none; }\n    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }\n\n    @media (prefers-reduced-motion: reduce) {\n      #cinemaIntro { display: none !important; }\n      .kf-pending { opacity: 1 !important; transform: none !important; }\n    }\n\n    /* ============================================================\n       AUTO LIVE CALENDAR & CLIMATE ATMOSPHERE + PARTICLES\n       ============================================================ */\n    #climateAtmosphereTint {\n      position: fixed; inset: 0; z-index: 4; pointer-events: none;\n      opacity: 0; transition: opacity 0.7s ease, background 0.7s ease;\n    }\n    #climateAtmosphereTint.tint-winter {\n      opacity: 1;\n      background:\n        radial-gradient(ellipse at 50% -10%, rgba(127, 255, 212, 0.14) 0%, transparent 55%),\n        radial-gradient(circle at 12% 92%, rgba(165, 243, 252, 0.08) 0%, transparent 45%),\n        radial-gradient(circle at 88% 88%, rgba(127, 255, 212, 0.08) 0%, transparent 45%);\n    }\n    #climateAtmosphereTint.tint-summer {\n      opacity: 1;\n      background:\n        radial-gradient(ellipse at 86% -8%, rgba(255, 183, 3, 0.17) 0%, rgba(255, 77, 38, 0.07) 36%, transparent 66%),\n        radial-gradient(circle at 15% 95%, rgba(255, 140, 0, 0.07) 0%, transparent 45%);\n    }\n    #climateAtmosphereTint.tint-monsoon {\n      opacity: 1;\n      background:\n        linear-gradient(180deg, rgba(0, 194, 255, 0.11) 0%, transparent 34%, rgba(5, 12, 24, 0.24) 100%),\n        radial-gradient(circle at 80% 18%, rgba(114, 239, 221, 0.09) 0%, transparent 46%);\n    }\n    #climateAtmosphereTint.tint-autumn {\n      opacity: 1;\n      background:\n        radial-gradient(ellipse at 18% -8%, rgba(232, 93, 4, 0.14) 0%, transparent 52%),\n        radial-gradient(circle at 84% 88%, rgba(244, 201, 93, 0.10) 0%, transparent 48%);\n    }\n    #climateAtmosphereTint.tint-spring {\n      opacity: 1;\n      background:\n        radial-gradient(ellipse at 20% 0%, rgba(255, 77, 141, 0.11) 0%, transparent 50%),\n        radial-gradient(circle at 85% 90%, rgba(94, 242, 194, 0.11) 0%, transparent 50%);\n    }\n    #climateFxCanvas {\n      position: fixed; inset: 0; width: 100vw; height: 100vh;\n      z-index: 41; pointer-events: none;\n      transition: opacity 0.45s ease;\n    }\n\n    /* Floating Live Climate HUD Badge */\n    #liveClimateBadge {\n      position: fixed;\n      top: 78px; left: 16px;\n      z-index: 38;\n      display: inline-flex; align-items: center; gap: 8px;\n      padding: 6px 12px 6px 7px;\n      border-radius: 14px;\n      background: linear-gradient(145deg, rgb(var(--navy-rgb) / 0.84), rgb(var(--obsidian-rgb) / 0.90));\n      backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);\n      border: 1px solid rgb(var(--gold-rgb) / 0.34);\n      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.5);\n      cursor: pointer;\n      transition: opacity 0.3s ease, transform 0.25s ease, border-color 0.25s ease;\n    }\n    #liveClimateBadge:hover { border-color: var(--gold); transform: translateY(-1px); }\n    #liveClimateBadge.badge-hidden { opacity: 0; pointer-events: none; transform: translateY(-8px); }\n    @media (max-width: 767px) {\n      #liveClimateBadge {\n        top: auto;\n        bottom: max(18px, env(safe-area-inset-bottom));\n        left: 68px;\n        padding: 5px 10px 5px 6px;\n      }\n      #liveClimateBadge.badge-hidden { transform: translateY(10px); }\n    }\n\n    /* God Mode Screen Overlay Textures + Live FX Canvas */\n    #godModeOverlay {\n      position: fixed; inset: 0; z-index: 5; pointer-events: none;\n      opacity: 0; transition: opacity 0.45s ease;\n    }\n    #godModeFxCanvas {\n      position: fixed; inset: 0; width: 100vw; height: 100vh;\n      z-index: 6; pointer-events: none;\n      opacity: 0; transition: opacity 0.45s ease;\n    }\n    body.gm-fx-on #godModeFxCanvas { opacity: 1; }\n\n    /* Shared God Mode Icon SVG styling inside cards */\n    .gm-svg-icon { width: 24px; height: 24px; display: block; }\n    .gm-svg-icon-lg { width: 26px; height: 26px; display: block; }\n\n    /* ============================================================\n       GOD MODE 1: AVENGERS HERO (Marvel Cinematic Armor HUD)\n       ============================================================ */\n    @keyframes avengersSheen {\n      0%   { transform: translateX(-140%) skewX(-22deg); opacity: 0; }\n      18%  { opacity: 0.55; }\n      45%  { transform: translateX(240%) skewX(-22deg); opacity: 0; }\n      100% { transform: translateX(240%) skewX(-22deg); opacity: 0; }\n    }\n    @keyframes reactorPulse {\n      0%, 100% { box-shadow: 0 0 14px rgba(56, 189, 248, 0.35), inset 0 0 14px rgba(56, 189, 248, 0.25); }\n      50%      { box-shadow: 0 0 32px rgba(56, 189, 248, 0.72), 0 0 56px rgba(242, 193, 78, 0.26), inset 0 0 24px rgba(56, 189, 248, 0.45); }\n    }\n    @keyframes heroTitleSweep {\n      0%, 70%, 100% { filter: drop-shadow(0 0 12px rgba(242, 193, 78, 0.35)); }\n      82%           { filter: drop-shadow(0 0 28px rgba(56, 189, 248, 0.75)) drop-shadow(0 0 42px rgba(217, 30, 54, 0.55)); }\n    }\n    @keyframes hudScanLine {\n      0%   { transform: translateY(-100%); }\n      100% { transform: translateY(100vh); }\n    }\n    body.god-marvel #godModeOverlay {\n      opacity: 1;\n      background:\n        radial-gradient(circle at 80% 18%, rgba(56, 189, 248, 0.16) 0%, transparent 38%),\n        radial-gradient(circle at 14% 82%, rgba(217, 30, 54, 0.22) 0%, transparent 46%),\n        repeating-linear-gradient(-45deg, rgba(242, 193, 78, 0.03) 0px, rgba(242, 193, 78, 0.03) 1px, transparent 1px, transparent 22px);\n    }\n    body.god-marvel #godModeOverlay::after {\n      content: ''; position: absolute; left: 0; right: 0; height: 2px;\n      background: linear-gradient(90deg, transparent, rgba(56, 189, 248, 0.55), rgba(242, 193, 78, 0.75), transparent);\n      animation: hudScanLine 7.5s linear infinite;\n      opacity: 0.45;\n    }\n    body.god-marvel .glass-panel,\n    body.god-marvel .showcase-card {\n      position: relative; overflow: hidden;\n      border-radius: 6px !important;\n      border-top-right-radius: 18px !important; border-bottom-left-radius: 18px !important;\n      border: 1.5px solid rgba(242, 193, 78, 0.46) !important;\n      border-left: 4px solid #D91E36 !important;\n      background: linear-gradient(155deg, rgba(24, 28, 44, 0.90), rgba(8, 10, 18, 0.96)) !important;\n      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.78), inset 0 1px 0 rgba(242, 193, 78, 0.28) !important;\n    }\n    body.god-marvel .glass-panel-hover::after,\n    body.god-marvel .showcase-card::after {\n      content: ''; position: absolute; top: 0; bottom: 0; width: 38%; left: 0;\n      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.14), rgba(56, 189, 248, 0.14), transparent);\n      pointer-events: none;\n      animation: avengersSheen 6.5s ease-in-out infinite;\n    }\n    body.god-marvel .glass-panel-hover:hover,\n    body.god-marvel .showcase-card:hover {\n      border-color: #38BDF8 !important;\n      box-shadow: 0 22px 50px rgba(0, 0, 0, 0.85), 0 0 28px rgba(56, 189, 248, 0.34), 0 0 18px rgba(242, 193, 78, 0.26) !important;\n    }\n    body.god-marvel .glass-squircle {\n      border-radius: 10px !important;\n      border: 1.5px solid #38BDF8 !important;\n      background: radial-gradient(circle, rgba(56, 189, 248, 0.22), rgba(15, 23, 42, 0.95)) !important;\n      animation: reactorPulse 3.2s ease-in-out infinite;\n    }\n    body.god-marvel .hero-3d-gold {\n      font-family: 'Barlow Condensed', 'Oswald', 'Bebas Neue', sans-serif !important;\n      text-transform: uppercase;\n      font-weight: 800 !important;\n      letter-spacing: 0.10em !important;\n      text-shadow: 0 2px 0 #8F6B18, 0 5px 0 #422D05, 0 8px 0 #1C0F06, 0 16px 34px rgba(0, 0, 0, 0.92), 0 0 28px rgba(56, 189, 248, 0.35) !important;\n      animation: heroTitleSweep 5.5s ease-in-out infinite;\n    }\n    body.god-marvel h2, body.god-marvel h3 {\n      font-family: 'Barlow Condensed', 'Rajdhani', sans-serif !important;\n      text-transform: uppercase;\n      letter-spacing: 0.06em;\n    }\n    body.god-marvel .btn-crimson,\n    body.god-marvel .btn-gold,\n    body.god-marvel .btn-glass {\n      border-radius: 4px !important;\n      border-top-right-radius: 12px !important; border-bottom-left-radius: 12px !important;\n      font-family: 'Rajdhani', 'Barlow Condensed', sans-serif !important;\n      font-weight: 700 !important;\n      text-transform: uppercase;\n      letter-spacing: 0.09em;\n    }\n    body.god-marvel #designStudioDrawer,\n    body.god-marvel #studioManagerModal .glass-panel,\n    body.god-marvel #studioKeyModal .glass-panel {\n      clip-path: none !important;\n      background: linear-gradient(175deg, #131B2E 0%, #070A12 58%, #1C0D12 100%) !important;\n      border-left: 3px solid #F2C14E !important;\n      border-top-color: #38BDF8 !important;\n      box-shadow: -20px 0 60px rgba(56, 189, 248, 0.20), -6px 0 22px rgba(217, 30, 54, 0.30) !important;\n    }\n    body.god-marvel .ds-tab.pill-active,\n    body.god-marvel .mm-tab.pill-active {\n      background: linear-gradient(90deg, #B91C1C, #D91E36) !important;\n      border-bottom: 2px solid #F2C14E !important;\n      border-radius: 3px !important;\n    }\n    body.god-marvel .studio-switch { border-radius: 3px !important; border-color: #38BDF8 !important; }\n    body.god-marvel .studio-switch::after { border-radius: 2px !important; }\n    body.god-marvel #floatingKeyBtn {\n      border-radius: 10px !important;\n      border: 2px solid #F2C14E !important;\n      background: radial-gradient(circle, #1E3A5F, #0B1020) !important;\n      animation: reactorPulse 2.8s ease-in-out infinite;\n    }\n\n    /* ============================================================\n       GOD MODE 2: ANIME STUDIO — SOLO LEVELING & BLUE LOCK\n       Sub-modes: fusion (both), solo (Shadow Monarch), bluelock (Egoist Striker)\n       ============================================================ */\n    @keyframes sysWindowPulse {\n      0%, 100% { box-shadow: 0 0 18px rgba(var(--anime-glow-rgb, 56, 189, 248), 0.30), inset 0 0 14px rgba(var(--anime-glow2-rgb, 139, 92, 246), 0.16); }\n      50%      { box-shadow: 0 0 34px rgba(var(--anime-glow-rgb, 56, 189, 248), 0.58), inset 0 0 24px rgba(var(--anime-glow2-rgb, 139, 92, 246), 0.28); }\n    }\n    @keyframes egoSlash {\n      0%   { transform: translateX(-120%) skewX(-28deg); opacity: 0; }\n      40%  { opacity: 0.7; }\n      100% { transform: translateX(220%) skewX(-28deg); opacity: 0; }\n    }\n    @keyframes auraBreathe {\n      0%, 100% { filter: drop-shadow(0 0 10px rgba(var(--anime-glow-rgb, 56, 189, 248), 0.55)); }\n      50%      { filter: drop-shadow(0 0 26px rgba(var(--anime-glow-rgb, 56, 189, 248), 0.90)) drop-shadow(0 0 38px rgba(var(--anime-glow2-rgb, 139, 92, 246), 0.70)); }\n    }\n    body.god-anime { --anime-glow-rgb: 56, 189, 248; --anime-glow2-rgb: 139, 92, 246; }\n    body.god-anime.anime-sub-solo { --anime-glow-rgb: 168, 85, 247; --anime-glow2-rgb: 56, 189, 248; }\n    body.god-anime.anime-sub-bluelock { --anime-glow-rgb: 0, 240, 255; --anime-glow2-rgb: 37, 99, 235; }\n\n    body.god-anime #godModeOverlay {\n      opacity: 1;\n      background:\n        conic-gradient(from 0deg at 50% 50%,\n          transparent 0deg 9deg, rgba(0, 240, 255, 0.045) 9deg 10deg,\n          transparent 10deg 22deg, rgba(139, 92, 246, 0.055) 22deg 23deg,\n          transparent 23deg 36deg),\n        radial-gradient(circle at 18% 16%, rgba(var(--anime-glow2-rgb), 0.22) 0%, transparent 44%),\n        radial-gradient(circle at 82% 84%, rgba(var(--anime-glow-rgb), 0.18) 0%, transparent 48%);\n    }\n    body.god-anime .glass-panel,\n    body.god-anime .showcase-card {\n      position: relative; overflow: hidden;\n      border-radius: 6px !important;\n      border-top-left-radius: 16px !important; border-bottom-right-radius: 16px !important;\n      border: 1.5px solid rgba(var(--anime-glow-rgb), 0.68) !important;\n      background: linear-gradient(155deg, rgba(12, 10, 34, 0.90), rgba(5, 4, 16, 0.96)) !important;\n      box-shadow: 0 0 22px rgba(var(--anime-glow-rgb), 0.22), inset 0 2px 0 rgba(var(--anime-glow-rgb), 0.45), inset 0 0 28px rgba(var(--anime-glow2-rgb), 0.14) !important;\n    }\n    body.god-anime .glass-panel-hover:hover,\n    body.god-anime .showcase-card:hover {\n      transform: translateY(-5px) skewX(-1deg) !important;\n      border-color: var(--gold) !important;\n      animation: sysWindowPulse 1.8s ease-in-out infinite;\n    }\n    body.god-anime .glass-panel-hover:hover::before,\n    body.god-anime .showcase-card:hover::before {\n      content: ''; position: absolute; top: 0; bottom: 0; width: 45%; left: 0;\n      background: linear-gradient(90deg, transparent, rgba(var(--anime-glow-rgb), 0.26), transparent);\n      animation: egoSlash 0.75s ease forwards;\n      pointer-events: none; z-index: 4;\n    }\n    body.god-anime .glass-squircle {\n      border-radius: 8px !important;\n      border: 1.5px solid rgba(var(--anime-glow-rgb), 0.85) !important;\n      background: linear-gradient(145deg, rgba(var(--anime-glow2-rgb), 0.35), rgba(5, 6, 18, 0.96)) !important;\n      box-shadow: 0 0 18px rgba(var(--anime-glow-rgb), 0.36) !important;\n    }\n    body.god-anime .hero-3d-gold {\n      font-family: 'Russo One', 'Chakra Petch', 'Orbitron', sans-serif !important;\n      font-style: italic;\n      transform: scale(var(--hero-scale)) skewX(-7deg) !important;\n      letter-spacing: 0.05em !important;\n      text-shadow: 3px 3px 0 rgba(var(--anime-glow2-rgb), 1), 6px 6px 0 rgba(var(--anime-glow-rgb), 1), 0 14px 30px rgba(0, 0, 0, 0.92) !important;\n      animation: auraBreathe 2.6s ease-in-out infinite;\n    }\n    body.god-anime h2, body.god-anime h3 {\n      font-family: 'Chakra Petch', 'Russo One', sans-serif !important;\n      font-style: italic;\n      text-transform: uppercase;\n      letter-spacing: 0.06em;\n      text-shadow: 0 0 16px rgba(var(--anime-glow-rgb), 0.42);\n    }\n    body.god-anime .btn-crimson,\n    body.god-anime .btn-gold {\n      border-radius: 4px !important;\n      transform: skewX(-9deg);\n      font-family: 'Chakra Petch', sans-serif !important;\n      font-weight: 700 !important;\n      text-transform: uppercase;\n      letter-spacing: 0.08em;\n      border: 1px solid rgba(var(--anime-glow-rgb), 0.9) !important;\n      box-shadow: 4px 4px 0 rgba(var(--anime-glow-rgb), 0.8), 0 0 22px rgba(var(--anime-glow2-rgb), 0.45) !important;\n    }\n    body.god-anime #designStudioDrawer,\n    body.god-anime #studioManagerModal .glass-panel,\n    body.god-anime #studioKeyModal .glass-panel {\n      clip-path: none !important;\n      background: linear-gradient(170deg, #0D0A28 0%, #050412 58%, #160A33 100%) !important;\n      border-left: 3px solid rgba(var(--anime-glow-rgb), 1) !important;\n      border-top: 2px solid rgba(var(--anime-glow2-rgb), 1) !important;\n      box-shadow: -14px 0 38px rgba(var(--anime-glow2-rgb), 0.35), -4px 0 0 rgba(var(--anime-glow-rgb), 0.55) !important;\n      font-family: 'Chakra Petch', 'Rajdhani', sans-serif !important;\n    }\n    body.god-anime .ds-tab.pill-active,\n    body.god-anime .mm-tab.pill-active {\n      background: linear-gradient(135deg, rgba(var(--anime-glow2-rgb), 1), rgba(var(--anime-glow-rgb), 1)) !important;\n      color: #050412 !important;\n      font-weight: 800 !important;\n      border-radius: 4px !important;\n    }\n    body.god-anime .studio-switch[aria-checked=\"true\"] {\n      background: rgba(var(--anime-glow2-rgb), 1) !important;\n      border-color: rgba(var(--anime-glow-rgb), 1) !important;\n      box-shadow: 0 0 12px rgba(var(--anime-glow-rgb), 0.7);\n    }\n    body.god-anime #floatingKeyBtn {\n      border-radius: 8px !important;\n      border: 2px solid rgba(var(--anime-glow-rgb), 1) !important;\n      background: linear-gradient(135deg, rgba(var(--anime-glow2-rgb), 1), #09061F) !important;\n      box-shadow: 0 0 22px rgba(var(--anime-glow-rgb), 0.65) !important;\n    }\n\n    /* ============================================================\n       GOD MODE 3: CYBER MATRIX (Sci-Fi Terminal Root HUD)\n       ============================================================ */\n    body.god-cyber #godModeOverlay {\n      opacity: 1;\n      background:\n        repeating-linear-gradient(0deg, rgba(0, 255, 136, 0.04) 0px, rgba(0, 255, 136, 0.04) 1px, transparent 1px, transparent 4px),\n        linear-gradient(90deg, rgba(0, 255, 136, 0.03) 1px, transparent 1px),\n        linear-gradient(0deg, rgba(0, 229, 255, 0.03) 1px, transparent 1px);\n      background-size: 100% 4px, 36px 36px, 36px 36px;\n    }\n    body.god-cyber .glass-panel,\n    body.god-cyber .showcase-card {\n      border-radius: 4px !important;\n      border: 1px solid rgba(0, 255, 136, 0.45) !important;\n      background: linear-gradient(160deg, rgba(5, 24, 16, 0.92), rgba(2, 10, 7, 0.96)) !important;\n      box-shadow: 0 0 22px rgba(0, 255, 136, 0.14), inset 0 0 18px rgba(0, 229, 255, 0.06) !important;\n    }\n    body.god-cyber .glass-panel-hover:hover,\n    body.god-cyber .showcase-card:hover {\n      border-color: #00FF88 !important;\n      box-shadow: 0 0 32px rgba(0, 255, 136, 0.36), inset 0 0 24px rgba(0, 229, 255, 0.14) !important;\n    }\n    body.god-cyber .hero-3d-gold {\n      font-family: 'Orbitron', 'Share Tech Mono', monospace !important;\n      letter-spacing: 0.10em !important;\n      text-shadow: 0 0 14px rgba(0, 255, 136, 0.72), 0 0 34px rgba(0, 229, 255, 0.45) !important;\n    }\n    body.god-cyber .btn-crimson,\n    body.god-cyber .btn-gold,\n    body.god-cyber .btn-glass {\n      border-radius: 4px !important;\n      font-family: 'Share Tech Mono', ui-monospace, Menlo, monospace !important;\n      text-transform: uppercase;\n      letter-spacing: 0.08em;\n    }\n    body.god-cyber #designStudioDrawer,\n    body.god-cyber #studioManagerModal .glass-panel,\n    body.god-cyber #studioKeyModal .glass-panel {\n      background: linear-gradient(180deg, #041810 0%, #020A07 100%) !important;\n      border-left: 2px solid #00FF88 !important;\n      font-family: 'Share Tech Mono', ui-monospace, Menlo, monospace !important;\n      box-shadow: -16px 0 50px rgba(0, 255, 136, 0.22) !important;\n    }\n    body.god-cyber .ds-tab.pill-active,\n    body.god-cyber .mm-tab.pill-active {\n      background: #00FF88 !important;\n      color: #020A07 !important;\n      border-radius: 2px !important;\n    }\n    body.god-cyber .studio-switch { border-radius: 2px !important; border-color: #00FF88 !important; }\n    body.god-cyber .studio-switch[aria-checked=\"true\"] { background: #00FF88 !important; }\n    body.god-cyber .studio-switch[aria-checked=\"true\"]::after { background: #020A07 !important; border-radius: 1px !important; }\n    body.god-cyber #floatingKeyBtn {\n      border-radius: 4px !important;\n      border: 1.5px solid #00FF88 !important;\n      background: #041A11 !important;\n      color: #00FF88 !important;\n      box-shadow: 0 0 22px rgba(0, 255, 136, 0.5) !important;\n    }\n\n    /* ============================================================\n       GOD MODE 4: DISNEY MAGIC CINEMA (Royal Fairy-Tale Starlight)\n       ============================================================ */\n    @keyframes disneyShimmer {\n      0%, 100% { filter: drop-shadow(0 0 14px rgba(253, 230, 138, 0.45)) drop-shadow(0 0 28px rgba(96, 165, 250, 0.35)); }\n      50%      { filter: drop-shadow(0 0 26px rgba(253, 230, 138, 0.85)) drop-shadow(0 0 46px rgba(244, 114, 182, 0.45)); }\n    }\n    @keyframes starArcGlow {\n      0%, 100% { opacity: 0.45; }\n      50%      { opacity: 0.9; }\n    }\n    body.god-disney #godModeOverlay {\n      opacity: 1;\n      background:\n        radial-gradient(ellipse at 50% -6%, rgba(96, 165, 250, 0.28) 0%, rgba(244, 114, 182, 0.08) 38%, transparent 66%),\n        radial-gradient(circle at 20% 85%, rgba(253, 230, 138, 0.14) 0%, transparent 44%),\n        radial-gradient(circle at 82% 80%, rgba(167, 139, 250, 0.16) 0%, transparent 48%);\n    }\n    body.god-disney #godModeOverlay::before {\n      content: ''; position: fixed; top: -8%; left: 10%; right: 10%; height: 48vh;\n      border-top: 2px solid rgba(253, 230, 138, 0.38);\n      border-radius: 50% 50% 0 0 / 100% 100% 0 0;\n      box-shadow: 0 -6px 26px rgba(253, 230, 138, 0.24);\n      animation: starArcGlow 4.2s ease-in-out infinite;\n      pointer-events: none;\n    }\n    body.god-disney .glass-panel,\n    body.god-disney .showcase-card {\n      border-radius: 28px !important;\n      border: 1.5px solid rgba(253, 230, 138, 0.45) !important;\n      background: linear-gradient(160deg, rgba(16, 35, 87, 0.78), rgba(7, 16, 46, 0.92)) !important;\n      box-shadow: 0 20px 48px rgba(4, 10, 32, 0.72), 0 0 24px rgba(147, 197, 253, 0.12), inset 0 1px 0 rgba(254, 243, 199, 0.38) !important;\n    }\n    body.god-disney .glass-panel-hover:hover,\n    body.god-disney .showcase-card:hover {\n      transform: translateY(-6px) !important;\n      border-color: #FDE68A !important;\n      box-shadow: 0 26px 56px rgba(4, 10, 32, 0.8), 0 0 36px rgba(253, 230, 138, 0.38), 0 0 22px rgba(244, 114, 182, 0.24) !important;\n    }\n    body.god-disney .glass-squircle {\n      border-radius: 999px !important;\n      border: 1.5px solid rgba(253, 230, 138, 0.65) !important;\n      background: radial-gradient(circle at 30% 30%, rgba(254, 243, 199, 0.32), rgba(29, 78, 216, 0.52), rgba(7, 16, 46, 0.92)) !important;\n      box-shadow: 0 0 20px rgba(253, 230, 138, 0.28) !important;\n    }\n    body.god-disney .hero-3d-gold {\n      font-family: 'Cinzel Decorative', 'Playfair Display', serif !important;\n      letter-spacing: 0.04em !important;\n      text-shadow: 0 2px 0 #A16207, 0 5px 12px rgba(7, 16, 46, 0.95), 0 0 30px rgba(253, 230, 138, 0.65) !important;\n      animation: disneyShimmer 3.8s ease-in-out infinite;\n    }\n    body.god-disney #heroSubBrand {\n      font-family: 'Great Vibes', 'Cormorant Garamond', serif !important;\n      text-transform: none !important;\n      letter-spacing: 0.06em !important;\n      font-size: clamp(1.9rem, 4.2vw, 2.8rem) !important;\n      color: #FEF3C7 !important;\n      text-shadow: 0 0 20px rgba(253, 230, 138, 0.55);\n    }\n    body.god-disney h2 {\n      font-family: 'Cinzel Decorative', 'Cormorant Garamond', serif !important;\n      letter-spacing: 0.03em;\n    }\n    body.god-disney .btn-crimson {\n      border-radius: 999px !important;\n      background: linear-gradient(135deg, #2563EB 0%, #4F46E5 55%, #7C3AED 100%) !important;\n      border: 1px solid rgba(253, 230, 138, 0.65) !important;\n      box-shadow: 0 10px 28px rgba(59, 130, 246, 0.45), 0 0 18px rgba(253, 230, 138, 0.28) !important;\n    }\n    body.god-disney .btn-gold {\n      border-radius: 999px !important;\n      background: linear-gradient(135deg, #FFFBEB 0%, #FDE68A 48%, #D97706 100%) !important;\n    }\n    body.god-disney #designStudioDrawer,\n    body.god-disney #studioManagerModal .glass-panel,\n    body.god-disney #studioKeyModal .glass-panel {\n      background: linear-gradient(172deg, #102357 0%, #07102E 58%, #1E1348 100%) !important;\n      border-left: 3px solid #FDE68A !important;\n      box-shadow: -20px 0 60px rgba(96, 165, 250, 0.28), inset 1px 0 0 rgba(253, 230, 138, 0.42) !important;\n    }\n    body.god-disney .ds-tab.pill-active,\n    body.god-disney .mm-tab.pill-active {\n      background: linear-gradient(135deg, #FDE68A, #F59E0B) !important;\n      color: #07102E !important;\n      border-radius: 999px !important;\n    }\n    body.god-disney .studio-switch { border-radius: 999px !important; border-color: #FDE68A !important; }\n    body.god-disney .studio-switch[aria-checked=\"true\"] { background: linear-gradient(135deg, #3B82F6, #EC4899) !important; }\n    body.god-disney #floatingKeyBtn {\n      border-radius: 999px !important;\n      border: 2px solid #FDE68A !important;\n      background: radial-gradient(circle, #1D4ED8, #0B1945) !important;\n      box-shadow: 0 0 24px rgba(253, 230, 138, 0.52) !important;\n    }\n\n    @media (prefers-reduced-motion: reduce) {\n      body.god-marvel .glass-panel-hover::after,\n      body.god-marvel .showcase-card::after,\n      body.god-marvel #godModeOverlay::after,\n      body.god-marvel .glass-squircle,\n      body.god-marvel .hero-3d-gold,\n      body.god-anime .hero-3d-gold,\n      body.god-disney .hero-3d-gold,\n      body.god-disney #godModeOverlay::before { animation: none !important; }\n    }\n\n    /* Quick God Mode Pills inside Control Panel Header */\n    .gm-chip {\n      padding: 4px 8px;\n      border-radius: 8px;\n      font-size: 10px;\n      font-weight: 800;\n      border: 1px solid rgb(var(--gold-rgb) / 0.3);\n      background: rgba(8, 12, 22, 0.72);\n      color: var(--slate);\n      cursor: pointer;\n      transition: all 0.2s ease;\n    }\n    .gm-chip:hover { color: #fff; border-color: var(--gold); }\n    .gm-chip.gm-active {\n      background: var(--crimson);\n      color: #fff;\n      border-color: var(--gold);\n      box-shadow: 0 0 12px rgb(var(--crimson-rgb) / 0.45);\n    }\n\n    /* Optional Custom Uploaded CSS Slot for Active God Mode */\n  \n\n\n]*>([\\s\\S]*?)<\\/style>/gi)].map((m) => m[1]).join('\\n');\n          const fontMatch = raw.match(/href=[\"'](https:\\/\\/fonts\\.googleapis\\.com\\/css2[^\"']+)[\"']/i);\n          const fontFam = raw.match(/font-family\\s*:\\s*['\"]?([A-Za-z0-9 ]{3,24})/i);\n          pack = {\n            label: f.name.replace(/\\.(html|htm)$/i, '') + ' Pack',\n            customCss: styles,\n            fontHref: fontMatch ? fontMatch[1] : ''\n          };\n          if (hexes[0]) pack.obsidian = hexes[0];\n          if (hexes[1]) pack.navy = hexes[1];\n          if (hexes[2]) pack.crimson = hexes[2];\n          if (hexes[3]) pack.gold = hexes[3];\n          if (fontFam?.[1]) pack.fontDisplay = fontFam[1].trim();\n        }\n        STATE.godMode.customPacks[slot] = pack;\n        setGodMode(slot);\n        showToast(`Loaded \"${f.name}\" into ${slot.toUpperCase()} God Mode slot!`);\n      };\n      reader.readAsText(f);\n      ev.target.value = '';\n    }\n\n    function exportActiveGodModePack() {\n      const slot = document.getElementById('gmUploadSlot')?.value || 'marvel';\n      const custom = STATE.godMode?.customPacks?.[slot];\n      const data = { ...GOD_MODES[slot], ...(custom || {}) };\n      const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });\n      const a = document.createElement('a');\n      a.href = URL.createObjectURL(blob);\n      a.download = `ms-godmode-${slot}.json`;\n      a.click();\n      showToast(`Exported ${slot.toUpperCase()} style pack (.json)!`);\n    }\n\n    function resetGodModeSlot() {\n      const slot = document.getElementById('gmUploadSlot')?.value || 'marvel';\n      if (STATE.godMode?.customPacks) STATE.godMode.customPacks[slot] = null;\n      if (STATE.godMode?.active === slot) setGodMode(slot);\n      else { syncAdminInputs(); saveState(true); }\n      showToast(`${slot.toUpperCase()} slot reset to built-in design!`);\n    }\n\n    /* ============================================================\n       AUTO LIVE CALENDAR & WEATHER CLIMATE ENGINE\n       ============================================================ */\n    const CLIMATE_PRESETS = {\n      winter:  { label: 'WINTER SNOW', icon: '❄️', obsidian: '#071014', navy: '#0D2229', crimson: '#14B8A6', gold: '#7FFFD4', crisp: '#F0FDFA', slate: '#99C2C0', fontDisplay: 'Cinzel', fontHeading: 'Outfit' },\n      summer:  { label: 'SUMMER SUN',  icon: '☀️', obsidian: '#0E0805', navy: '#26130A', crimson: '#F97316', gold: '#FFB703', crisp: '#FFFBF0', slate: '#D6BE9C', fontDisplay: 'Bebas Neue', fontHeading: 'Rajdhani' },\n      monsoon: { label: 'MONSOON RAIN',icon: '🌧️', obsidian: '#050B12', navy: '#0D1F33', crimson: '#0EA5E9', gold: '#72EFDD', crisp: '#F0F9FF', slate: '#93B8CC', fontDisplay: 'Orbitron', fontHeading: 'Rajdhani' },\n      autumn:  { label: 'AUTUMN LEAVES',icon: '🍂', obsidian: '#0C0706', navy: '#24120C', crimson: '#E85D04', gold: '#F4C95D', crisp: '#FFF8EB', slate: '#CEB49D', fontDisplay: 'Playfair Display', fontHeading: 'Outfit' },\n      spring:  { label: 'SPRING PETALS',icon: '🌸', obsidian: '#0A070D', navy: '#1D1326', crimson: '#FF4D8D', gold: '#5EF2C2', crisp: '#FFF5F8', slate: '#C4B3CE', fontDisplay: 'Montserrat', fontHeading: 'Poppins' }\n    };\n\n    let LIVE_WEATHER_INFO = { season: null, tempC: null, desc: 'Calendar Sync', fetchedAt: 0 };\n    let CLIMATE_PARTS = [];\n    let CLIMATE_RAF_STARTED = false;\n    let CLIMATE_ACTIVE_SEASON = 'winter';\n\n    function getCalendarSeason(dt = new Date()) {\n      const m = dt.getMonth(); // 0=Jan ... 11=Dec\n      if (m === 11 || m === 0 || m === 1) return 'winter';\n      if (m >= 2 && m <= 4) return 'summer';\n      if (m >= 5 && m <= 8) return 'monsoon';\n      return 'autumn';\n    }\n\n    function resolveActiveClimateSeason() {\n      const cl = STATE.climate || {};\n      if (!cl.enabled) return 'off';\n      if (cl.mode && cl.mode !== 'auto' && CLIMATE_PRESETS[cl.mode]) return cl.mode;\n      if (cl.liveWeather && LIVE_WEATHER_INFO.season) return LIVE_WEATHER_INFO.season;\n      return cl.autoCalendar !== false ? getCalendarSeason() : 'winter';\n    }\n\n    function mapWmoToSeason(code, tempC) {\n      if ((code >= 71 && code <= 77) || code === 85 || code === 86) return 'winter';\n      if ((code >= 51 && code <= 67) || (code >= 80 && code <= 82) || code >= 95) return 'monsoon';\n      if (typeof tempC === 'number' && tempC >= 32) return 'summer';\n      if (typeof tempC === 'number' && tempC <= 22) return 'winter';\n      return getCalendarSeason();\n    }\n\n    async function fetchLiveWeatherClimate(manual = false) {\n      const cl = STATE.climate || {};\n      if (!cl.enabled || (!cl.liveWeather && !manual)) return;\n      const lat = Number(cl.lat ?? 10.3673);\n      const lon = Number(cl.lon ?? 77.9803);\n      const statusEl = document.getElementById('dsLiveWeatherReadout');\n      if (statusEl) statusEl.textContent = 'Syncing...';\n      try {\n        const ctrl = new AbortController();\n        const tid = setTimeout(() => ctrl.abort(), 4500);\n        const url = `https://api.open-meteo.com/v1/forecast?latitude=${encodeURIComponent(lat)}&longitude=${encodeURIComponent(lon)}&current=temperature_2m,weather_code`;\n        const res = await fetch(url, { signal: ctrl.signal });\n        clearTimeout(tid);\n        if (!res.ok) throw new Error('HTTP ' + res.status);\n        const data = await res.json();\n        const tempC = data?.current?.temperature_2m;\n        const code = Number(data?.current?.weather_code ?? 0);\n        const season = mapWmoToSeason(code, tempC);\n        LIVE_WEATHER_INFO = {\n          season,\n          tempC: typeof tempC === 'number' ? Math.round(tempC) : null,\n          desc: code >= 51 ? 'Rain/Cloud' : (code >= 71 ? 'Snow' : (tempC >= 32 ? 'Sunny' : 'Clear')),\n          fetchedAt: Date.now()\n        };\n        applyClimateVisuals();\n        applyThemeAndBg();\n        if (manual) showToast(`Live weather synced: ${LIVE_WEATHER_INFO.tempC ?? '--'}°C (${CLIMATE_PRESETS[season].label})`);\n      } catch (err) {\n        if (statusEl) statusEl.textContent = 'Calendar Only';\n        if (manual) showToast('Offline or blocked — using Live Calendar season.');\n      }\n    }\n\n    function useDeviceGpsWeather() {\n      if (!navigator.geolocation) return showToast('GPS unavailable in this browser.');\n      navigator.geolocation.getCurrentPosition(\n        (pos) => {\n          STATE.climate.lat = Number(pos.coords.latitude.toFixed(4));\n          STATE.climate.lon = Number(pos.coords.longitude.toFixed(4));\n          STATE.climate.locationLabel = 'My GPS';\n          syncAdminInputs(); saveState(true); fetchLiveWeatherClimate(true);\n        },\n        () => showToast('Location permission denied — keeping saved city.')\n      );\n    }\n\n    function saveClimateCoords() {\n      STATE.climate.locationLabel = document.getElementById('clLocLabel').value.trim() || 'Dindigul, TN';\n      STATE.climate.lat = Number(document.getElementById('clLat').value || 10.3673);\n      STATE.climate.lon = Number(document.getElementById('clLon').value || 77.9803);\n      saveState(true); fetchLiveWeatherClimate(true);\n    }\n\n    function toggleClimateField(k) {\n      if (!STATE.climate) STATE.climate = { enabled: true, mode: 'auto', autoCalendar: true, liveWeather: true, particles: true, autoDesign: false, showBadge: true, intensity: 100 };\n      STATE.climate[k] = !STATE.climate[k];\n      applyClimateVisuals(); applyThemeAndBg(); syncAdminInputs(); saveState(true);\n      if (k === 'liveWeather' && STATE.climate.liveWeather) fetchLiveWeatherClimate(false);\n    }\n\n    function selectClimateMode(mode) {\n      STATE.climate.mode = mode;\n      applyClimateVisuals(); applyThemeAndBg(); syncAdminInputs(); saveState(true);\n      if (mode === 'auto' && STATE.climate.liveWeather) fetchLiveWeatherClimate(false);\n    }\n\n    function updateClimateIntensity(val) {\n      STATE.climate.intensity = Number(val || 100);\n      const lbl = document.getElementById('lblClIntensity');\n      if (lbl) lbl.textContent = STATE.climate.intensity + '%';\n      initClimateParticles();\n      saveState(false);\n    }\n\n    function openClimateFromBadge() {\n      if (IS_ADMIN) {\n        syncAdminInputs(); openStudioTab('theme');\n        document.getElementById('designStudioDrawer').classList.add('drawer-open');\n      } else {\n        openKeyOrStudio();\n      }\n    }\n\n    function applyClimateVisuals() {\n      const cl = STATE.climate || {};\n      const season = resolveActiveClimateSeason();\n      const tintEl = document.getElementById('climateAtmosphereTint');\n      const badgeEl = document.getElementById('liveClimateBadge');\n      const canvasEl = document.getElementById('climateFxCanvas');\n      const now = new Date();\n      const dateStr = now.toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' });\n\n      if (season === 'off' || !cl.enabled) {\n        if (tintEl) tintEl.className = '';\n        if (canvasEl) canvasEl.style.opacity = '0';\n        if (badgeEl) badgeEl.classList.add('badge-hidden');\n        CLIMATE_ACTIVE_SEASON = 'off';\n      } else {\n        const preset = CLIMATE_PRESETS[season] || CLIMATE_PRESETS.winter;\n        if (tintEl) tintEl.className = `tint-${season}`;\n        if (canvasEl) canvasEl.style.opacity = cl.particles !== false ? '1' : '0';\n        if (badgeEl) {\n          badgeEl.classList.toggle('badge-hidden', cl.showBadge === false);\n          document.getElementById('liveClimateIcon').textContent = preset.icon;\n          document.getElementById('liveClimateLabel').textContent = preset.label;\n          const tempPart = (cl.liveWeather && LIVE_WEATHER_INFO.tempC !== null) ? `${LIVE_WEATHER_INFO.tempC}°C • ` : '';\n          document.getElementById('liveClimateMeta').textContent = `${tempPart}${dateStr}`;\n        }\n        if (CLIMATE_ACTIVE_SEASON !== season) {\n          CLIMATE_ACTIVE_SEASON = season;\n          initClimateParticles();\n        }\n      }\n\n      const dtRead = document.getElementById('dsLiveDateReadout');\n      const wxRead = document.getElementById('dsLiveWeatherReadout');\n      const dsIcon = document.getElementById('dsClimateIcon');\n      const dsTitle = document.getElementById('dsClimateTitle');\n      if (dtRead) dtRead.textContent = `Calendar: ${dateStr}`;\n      if (wxRead) {\n        wxRead.textContent = (cl.liveWeather && LIVE_WEATHER_INFO.tempC !== null)\n          ? `${cl.locationLabel || 'City'} • ${LIVE_WEATHER_INFO.tempC}°C ${LIVE_WEATHER_INFO.desc}`\n          : (cl.mode === 'auto' ? 'Auto Calendar Active' : 'Manual Season');\n      }\n      if (season !== 'off' && CLIMATE_PRESETS[season]) {\n        if (dsIcon) dsIcon.textContent = CLIMATE_PRESETS[season].icon;\n        if (dsTitle) dsTitle.textContent = `${CLIMATE_PRESETS[season].label} • ${cl.enabled ? 'Active' : 'OFF'}`;\n      } else {\n        if (dsIcon) dsIcon.textContent = '🌙';\n        if (dsTitle) dsTitle.textContent = 'Climate Engine • OFF';\n      }\n\n      document.querySelectorAll('.cl-mode-btn').forEach((b) => {\n        b.classList.toggle('pill-active', b.dataset.clBtn === (cl.mode || 'auto'));\n      });\n    }\n\n    function initClimateParticles() {\n      const season = CLIMATE_ACTIVE_SEASON;\n      const mult = Math.max(0.3, Math.min(1.5, Number(STATE.climate?.intensity || 100) / 100));\n      let base = 0;\n      if (season === 'winter') base = 42;\n      else if (season === 'monsoon') base = 68;\n      else if (season === 'autumn') base = 24;\n      else if (season === 'spring') base = 28;\n      else if (season === 'summer') base = 22;\n      const count = Math.round(base * mult);\n      CLIMATE_PARTS = Array.from({ length: count }, () => ({\n        x: Math.random(),\n        y: Math.random(),\n        s: 2 + Math.random() * 5,\n        vy: season === 'monsoon' ? (0.015 + Math.random() * 0.012) : (0.001 + Math.random() * 0.0022),\n        vx: season === 'monsoon' ? -0.004 : ((Math.random() - 0.5) * 0.0016),\n        a: 0.25 + Math.random() * 0.55,\n        rot: Math.random() * Math.PI * 2,\n        vr: (Math.random() - 0.5) * 0.05\n      }));\n    }\n\n    function initClimateCanvas() {\n      const canvas = document.getElementById('climateFxCanvas');\n      if (!canvas || CLIMATE_RAF_STARTED) return;\n      CLIMATE_RAF_STARTED = true;\n      const ctx = canvas.getContext('2d');\n      const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;\n      let w = 0, h = 0;\n      const resize = () => { w = canvas.width = window.innerWidth; h = canvas.height = window.innerHeight; };\n      resize(); window.addEventListener('resize', resize);\n      initClimateParticles();\n\n      function tick() {\n        ctx.clearRect(0, 0, w, h);\n        const cl = STATE.climate || {};\n        const season = CLIMATE_ACTIVE_SEASON;\n        if (!prefersReduced && cl.enabled && cl.particles !== false && season !== 'off') {\n          if (season === 'summer') {\n            const beam = ctx.createRadialGradient(w * 0.88, -h * 0.05, 10, w * 0.88, -h * 0.05, Math.max(w, h) * 0.65);\n            beam.addColorStop(0, 'rgba(255, 209, 102, 0.20)');\n            beam.addColorStop(0.5, 'rgba(255, 123, 0, 0.06)');\n            beam.addColorStop(1, 'transparent');\n            ctx.fillStyle = beam; ctx.fillRect(0, 0, w, h);\n          }\n          for (const p of CLIMATE_PARTS) {\n            p.x += p.vx; p.y += p.vy; p.rot += p.vr;\n            if (p.y > 1.06) { p.y = -0.05; p.x = Math.random(); }\n            if (p.x < -0.05) p.x = 1.05;\n            if (p.x > 1.05) p.x = -0.05;\n            const px = p.x * w, py = p.y * h;\n            ctx.save();\n            ctx.globalAlpha = p.a;\n            if (season === 'winter') {\n              ctx.fillStyle = p.s > 4.5 ? '#A7FFF0' : '#FFFFFF';\n              ctx.beginPath(); ctx.arc(px, py, p.s * 0.52, 0, Math.PI * 2); ctx.fill();\n            } else if (season === 'monsoon') {\n              ctx.strokeStyle = 'rgba(114, 239, 221, 0.72)';\n              ctx.lineWidth = 1.25;\n              ctx.beginPath(); ctx.moveTo(px, py); ctx.lineTo(px - 7, py + 22); ctx.stroke();\n            } else if (season === 'autumn') {\n              ctx.translate(px, py); ctx.rotate(p.rot);\n              ctx.fillStyle = p.s > 4.5 ? '#F4C95D' : '#E85D04';\n              ctx.beginPath(); ctx.ellipse(0, 0, p.s * 1.15, p.s * 0.55, 0, 0, Math.PI * 2); ctx.fill();\n            } else if (season === 'spring') {\n              ctx.translate(px, py); ctx.rotate(p.rot);\n              ctx.fillStyle = p.s > 4.2 ? '#FF75A0' : '#FBCFE8';\n              ctx.beginPath(); ctx.ellipse(0, 0, p.s * 0.95, p.s * 0.45, 0, 0, Math.PI * 2); ctx.fill();\n            } else if (season === 'summer') {\n              ctx.fillStyle = '#FFE066';\n              ctx.beginPath(); ctx.arc(px, py, p.s * 0.45, 0, Math.PI * 2); ctx.fill();\n            }\n            ctx.restore();\n          }\n        }\n        requestAnimationFrame(tick);\n      }\n      requestAnimationFrame(tick);\n    }\n\n    function applyThemeAndBg() {\n      const r = document.documentElement.style;\n      const t = STATE.theme || {};\n      const gm = getActiveGodPack();\n      const cl = STATE.climate || {};\n      const season = resolveActiveClimateSeason();\n      const clPreset = (cl.enabled && cl.autoDesign && season !== 'off') ? CLIMATE_PRESETS[season] : null;\n      const useDef = t.useDefault !== false;\n      const adaptOn = !!STATE.adapt?.enabled;\n\n      // Priority: God Mode > HTML Adapt > Climate Auto-Design > Custom Theme > Default Mass Studio\n      let obs = '#0A0A0D', nav = '#101D38', cri = '#D91E36', gol = '#E2B43B', txt = '#F5F7FA', slt = '#A6B3C9';\n      let fDisp = 'Montserrat', fHead = 'Outfit', fBody = 'Inter', rad = 24, blur = 18;\n\n      if (!useDef || adaptOn) {\n        obs = t.obsidian || obs; nav = t.navy || nav; cri = t.crimson || cri; gol = t.gold || gol; txt = t.crisp || txt; slt = t.slate || slt;\n        fDisp = t.fontDisplay || fDisp; fHead = t.fontHeading || fHead; fBody = t.fontBody || fBody;\n        rad = t.cardRadius ?? rad; blur = t.glassBlur ?? blur;\n      }\n      if (clPreset && !gm) {\n        obs = clPreset.obsidian; nav = clPreset.navy; cri = clPreset.crimson; gol = clPreset.gold; txt = clPreset.crisp; slt = clPreset.slate;\n        fDisp = clPreset.fontDisplay; fHead = clPreset.fontHeading;\n      }\n      if (gm) {\n        obs = gm.obsidian; nav = gm.navy; cri = gm.crimson; gol = gm.gold; txt = gm.crisp; slt = gm.slate;\n        fDisp = gm.fontDisplay; fHead = gm.fontHeading; fBody = gm.fontBody;\n        rad = gm.cardRadius; blur = gm.glassBlur;\n      }\n\n      document.body.classList.remove('god-marvel', 'god-anime', 'god-cyber', 'god-disney', 'anime-sub-fusion', 'anime-sub-solo', 'anime-sub-bluelock', 'gm-fx-on');\n      if (gm) {\n        document.body.classList.add(`god-${gm.key}`);\n        if (gm.key === 'anime') document.body.classList.add(`anime-sub-${STATE.godMode?.animeSub || 'fusion'}`);\n        if (STATE.godMode?.fxEnabled !== false) document.body.classList.add('gm-fx-on');\n      }\n\n      const gmCssEl = document.getElementById('godModeCustomCss');\n      const gmFontEl = document.getElementById('godModeFontLink');\n      if (gmCssEl) gmCssEl.textContent = gm?.customCss || '';\n      if (gmFontEl) gmFontEl.href = gm?.fontHref || '';\n\n      // Update Control Panel Drawer Branding & Floating Key Icon dynamically for God Mode\n      const pBadge = document.getElementById('studioPanelBadge');\n      const pTitle = document.getElementById('studioPanelTitle');\n      const keyBtn = document.getElementById('floatingKeyBtn');\n      if (pBadge) pBadge.textContent = gm ? gm.panelBadge : '🔑 Studio Unlocked';\n      if (pTitle) pTitle.textContent = gm ? gm.panelTitle : 'Full Website Control Panel';\n      if (keyBtn) keyBtn.textContent = gm ? gm.keyEmoji : '🔑';\n\n      document.querySelectorAll('[data-gm-btn]').forEach((b) => {\n        b.classList.toggle('gm-active', b.dataset.gmBtn === (gm ? gm.key : 'off'));\n      });\n\n      r.setProperty('--obsidian', obs); r.setProperty('--obsidian-rgb', hexToRgbTriplet(obs));\n      r.setProperty('--navy', nav); r.setProperty('--navy-rgb', hexToRgbTriplet(nav));\n      r.setProperty('--crimson', cri); r.setProperty('--crimson-rgb', hexToRgbTriplet(cri));\n      r.setProperty('--gold', gol); r.setProperty('--gold-rgb', hexToRgbTriplet(gol));\n      r.setProperty('--crisp', txt); r.setProperty('--crisp-rgb', hexToRgbTriplet(txt));\n      r.setProperty('--slate', slt); r.setProperty('--slate-rgb', hexToRgbTriplet(slt));\n      r.setProperty('--font-display', `'${fDisp}'`);\n      r.setProperty('--font-heading', `'${fHead}'`);\n      r.setProperty('--font-body', `'${fBody}'`);\n      r.setProperty('--card-radius', `${rad}px`);\n      r.setProperty('--glass-blur', `${blur}px`);\n\n      const bg = STATE.bg || {};\n      const wrap = document.getElementById('bgLoopVideoWrap');\n      const vid = document.getElementById('bgLoopVideo');\n      r.setProperty('--bg-video-opacity', `${(bg.loopVideoOpacity ?? 62) / 100}`);\n      r.setProperty('--bg-video-scrim', `${(bg.loopVideoScrim ?? 56) / 100}`);\n      r.setProperty('--bg-video-blur', `${bg.loopVideoBlur ?? 0}px`);\n      r.setProperty('--lively-opacity', bg.livelyEnabled === false ? '0' : `${(bg.livelyOpacity ?? 85) / 100}`);\n\n      const resolvedLoopUrl = resolveLoopVideoSrc(bg.loopVideoUrl);\n      if (bg.loopVideoEnabled && resolvedLoopUrl) {\n        if (vid.getAttribute('src') !== resolvedLoopUrl) {\n          vid.src = resolvedLoopUrl;\n          vid.load();\n        }\n        vid.playbackRate = Number(bg.loopVideoSpeed || 1);\n        vid.muted = true;\n        vid.playsInline = true;\n        wrap.classList.add('video-on');\n        vid.play().catch(() => {});\n      } else {\n        wrap.classList.remove('video-on');\n        vid.pause();\n      }\n\n      // Global HTML Adapt Injection (Main Skin + Multi-Module Slots)\n      const cssEl = document.getElementById('adaptedCustomCss');\n      const fontEl = document.getElementById('adaptedFontLink');\n      const slots = {\n        'top-banner': document.getElementById('customSlotTopBanner'),\n        'after-hero': document.getElementById('customSlotAfterHero'),\n        'before-showcase': document.getElementById('customSlotBeforeShowcase'),\n        'before-packages': document.getElementById('customSlotBeforePackages'),\n        'before-stores': document.getElementById('customSlotBeforeStores'),\n        'before-book': document.getElementById('customSlotBeforeBook'),\n        'after-book': document.getElementById('customSlotAfterBook')\n      };\n      Object.values(slots).forEach((s) => { if (s) s.innerHTML = ''; });\n\n      const appendAdaptBlock = (target, rawHtml, rawCss, mode, label) => {\n        if (!target || !rawHtml) return;\n        const cleanHtml = STATE.adapt?.sanitizeHtml !== false ? sanitizeAdaptHtml(rawHtml) : rawHtml;\n        if (mode === 'iframe') {\n          const ifr = document.createElement('iframe');\n          ifr.setAttribute('sandbox', 'allow-same-origin');\n          ifr.setAttribute('title', label || 'Adapted Module');\n          ifr.className = 'w-full min-h-[320px] rounded-3xl border border-gold/30 my-6 bg-white';\n          ifr.srcdoc = `<!DOCTYPE html><html><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><style>${String(rawCss || '').replace(/<\\/style/gi, '<\\/style')}",
+    "customHtml": "<div id=\"scrollPlayhead\"></div>\n\n  <!-- BACKGROUND: Matte Black + Loop Video + Lively Canvas -->\n  <div class=\"ambient-studio\"></div>\n  <div id=\"bgLoopVideoWrap\" aria-hidden=\"true\">\n    <video id=\"bgLoopVideo\" autoplay muted loop playsinline webkit-playsinline preload=\"auto\"></video>\n    <div id=\"bgLoopScrim\"></div>\n  </div>\n  <canvas id=\"livelyBgCanvas\" aria-hidden=\"true\"></canvas>\n  <!-- Climate Atmosphere Tint + God Mode Screen Texture + Falling Weather Canvas -->\n  <div id=\"climateAtmosphereTint\" aria-hidden=\"true\"></div>\n  <div id=\"godModeOverlay\" aria-hidden=\"true\"></div>\n  <canvas id=\"godModeFxCanvas\" aria-hidden=\"true\"></canvas>\n  <canvas id=\"climateFxCanvas\" aria-hidden=\"true\"></canvas>\n\n  <!-- Floating Live Calendar & Climate Badge (Toggleable inside Theme Panel) -->\n  <button type=\"button\" id=\"liveClimateBadge\" onclick=\"openClimateFromBadge()\" title=\"Live Calendar & Climate Engine — Click to customize\">\n    <span id=\"liveClimateIcon\" class=\"w-7 h-7 rounded-lg bg-obsidian/80 border border-gold/30 flex items-center justify-center text-sm shrink-0\">❄️</span>\n    <span class=\"text-left leading-tight\">\n      <span id=\"liveClimateLabel\" class=\"block text-[10px] font-mono font-extrabold tracking-wider text-gold uppercase\">WINTER SNOW</span>\n      <span id=\"liveClimateMeta\" class=\"block text-[9px] font-mono text-crisp/80\">LIVE CALENDAR</span>\n    </span>\n  </button>\n\n  <!-- 5-STYLE & 5-3D-MODEL INTRO OVERLAY -->\n  <div id=\"cinemaIntro\" role=\"dialog\" aria-label=\"Brand Intro\">\n    <div class=\"intro-backdrop\"></div>\n    <div id=\"introTunnelLayer\" class=\"hidden absolute inset-0 pointer-events-none overflow-hidden\">\n      <div class=\"tunnel-frame\" style=\"animation-delay:0s\"></div>\n      <div class=\"tunnel-frame\" style=\"animation-delay:0.9s\"></div>\n      <div class=\"tunnel-frame\" style=\"animation-delay:1.8s\"></div>\n    </div>\n    <div id=\"introSparks\" class=\"absolute inset-0 pointer-events-none overflow-hidden\"></div>\n\n    <div class=\"intro-shutter intro-shutter-bar intro-shutter-top flex items-center justify-between px-4 sm:px-8 text-[10px] font-mono tracking-[0.2em] text-gold/80 uppercase\">\n      <span class=\"flex items-center gap-2\"><span class=\"w-2 h-2 rounded-full bg-crimson animate-pulse\"></span><span id=\"introRecLabel\">REC • MS CREATION</span></span>\n      <span id=\"introTimecode\">00:00:00:00</span>\n    </div>\n\n    <div class=\"intro-stage\">\n      <div class=\"intro-center-card\">\n        <p id=\"introKicker\" class=\"text-[10px] sm:text-xs font-bold tracking-[0.34em] uppercase mb-3\" style=\"color:var(--intro-accent-1);\">MS CREATION PRESENTS</p>\n        <div id=\"introModelHost\" class=\"intro-model-host\"></div>\n        <div id=\"introTitleContainer\" class=\"intro-title-3d\">MS</div>\n        <div class=\"w-56 max-w-[70vw] h-[2px] mx-auto my-4\" style=\"background:linear-gradient(90deg,transparent,var(--intro-accent-2),var(--intro-accent-1),var(--intro-accent-2),transparent);\"></div>\n        <p id=\"introSubtitle\" class=\"font-outfit font-extrabold text-sm sm:text-xl tracking-[0.38em] pl-[0.38em] text-crisp uppercase\">MISHAVEL</p>\n        <p id=\"introRoleLine\" class=\"text-[10px] sm:text-xs tracking-[0.24em] text-slateSoft uppercase mt-1.5\">Video Editor • VFX • Graphic Designer</p>\n      </div>\n    </div>\n\n    <div class=\"intro-shutter intro-shutter-bar intro-shutter-bottom flex items-center justify-between px-4 sm:px-8\">\n      <span class=\"text-[10px] font-mono tracking-[0.2em] text-slateSoft/70 uppercase hidden sm:inline\">4K STUDIO PIPELINE • 60 FPS</span>\n      <button type=\"button\" onclick=\"window.finishCinemaIntro?window.finishCinemaIntro(true):document.getElementById('cinemaIntro').style.display='none'\" class=\"ml-auto px-4 py-1.5 rounded-full bg-navy/85 hover:bg-crimson border border-gold/40 text-[11px] font-bold tracking-wider uppercase text-crisp\">\n        Skip Intro ▸\n      </button>\n    </div>\n  </div>\n\n  <!-- MAIN WEBSITE SHELL -->\n  <div id=\"mainPortfolioShell\">\n    <header class=\"nav-glass fixed top-0 left-0 right-0 z-40\">\n      <!-- Owner Mode Ribbon (Hidden from Public Visitors on Mobile & Laptop) -->\n      <div class=\"admin-only bg-crimson/95 text-crisp text-[11px] font-bold px-3 sm:px-6 py-1.5 flex flex-wrap items-center justify-between gap-2\">\n        <span>🔑 OWNER STUDIO — All edits stay live once pushed to GitHub</span>\n        <div class=\"flex items-center gap-2\">\n          <button type=\"button\" onclick=\"pushAllToGitHub(false)\" class=\"px-2.5 py-0.5 rounded-lg bg-gold text-obsidian text-[10px] font-extrabold uppercase\">↑ Push Live</button>\n          <button type=\"button\" onclick=\"openStudioManager('media')\" class=\"px-2.5 py-0.5 rounded-lg bg-obsidian/80 text-crisp text-[10px] uppercase\">Ctrl+M Panel</button>\n          <button type=\"button\" onclick=\"lockAdminMode()\" class=\"px-2.5 py-0.5 rounded-lg bg-obsidian/90 text-gold text-[10px] uppercase\">Exit</button>\n        </div>\n      </div>\n\n      <div class=\"max-w-7xl mx-auto px-4 sm:px-6 lg:px-8\">\n        <div class=\"flex items-center justify-between py-3 gap-3\">\n          <a href=\"#hero\" class=\"flex items-center gap-3 shrink-0\">\n            <div class=\"relative w-11 h-11 rounded-xl overflow-hidden border border-gold/50 bg-navy/90 flex items-center justify-center shadow-lg\">\n              <img id=\"navLogoImg\" alt=\"MS Creation Logo\" class=\"hidden w-full h-full object-cover\" />\n              <svg id=\"navLogoSvg\" class=\"w-8 h-8\" viewBox=\"0 0 64 64\" fill=\"none\">\n                <defs>\n                  <linearGradient id=\"msG\" x1=\"0\" y1=\"0\" x2=\"64\" y2=\"64\" gradientUnits=\"userSpaceOnUse\"><stop stop-color=\"#FFF3C4\"/><stop offset=\"0.5\" stop-color=\"#E2B43B\"/><stop offset=\"1\" stop-color=\"#9E7312\"/></linearGradient>\n                  <linearGradient id=\"msS\" x1=\"64\" y1=\"0\" x2=\"0\" y2=\"64\" gradientUnits=\"userSpaceOnUse\"><stop stop-color=\"#FFF\"/><stop offset=\"1\" stop-color=\"#94A3B8\"/></linearGradient>\n                </defs>\n                <path d=\"M9 48V17L24 34L39 17V48\" stroke=\"url(#msG)\" stroke-width=\"5.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>\n                <path d=\"M53 22C53 17 47 14 41 17C35 19 35 26 42 29L48 31.5C55 34 55 43 47 46C41 48 34 45 33 41\" stroke=\"url(#msS)\" stroke-width=\"5\" stroke-linecap=\"round\"/>\n              </svg>\n            </div>\n            <div class=\"leading-tight\">\n              <span id=\"navBrandName\" class=\"block font-display font-black text-base sm:text-lg tracking-wider gold-metallic\">MS CREATION</span>\n              <span id=\"navSubBrand\" class=\"block text-[10px] tracking-[0.22em] text-slateSoft uppercase font-semibold\">MR.SHADOW EDITS</span>\n            </div>\n          </a>\n\n          <nav class=\"hidden lg:flex items-center gap-6 text-sm font-medium text-crisp/90\">\n            <a href=\"#services\" class=\"hover:text-gold transition-colors\">Services</a>\n            <a href=\"#showcase\" class=\"hover:text-gold transition-colors\">Showcase</a>\n            <a href=\"#colorlab\" class=\"hover:text-gold transition-colors\">Edit Lab</a>\n            <a href=\"#tools\" class=\"hover:text-gold transition-colors\">Tools</a>\n            <a href=\"#packages\" class=\"hover:text-gold transition-colors\">Packages</a>\n            <span id=\"navShopsHostDesktop\" class=\"hidden relative\"></span>\n            <a href=\"#book\" class=\"hover:text-gold transition-colors\">Book</a>\n          </nav>\n\n          <div class=\"flex items-center gap-2\">\n            <button type=\"button\" id=\"navCartBtn\" onclick=\"toggleGiftCart(true)\" class=\"hidden relative glass-squircle glass-squircle-sm text-gold text-sm\" aria-label=\"Open Order Bag\">\n              🛍️<span id=\"navCartCount\" class=\"absolute -top-1 -right-1 w-4 h-4 rounded-full bg-crimson text-white text-[9px] font-bold flex items-center justify-center\">0</span>\n            </button>\n\n            <a href=\"#book\" class=\"public-only btn-crimson px-3.5 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-1.5\">\n              <span>Book Now</span>\n            </a>\n\n            <button type=\"button\" onclick=\"openStudioManager('media')\" class=\"admin-only btn-glass px-3 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5\">\n              <span>📤 Media &amp; GitHub</span>\n            </button>\n\n            <button type=\"button\" onclick=\"document.getElementById('mobileMenu').classList.toggle('hidden')\" class=\"lg:hidden glass-squircle glass-squircle-sm text-crisp\" aria-label=\"Menu\">\n              <svg class=\"w-5 h-5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" viewBox=\"0 0 24 24\"><path stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M4 6h16M4 12h16M4 18h16\"/></svg>\n            </button>\n          </div>\n        </div>\n\n        <div id=\"mobileMenu\" class=\"hidden lg:hidden pb-4 pt-2 border-t border-gold/15 space-y-1\">\n          <a href=\"#services\" onclick=\"this.parentElement.classList.add('hidden')\" class=\"block px-3 py-2 rounded-xl hover:bg-navy/70 text-sm\">Services</a>\n          <a href=\"#showcase\" onclick=\"this.parentElement.classList.add('hidden')\" class=\"block px-3 py-2 rounded-xl hover:bg-navy/70 text-sm\">Work Showcase</a>\n          <a href=\"#colorlab\" onclick=\"this.parentElement.classList.add('hidden')\" class=\"block px-3 py-2 rounded-xl hover:bg-navy/70 text-sm\">Before / After Lab</a>\n          <a href=\"#tools\" onclick=\"this.parentElement.classList.add('hidden')\" class=\"block px-3 py-2 rounded-xl hover:bg-navy/70 text-sm\">Tools</a>\n          <a href=\"#packages\" onclick=\"this.parentElement.classList.add('hidden')\" class=\"block px-3 py-2 rounded-xl hover:bg-navy/70 text-sm\">Packages</a>\n          <div id=\"navShopsHostMobile\" class=\"hidden space-y-1\"></div>\n          <a href=\"#faq\" onclick=\"this.parentElement.classList.add('hidden')\" class=\"block px-3 py-2 rounded-xl hover:bg-navy/70 text-sm\">FAQ</a>\n          <a href=\"#book\" onclick=\"this.parentElement.classList.add('hidden')\" class=\"block px-3 py-2 rounded-xl bg-crimson/20 text-gold font-bold text-sm\">Book a Project</a>\n        </div>\n      </div>\n    </header>\n\n    <!-- Custom HTML Adapt Slot (top-banner) -->\n    <div id=\"customSlotTopBanner\" class=\"pt-20 sm:pt-24 empty:hidden\"></div>\n\n    <!-- HERO -->\n    <section id=\"hero\" class=\"pt-28 sm:pt-36 pb-12 sm:pb-20 px-4 sm:px-6 lg:px-8\">\n      <div class=\"max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 items-center\">\n        <div class=\"lg:col-span-7 space-y-5 text-center lg:text-left\">\n          <div class=\"inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-navy/85 border border-gold/35\">\n            <span class=\"w-2 h-2 rounded-full bg-crimson animate-pulse\"></span>\n            <span id=\"heroRoleBadge\" class=\"text-[11px] font-bold tracking-[0.18em] text-gold uppercase\">Freelance Video Editor &amp; Graphic Designer</span>\n          </div>\n\n          <div class=\"space-y-2\">\n            <h1 id=\"heroTitle\" data-text=\"MS CREATION\" class=\"text-4xl sm:text-6xl xl:text-7xl font-black leading-tight hero-3d-gold\">MS CREATION</h1>\n            <p id=\"heroSubBrand\" class=\"font-outfit font-extrabold text-xl sm:text-2xl tracking-[0.22em] text-crisp uppercase\">MR.SHADOW EDITS</p>\n            <p id=\"heroOwnerName\" class=\"text-sm sm:text-base font-bold tracking-[0.2em] text-gold uppercase\">Mishavel</p>\n          </div>\n\n          <p id=\"heroTagline\" class=\"text-slateSoft text-base sm:text-lg max-w-2xl mx-auto lg:mx-0 leading-relaxed\"></p>\n\n          <div class=\"flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3.5 pt-2\">\n            <a href=\"#book\" class=\"btn-crimson w-full sm:w-auto px-7 py-3.5 rounded-2xl font-outfit font-bold text-base text-center\">Start a Project →</a>\n            <a href=\"#showcase\" class=\"btn-glass w-full sm:w-auto px-7 py-3.5 rounded-2xl font-outfit font-bold text-base text-center text-gold\">Watch Work Showcase</a>\n          </div>\n\n          <div id=\"heroStatsBar\" class=\"grid grid-cols-2 sm:grid-cols-4 gap-3 pt-4\"></div>\n        </div>\n\n        <div class=\"lg:col-span-5 flex justify-center\">\n          <div class=\"relative w-full max-w-sm sm:max-w-md\">\n            <div class=\"absolute -inset-3 rounded-[2rem] bg-gradient-to-tr from-crimson/30 via-navy/50 to-gold/25 blur-2xl opacity-75\"></div>\n            <div class=\"relative glass-panel p-3 border border-gold/45\">\n              <div class=\"relative aspect-[4/5] rounded-[1.45rem] overflow-hidden bg-navy/90\">\n                <img id=\"heroPortraitImg\" alt=\"Creative Director Portrait\" class=\"hidden w-full h-full object-cover\" />\n                <div id=\"heroPortraitArt\" class=\"w-full h-full flex flex-col items-center justify-center p-6 text-center bg-gradient-to-b from-navy via-[#0D1322] to-obsidian\">\n                  <div class=\"w-24 h-24 rounded-3xl border border-gold/50 bg-obsidian/70 flex items-center justify-center shadow-2xl mb-5\">\n                    <span class=\"font-display font-black text-4xl gold-metallic\">MS</span>\n                  </div>\n                  <p class=\"font-display font-black text-2xl gold-metallic tracking-wider\">MS CREATION</p>\n                  <p class=\"text-xs tracking-[0.22em] text-slateSoft uppercase mt-1\">Cinema • Reels • AI VFX • Design</p>\n                  <div class=\"mt-6 flex flex-wrap justify-center gap-1.5 text-[10px] font-bold uppercase text-gold\">\n                    <span class=\"px-2.5 py-1 rounded-lg bg-obsidian/75 border border-gold/30\">CapCut</span>\n                    <span class=\"px-2.5 py-1 rounded-lg bg-obsidian/75 border border-gold/30\">DaVinci</span>\n                    <span class=\"px-2.5 py-1 rounded-lg bg-obsidian/75 border border-gold/30\">Premiere Pro</span>\n                    <span class=\"px-2.5 py-1 rounded-lg bg-obsidian/75 border border-gold/30\">Photoshop</span>\n                    <span class=\"px-2.5 py-1 rounded-lg bg-obsidian/75 border border-gold/30\">CorelDRAW</span>\n                    <span class=\"px-2.5 py-1 rounded-lg bg-obsidian/75 border border-gold/30\">MS Office</span>\n                  </div>\n                </div>\n                <div class=\"absolute inset-x-0 bottom-0 p-4 bg-gradient-to-t from-obsidian via-obsidian/80 to-transparent flex items-end justify-between gap-2\">\n                  <div>\n                    <span class=\"block text-[10px] font-bold uppercase tracking-[0.2em] text-gold\">Creative Director</span>\n                    <span id=\"heroCardOwner\" class=\"font-outfit font-bold text-lg text-crisp\">Mishavel</span>\n                  </div>\n                  <span id=\"heroAvailBadge\" class=\"px-3 py-1 rounded-full bg-crimson text-[10px] font-bold uppercase text-crisp shrink-0\">Open for Bookings</span>\n                </div>\n              </div>\n            </div>\n          </div>\n        </div>\n      </div>\n    </section>\n\n    <!-- Custom HTML Adapt Slot (after-hero) -->\n    <div id=\"customSlotAfterHero\"></div>\n\n    <!-- SERVICES -->\n    <section id=\"services\" class=\"py-14 sm:py-20 px-4 sm:px-6 lg:px-8 kf-reveal\">\n      <div class=\"max-w-7xl mx-auto\">\n        <div class=\"mb-10\">\n          <span class=\"text-xs font-bold tracking-[0.24em] text-crimson uppercase\">Studio Services</span>\n          <h2 class=\"font-display font-black text-3xl sm:text-4xl gold-metallic mt-1\">What We Deliver for Your Brand</h2>\n          <p class=\"text-slateSoft text-sm sm:text-base mt-2 max-w-2xl\">Tailored for creators, wedding families, and business owners who want crisp visuals that earn attention and drive direct inquiries.</p>\n        </div>\n        <div id=\"servicesGrid\" class=\"grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5\"></div>\n      </div>\n    </section>\n\n    <!-- Custom HTML Adapt Slot (before-showcase) -->\n    <div id=\"customSlotBeforeShowcase\"></div>\n\n    <!-- WORK SHOWCASE (Always visible on mobile & laptop — zero hidden reveal bug) -->\n    <section id=\"showcase\" class=\"py-14 sm:py-20 px-4 sm:px-6 lg:px-8\">\n      <div class=\"max-w-7xl mx-auto\">\n        <div class=\"flex flex-col md:flex-row md:items-end justify-between gap-4 mb-7\">\n          <div>\n            <span class=\"text-xs font-bold tracking-[0.24em] text-crimson uppercase\">Curated Portfolio</span>\n            <h2 class=\"font-display font-black text-3xl sm:text-5xl gold-metallic mt-1\">Work Showcase</h2>\n            <p class=\"text-slateSoft text-sm sm:text-base mt-2 max-w-2xl\">Tap any project card to preview full details, watch in HD, or book that exact style directly.</p>\n          </div>\n          <button type=\"button\" onclick=\"openStudioManager('showcase')\" class=\"admin-only btn-crimson px-4 py-2.5 rounded-xl text-xs font-bold self-start md:self-auto\">\n            + Add / Manage Works (GitHub Sync)\n          </button>\n        </div>\n\n        <div class=\"glass-panel p-3 sm:p-4 mb-7 flex flex-col lg:flex-row lg:items-center justify-between gap-3\">\n          <div id=\"showcaseCategoryFilters\" class=\"flex flex-wrap gap-2\"></div>\n          <div class=\"flex items-center gap-1 bg-obsidian/85 p-1 rounded-xl border border-gold/25 self-start lg:self-auto\">\n            <button type=\"button\" data-type=\"all\" onclick=\"setShowcaseType('all')\" class=\"sc-type-btn pill-active px-3 py-1.5 rounded-lg text-xs font-bold\">All</button>\n            <button type=\"button\" data-type=\"video\" onclick=\"setShowcaseType('video')\" class=\"sc-type-btn px-3 py-1.5 rounded-lg text-xs font-bold text-slateSoft\">Videos</button>\n            <button type=\"button\" data-type=\"photo\" onclick=\"setShowcaseType('photo')\" class=\"sc-type-btn px-3 py-1.5 rounded-lg text-xs font-bold text-slateSoft\">Images</button>\n          </div>\n        </div>\n\n        <div id=\"showcaseGrid\" class=\"grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6\"></div>\n      </div>\n    </section>\n\n    <!-- INTERACTIVE BEFORE / AFTER COLOR GRADE LAB -->\n    <section id=\"colorlab\" class=\"py-14 sm:py-20 px-4 sm:px-6 lg:px-8 kf-reveal\">\n      <div class=\"max-w-5xl mx-auto\">\n        <div class=\"text-center max-w-2xl mx-auto mb-8\">\n          <span class=\"text-xs font-bold tracking-[0.24em] text-crimson uppercase\">Interactive Lab</span>\n          <h2 class=\"font-display font-black text-3xl sm:text-4xl gold-metallic mt-1\">RAW vs. MS CREATION Final Cut</h2>\n          <p class=\"text-slateSoft text-sm mt-2\">Drag the slider left or right to compare flat camera footage against our cinema LUT grade &amp; glow finishing.</p>\n        </div>\n        <div class=\"glass-panel p-3 sm:p-4 border border-gold/35\">\n          <div id=\"baStage\" class=\"ba-stage\">\n            <div id=\"baBefore\" class=\"ba-layer\"></div>\n            <div id=\"baAfter\" class=\"ba-layer\" style=\"clip-path: inset(0 0 0 50%);\"></div>\n            <span class=\"absolute top-3 left-3 z-20 px-2.5 py-1 rounded-lg bg-obsidian/85 border border-white/20 text-[10px] font-mono font-bold text-slateSoft\">RAW FLAT • BEFORE</span>\n            <span class=\"absolute top-3 right-3 z-20 px-2.5 py-1 rounded-lg bg-crimson/90 border border-gold/60 text-[10px] font-mono font-bold text-crisp\">DAVINCI LUT • AFTER</span>\n            <div id=\"baHandle\" class=\"ba-handle\"><div class=\"ba-knob\">◂▸</div></div>\n          </div>\n        </div>\n      </div>\n    </section>\n\n    <!-- STUDIO TOOLS (6 Core Applications) -->\n    <section id=\"tools\" class=\"py-14 sm:py-20 px-4 sm:px-6 lg:px-8 kf-reveal\">\n      <div class=\"max-w-7xl mx-auto\">\n        <div class=\"text-center max-w-2xl mx-auto mb-10\">\n          <span class=\"text-xs font-bold tracking-[0.24em] text-crimson uppercase\">Dedicated Pipeline • 6 Tools</span>\n          <h2 class=\"font-display font-black text-3xl sm:text-4xl gold-metallic mt-1\">Tools &amp; Software</h2>\n          <p class=\"text-slateSoft text-sm mt-2\">Video editing, color grading, graphic design, print layouts, and client office documentation under one studio.</p>\n        </div>\n        <div id=\"toolsGrid\" class=\"grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5\"></div>\n      </div>\n    </section>\n\n    <!-- HOW WE WORK -->\n    <section id=\"process\" class=\"py-14 sm:py-20 px-4 sm:px-6 lg:px-8 kf-reveal\">\n      <div class=\"max-w-7xl mx-auto\">\n        <div class=\"text-center max-w-2xl mx-auto mb-10\">\n          <span class=\"text-xs font-bold tracking-[0.24em] text-crimson uppercase\">Business Workflow</span>\n          <h2 class=\"font-display font-black text-3xl sm:text-4xl gold-metallic mt-1\">How to Work With Us</h2>\n        </div>\n        <div class=\"grid grid-cols-1 md:grid-cols-3 gap-6\">\n          <div class=\"glass-panel p-6 space-y-3\">\n            <span class=\"inline-flex items-center justify-center w-10 h-10 rounded-xl bg-crimson text-crisp font-display font-black\">01</span>\n            <h3 class=\"font-outfit font-bold text-xl text-gold\">Share Brief &amp; Clips</h3>\n            <p class=\"text-sm text-slateSoft leading-relaxed\">Message on WhatsApp or Gmail with your raw footage link (Google Drive, WeTransfer, or Telegram Document), reference style, and deadline.</p>\n          </div>\n          <div class=\"glass-panel p-6 space-y-3\">\n            <span class=\"inline-flex items-center justify-center w-10 h-10 rounded-xl bg-gold text-obsidian font-display font-black\">02</span>\n            <h3 class=\"font-outfit font-bold text-xl text-crisp\">Edit, Grade &amp; Review</h3>\n            <p class=\"text-sm text-slateSoft leading-relaxed\">We cut for retention, apply cinema grading &amp; pro BGM/SFX mixing, then send a preview draft for your feedback and polish.</p>\n          </div>\n          <div class=\"glass-panel p-6 space-y-3\">\n            <span class=\"inline-flex items-center justify-center w-10 h-10 rounded-xl bg-navy border border-gold/50 text-gold font-display font-black\">03</span>\n            <h3 class=\"font-outfit font-bold text-xl text-gold\">4K Final Delivery</h3>\n            <p class=\"text-sm text-slateSoft leading-relaxed\">Receive clean, high-bitrate exports ready to publish on Instagram Reels, YouTube, WhatsApp campaigns, or print labs.</p>\n          </div>\n        </div>\n      </div>\n    </section>\n\n    <!-- Custom HTML Adapt Slot (before-packages) -->\n    <div id=\"customSlotBeforePackages\"></div>\n\n    <!-- PACKAGES -->\n    <section id=\"packages\" class=\"py-14 sm:py-20 px-4 sm:px-6 lg:px-8 kf-reveal\">\n      <div class=\"max-w-7xl mx-auto\">\n        <div class=\"text-center max-w-2xl mx-auto mb-10\">\n          <span class=\"text-xs font-bold tracking-[0.24em] text-crimson uppercase\">Transparent Pricing</span>\n          <h2 class=\"font-display font-black text-3xl sm:text-4xl gold-metallic mt-1\">Client Packages</h2>\n          <p class=\"text-slateSoft text-sm sm:text-base mt-2\">Choose a plan to pre-fill your booking inquiry automatically.</p>\n        </div>\n        <div id=\"packagesGrid\" class=\"grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-6 items-stretch\"></div>\n      </div>\n    </section>\n\n    <!-- Custom HTML Adapt Slot (before-stores) -->\n    <div id=\"customSlotBeforeStores\"></div>\n\n    <!-- FUTURE E-COMMERCE PLANS HUB (Gift Shop, Saree & Dress Boutique + Custom Plans — Hidden when OFF) -->\n    <div id=\"futurePlansHost\"></div>\n\n    <!-- STUDIO STANDARDS / CLIENT PROMISE -->\n    <section id=\"highlights\" class=\"py-14 sm:py-16 px-4 sm:px-6 lg:px-8 kf-reveal\">\n      <div class=\"max-w-7xl mx-auto\">\n        <div class=\"text-center max-w-xl mx-auto mb-9\">\n          <span class=\"text-xs font-bold tracking-[0.24em] text-crimson uppercase\">Why Brands Choose Us</span>\n          <h2 class=\"font-display font-black text-3xl gold-metallic mt-1\">Our Studio Standards</h2>\n        </div>\n        <div id=\"highlightsGrid\" class=\"grid grid-cols-1 md:grid-cols-3 gap-5\"></div>\n      </div>\n    </section>\n\n    <!-- FAQ -->\n    <section id=\"faq\" class=\"py-12 sm:py-16 px-4 sm:px-6 lg:px-8 kf-reveal\">\n      <div class=\"max-w-3xl mx-auto space-y-3\">\n        <div class=\"text-center mb-7\">\n          <span class=\"text-xs font-bold tracking-[0.24em] text-crimson uppercase\">Quick Answers</span>\n          <h2 class=\"font-display font-black text-3xl gold-metallic mt-1\">Frequently Asked Questions</h2>\n        </div>\n        <details class=\"glass-panel p-4 sm:p-5\"><summary class=\"font-outfit font-bold text-sm sm:text-base cursor-pointer text-crisp flex justify-between items-center\">How do I send raw video footage? <span class=\"text-gold\">+</span></summary><p class=\"text-xs sm",
+    "customFontHref": "https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Bebas+Neue&family=Chakra+Petch:ital,wght@0,500;0,600;0,700;1,700&family=Cinzel+Decorative:wght@700;900&family=Cinzel:wght@700;800;900&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Great+Vibes&family=Inter:wght@400;500;600;700&family=Montserrat:wght@700;800;900&family=Orbitron:wght@700;800;900&family=Oswald:wght@600;700&family=Outfit:wght@500;600;700;800&family=Playfair+Display:ital,wght@0,700;0,800;1,700&family=Poppins:wght@400;500;600;700;800&family=Rajdhani:wght@600;700&family=Russo+One&family=Share+Tech+Mono&display=swap",
     "placement": "before-book",
     "renderMode": "seamless",
     "sanitizeHtml": true,
@@ -1778,8 +1778,1535 @@
   </style>
   <link id="godModeFontLink" rel="stylesheet" href="" />
   <style id="godModeCustomCss"></style>
-  <link id="adaptedFontLink" rel="stylesheet" href="" />
-  <style id="adaptedCustomCss"></style>
+  <link id="adaptedFontLink" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&amp;family=Bebas+Neue&amp;family=Chakra+Petch:ital,wght@0,500;0,600;0,700;1,700&amp;family=Cinzel+Decorative:wght@700;900&amp;family=Cinzel:wght@700;800;900&amp;family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&amp;family=Great+Vibes&amp;family=Inter:wght@400;500;600;700&amp;family=Montserrat:wght@700;800;900&amp;family=Orbitron:wght@700;800;900&amp;family=Oswald:wght@600;700&amp;family=Outfit:wght@500;600;700;800&amp;family=Playfair+Display:ital,wght@0,700;0,800;1,700&amp;family=Poppins:wght@400;500;600;700;800&amp;family=Rajdhani:wght@600;700&amp;family=Russo+One&amp;family=Share+Tech+Mono&amp;display=swap" />
+  <style id="adaptedCustomCss">:root {
+      --obsidian: #0A0A0D;
+      --obsidian-rgb: 10 10 13;
+      --navy: #101D38;
+      --navy-rgb: 16 29 56;
+      --crimson: #D91E36;
+      --crimson-rgb: 217 30 54;
+      --gold: #E2B43B;
+      --gold-rgb: 226 180 59;
+      --crisp: #F5F7FA;
+      --crisp-rgb: 245 247 250;
+      --slate: #A6B3C9;
+      --slate-rgb: 166 179 201;
+      --font-display: 'Montserrat';
+      --font-heading: 'Outfit';
+      --font-body: 'Inter';
+      --glass-blur: 18px;
+      --card-radius: 24px;
+      --hero-scale: 1;
+      --hero-tracking: 0.05em;
+      --bg-video-opacity: 0.62;
+      --bg-video-scrim: 0.56;
+      --bg-video-blur: 0px;
+      --lively-opacity: 0.85;
+      --intro-accent-1: #E2B43B;
+      --intro-accent-2: #D91E36;
+      --intro-bg: #050508;
+      --intro-font: 'Montserrat';
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      background-color: var(--obsidian);
+      color: var(--crisp);
+      font-family: var(--font-body), 'Inter', system-ui, sans-serif;
+      overflow-x: hidden;
+      -webkit-tap-highlight-color: transparent;
+      min-height: 100%;
+    }
+
+    /* Scroll Playhead */
+    #scrollPlayhead {
+      position: fixed;
+      top: 0; left: 0;
+      height: 3px; width: 0%;
+      z-index: 90;
+      background: linear-gradient(90deg, var(--crimson) 0%, var(--gold) 70%, #FFF5CC 100%);
+      box-shadow: 0 0 12px rgb(var(--gold-rgb) / 0.75);
+      pointer-events: none;
+    }
+
+    /* Background Layer 0: Matte Black Base + Grain */
+    .ambient-studio {
+      position: fixed; inset: 0; z-index: 0; pointer-events: none;
+      background-color: var(--obsidian);
+      background-image: radial-gradient(circle at 50% 42%, rgb(var(--navy-rgb) / 0.24) 0%, rgb(var(--obsidian-rgb) / 0.96) 68%, #040407 100%);
+    }
+    .ambient-studio::after {
+      content: ''; position: absolute; inset: 0; opacity: 0.04;
+      background-image: radial-gradient(rgba(255,255,255,0.6) 0.6px, transparent 0.6px);
+      background-size: 4px 4px;
+    }
+
+    /* Background Layer 1: Loop Video */
+    #bgLoopVideoWrap {
+      position: fixed; inset: 0; z-index: 1; pointer-events: none;
+      overflow: hidden;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.55s ease, visibility 0.55s ease;
+    }
+    #bgLoopVideoWrap.video-on { opacity: 1; visibility: visible; }
+    #bgLoopVideo {
+      position: absolute; inset: 0;
+      width: 100%; height: 100%;
+      object-fit: cover;
+      opacity: var(--bg-video-opacity);
+      filter: blur(var(--bg-video-blur));
+      transform: scale(1.03);
+    }
+    #bgLoopScrim {
+      position: absolute; inset: 0;
+      background: linear-gradient(180deg,
+        rgba(5, 5, 8, var(--bg-video-scrim)) 0%,
+        rgba(5, 5, 8, calc(var(--bg-video-scrim) * 0.85)) 50%,
+        rgba(5, 5, 8, min(0.92, calc(var(--bg-video-scrim) + 0.14))) 100%);
+    }
+
+    /* Background Layer 2: Lively Canvas */
+    #livelyBgCanvas {
+      position: fixed; inset: 0; width: 100vw; height: 100vh;
+      z-index: 2; pointer-events: none;
+      opacity: var(--lively-opacity);
+      transition: opacity 0.4s ease;
+    }
+
+    #mainPortfolioShell { position: relative; z-index: 3; }
+
+    /* Strict Public / Admin Separation (Mobile & Laptop) */
+    body:not(.admin-mode) .admin-only { display: none !important; }
+    body.admin-mode .public-only { display: none !important; }
+
+    /* Glass & Metallic Helpers */
+    .nav-glass {
+      background: rgb(var(--obsidian-rgb) / 0.88);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid rgb(var(--gold-rgb) / 0.18);
+    }
+    .glass-panel {
+      background: linear-gradient(155deg, rgb(var(--navy-rgb) / 0.74), rgb(var(--obsidian-rgb) / 0.88));
+      backdrop-filter: blur(var(--glass-blur));
+      -webkit-backdrop-filter: blur(var(--glass-blur));
+      border: 1px solid rgb(var(--gold-rgb) / 0.22);
+      border-radius: var(--card-radius);
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.56), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      transition: transform 0.26s ease, border-color 0.26s ease, box-shadow 0.26s ease;
+    }
+    .glass-panel-hover:hover {
+      transform: translateY(-4px);
+      border-color: rgb(var(--gold-rgb) / 0.52);
+      box-shadow: 0 24px 52px rgba(0, 0, 0, 0.72), 0 0 24px rgb(var(--crimson-rgb) / 0.14);
+    }
+    .glass-squircle {
+      position: relative; width: 48px; height: 48px; border-radius: 15px;
+      display: inline-flex; align-items: center; justify-content: center;
+      background: linear-gradient(145deg, rgba(255,255,255,0.16), rgb(var(--navy-rgb) / 0.65), rgba(8,10,16,0.82));
+      border: 1px solid rgba(255,255,255,0.2);
+      border-top-color: rgba(255,255,255,0.45);
+      box-shadow: 0 10px 24px rgba(0,0,0,0.52), inset 0 1px 1px rgba(255,255,255,0.38);
+      flex-shrink: 0;
+    }
+    .glass-squircle-sm { width: 38px; height: 38px; border-radius: 12px; }
+
+    .gold-metallic {
+      background: linear-gradient(135deg, #FFF7D6 0%, var(--gold) 42%, #B8861B 72%, #F6DA84 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .hero-3d-gold {
+      position: relative; display: inline-block;
+      font-family: var(--font-display), 'Montserrat', sans-serif;
+      letter-spacing: var(--hero-tracking);
+      transform: scale(var(--hero-scale));
+      transform-origin: left center;
+      color: #A67512;
+      text-shadow:
+        0 1px 0 #CFA029, 0 2px 0 #B38117, 0 3px 0 #91640D,
+        0 4px 0 #6E4907, 0 5px 0 #4A2E04,
+        0 10px 24px rgba(0,0,0,0.82), 0 0 28px rgb(var(--gold-rgb) / 0.34);
+    }
+    .hero-3d-gold::before {
+      content: attr(data-text);
+      position: absolute; inset: 0;
+      background: linear-gradient(180deg, #FFFCEB 0%, #F7DB82 32%, var(--gold) 58%, #B57E14 84%, #FFE99E 100%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+      pointer-events: none;
+    }
+    @media (max-width: 1023px) {
+      .hero-3d-gold { transform-origin: center center; }
+    }
+
+    /* Buttons */
+    .btn-crimson {
+      background: var(--crimson);
+      background: linear-gradient(135deg, var(--crimson) 0%, color-mix(in srgb, var(--crimson) 78%, #000) 100%);
+      color: #F5F7FA;
+      box-shadow: 0 10px 26px rgb(var(--crimson-rgb) / 0.36), inset 0 1px 0 rgba(255,255,255,0.22);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .btn-crimson:hover { transform: translateY(-2px); box-shadow: 0 14px 32px rgb(var(--crimson-rgb) / 0.54); }
+
+    .btn-gold {
+      background: linear-gradient(135deg, #FFF0B3 0%, var(--gold) 55%, #B8861B 100%);
+      color: #0A0A0D;
+      box-shadow: 0 10px 26px rgb(var(--gold-rgb) / 0.32), inset 0 1px 0 rgba(255,255,255,0.48);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .btn-gold:hover { transform: translateY(-2px); box-shadow: 0 14px 32px rgb(var(--gold-rgb) / 0.48); }
+
+    .btn-glass {
+      background: rgb(var(--navy-rgb) / 0.68);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgb(var(--gold-rgb) / 0.34);
+      color: var(--crisp);
+      transition: all 0.2s ease;
+    }
+    .btn-glass:hover { border-color: var(--gold); background: rgb(var(--navy-rgb) / 0.94); transform: translateY(-1px); }
+
+    .pill-active {
+      background: var(--crimson) !important;
+      color: #F5F7FA !important;
+      border-color: var(--crimson) !important;
+      box-shadow: 0 6px 18px rgb(var(--crimson-rgb) / 0.4);
+    }
+
+    /* Mobile-Safe Showcase Cards (NEVER hidden behind scroll observers) */
+    #showcase { opacity: 1 !important; transform: none !important; }
+    .showcase-card {
+      display: flex; flex-direction: column;
+      background: linear-gradient(160deg, rgb(var(--navy-rgb) / 0.78) 0%, rgb(var(--obsidian-rgb) / 0.94) 100%);
+      backdrop-filter: blur(var(--glass-blur));
+      -webkit-backdrop-filter: blur(var(--glass-blur));
+      border: 1px solid rgb(var(--gold-rgb) / 0.22);
+      border-radius: var(--card-radius);
+      overflow: hidden;
+      box-shadow: 0 18px 40px rgba(0,0,0,0.58);
+      transition: transform 0.26s ease, border-color 0.26s ease;
+    }
+    .showcase-card:hover { transform: translateY(-4px); border-color: rgb(var(--gold-rgb) / 0.56); }
+    .showcase-media-stage {
+      position: relative; width: 100%;
+      aspect-ratio: 16 / 9;
+      min-height: 185px;
+      background: #06070B;
+      overflow: hidden;
+    }
+    .showcase-media-stage img {
+      width: 100%; height: 100%; object-fit: cover; display: block;
+    }
+
+    /* Before/After Color Grade Compare Slider */
+    .ba-stage {
+      position: relative; width: 100%;
+      aspect-ratio: 16 / 9; max-height: 360px;
+      border-radius: calc(var(--card-radius) - 4px);
+      overflow: hidden; background: #06070B;
+      user-select: none; -webkit-user-select: none;
+      touch-action: pan-y; cursor: ew-resize;
+    }
+    .ba-layer { position: absolute; inset: 0; width: 100%; height: 100%; }
+    .ba-handle {
+      position: absolute; top: 0; bottom: 0; left: 50%; width: 3px;
+      background: linear-gradient(180deg, var(--crimson), #FFF5CC, var(--gold));
+      box-shadow: 0 0 18px rgb(var(--gold-rgb) / 0.85);
+      z-index: 15; pointer-events: none;
+    }
+    .ba-knob {
+      position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+      width: 42px; height: 42px; border-radius: 999px;
+      background: linear-gradient(135deg, #FFF0B3, var(--gold));
+      color: #0A0A0D; border: 3px solid #0A0A0D;
+      font-weight: 900; font-size: 13px;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 0 22px rgb(var(--gold-rgb) / 0.72);
+    }
+
+    /* Gift Shop 3 Distinct Visual Designs */
+    .shop-theme-luxury-gold .shop-surface {
+      background: linear-gradient(155deg, rgba(20, 22, 32, 0.92), rgba(8, 8, 12, 0.96));
+      border: 1px solid rgba(226, 180, 59, 0.35);
+      color: #F5F7FA;
+    }
+    .shop-theme-pastel-gift {
+      background: linear-gradient(135deg, #FFF5F7 0%, #FFFBEB 55%, #FDF2F8 100%);
+      color: #2D1B24;
+      border-top: 2px solid #F472B6;
+      border-bottom: 2px solid #FBBF24;
+    }
+    .shop-theme-pastel-gift .shop-heading {
+      background: linear-gradient(135deg, #BE185D, #9D174D, #B45309);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+    }
+    .shop-theme-pastel-gift .shop-sub { color: #6B4A58; }
+    .shop-theme-pastel-gift .shop-card {
+      background: #FFFFFF !important;
+      border: 1px solid #FBCFE8 !important;
+      color: #2D1B24 !important;
+      box-shadow: 0 12px 30px rgba(190, 24, 93, 0.10) !important;
+    }
+    .shop-theme-pastel-gift .shop-card-desc { color: #6B4A58 !important; }
+    .shop-theme-neon-studio {
+      background: radial-gradient(circle at 20% 20%, rgba(255,42,133,0.16), transparent 50%), radial-gradient(circle at 80% 80%, rgba(0,240,255,0.14), transparent 50%), #050510;
+      border-top: 1px solid rgba(0,240,255,0.35);
+      border-bottom: 1px solid rgba(255,42,133,0.35);
+    }
+    .shop-theme-neon-studio .shop-heading {
+      background: linear-gradient(135deg, #00F0FF, #FF2A85, #FDE047);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+    }
+    .shop-theme-neon-studio .shop-card {
+      background: rgba(14, 12, 34, 0.88) !important;
+      border: 1px solid rgba(0, 240, 255, 0.42) !important;
+      box-shadow: 0 12px 32px rgba(255, 42, 133, 0.18) !important;
+    }
+
+
+    /* Extra Future E-Commerce Store Themes (Part 3 Final) */
+    .shop-theme-silk-royal {
+      background:
+        radial-gradient(circle at 18% 20%, rgba(190, 18, 60, 0.22), transparent 52%),
+        radial-gradient(circle at 82% 82%, rgba(242, 193, 78, 0.16), transparent 52%),
+        linear-gradient(180deg, #16060B 0%, #240912 50%, #120509 100%);
+      border-top: 2px solid rgba(242, 193, 78, 0.45);
+      border-bottom: 2px solid rgba(242, 193, 78, 0.45);
+      color: #FFF7ED;
+    }
+    .shop-theme-silk-royal .shop-heading {
+      background: linear-gradient(135deg, #FEF3C7 0%, #F2C14E 48%, #FDA4AF 100%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+    }
+    .shop-theme-silk-royal .shop-sub { color: #FDE2E7; opacity: 0.85; }
+    .shop-theme-silk-royal .shop-card {
+      background: linear-gradient(160deg, rgba(58, 12, 26, 0.90), rgba(22, 6, 11, 0.96)) !important;
+      border: 1.5px solid rgba(242, 193, 78, 0.42) !important;
+      color: #FFF7ED !important;
+      box-shadow: 0 16px 38px rgba(0, 0, 0, 0.56), inset 0 1px 0 rgba(254, 243, 199, 0.24) !important;
+    }
+    .shop-theme-silk-royal .shop-card-desc { color: #FBCFE8 !important; opacity: 0.86; }
+
+    .shop-theme-street-minimal {
+      background: linear-gradient(180deg, #0D0D10 0%, #141418 55%, #0A0A0D 100%);
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+      color: #F8FAFC;
+    }
+    .shop-theme-street-minimal .shop-heading {
+      color: #FFFFFF;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    .shop-theme-street-minimal .shop-sub { color: #A1A1AA; }
+    .shop-theme-street-minimal .shop-card {
+      border-radius: 10px !important;
+      background: #141419 !important;
+      border: 1px solid rgba(255, 255, 255, 0.18) !important;
+      color: #F8FAFC !important;
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.6) !important;
+    }
+    .shop-theme-street-minimal .shop-card-desc { color: #A1A1AA !important; }
+
+    /* Out-of-stock pill & badge */
+    .store-oos-overlay {
+      background: rgba(5, 5, 8, 0.68);
+      backdrop-filter: blur(2px);
+    }
+
+    /* Desktop Shops Dropdown Menu */
+    #navShopsDropdown {
+      position: relative;
+    }
+    #navShopsMenu {
+      position: absolute; top: calc(100% + 10px); right: 0;
+      min-width: 215px; z-index: 60;
+      background: rgba(10, 12, 20, 0.96);
+      backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgb(var(--gold-rgb) / 0.38);
+      border-radius: 16px;
+      padding: 6px;
+      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.72);
+    }
+
+    /* Safe Scroll Reveal (Mobile Fallback guarantees visibility) */
+    .kf-pending { opacity: 0; transform: translateY(20px); }
+    .kf-reveal { transition: opacity 0.55s ease, transform 0.55s cubic-bezier(0.16, 1, 0.3, 1); }
+    .kf-visible { opacity: 1 !important; transform: translateY(0) !important; }
+
+    /* Studio iOS Toggle Switch */
+    .studio-switch {
+      position: relative; display: inline-flex; align-items: center;
+      width: 44px; height: 24px; border-radius: 999px;
+      background: rgba(16, 29, 56, 0.92);
+      border: 1px solid rgb(var(--gold-rgb) / 0.38);
+      cursor: pointer; flex-shrink: 0;
+      transition: background 0.22s ease, border-color 0.22s ease;
+    }
+    .studio-switch::after {
+      content: ''; position: absolute; left: 3px; width: 16px; height: 16px;
+      border-radius: 999px; background: #A6B3C9;
+      transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1), background 0.22s ease;
+    }
+    .studio-switch[aria-checked="true"] {
+      background: var(--crimson); border-color: var(--gold);
+    }
+    .studio-switch[aria-checked="true"]::after {
+      transform: translateX(20px); background: #FFFDF5;
+    }
+
+    /* ============================================================
+       5-STYLE & 5-3D-MODEL CINEMA INTRO
+       ============================================================ */
+    #cinemaIntro {
+      position: fixed; inset: 0; z-index: 9999;
+      background: var(--intro-bg);
+      display: flex; align-items: center; justify-content: center;
+      overflow: hidden; perspective: 1200px;
+      transition: opacity 0.65s ease, visibility 0.65s ease;
+    }
+    #cinemaIntro.intro-exit { opacity: 0; visibility: hidden; pointer-events: none; }
+    #cinemaIntro.intro-gone { display: none !important; }
+    #cinemaIntro { animation: introSafetyDismiss 0.6s ease 7s forwards; }
+    @keyframes introSafetyDismiss {
+      to { opacity: 0; visibility: hidden; pointer-events: none; }
+    }
+    .intro-backdrop {
+      position: absolute; inset: 0;
+      background: radial-gradient(circle at 50% 48%, rgba(217, 30, 54, 0.28) 0%, rgba(16, 29, 56, 0.52) 42%, #050508 78%);
+      background:
+        radial-gradient(circle at 50% 48%, color-mix(in srgb, var(--intro-accent-2) 32%, transparent) 0%, color-mix(in srgb, var(--intro-bg) 82%, #101D38) 42%, var(--intro-bg) 78%),
+        radial-gradient(circle at 50% 50%, color-mix(in srgb, var(--intro-accent-1) 20%, transparent) 0%, transparent 56%);
+    }
+    .intro-shutter {
+      position: absolute; left: 0; right: 0; height: 10vh;
+      background: #020204; z-index: 20;
+      transition: transform 0.62s cubic-bezier(0.77, 0, 0.175, 1);
+    }
+    .intro-shutter-top { top: 0; border-bottom: 1px solid rgb(var(--gold-rgb) / 0.18); }
+    .intro-shutter-bottom { bottom: 0; border-top: 1px solid rgb(var(--gold-rgb) / 0.18); }
+    #cinemaIntro.hide-shutters .intro-shutter-bar { display: none; }
+    #cinemaIntro.intro-exit .intro-shutter-top { transform: translateY(-100%); }
+    #cinemaIntro.intro-exit .intro-shutter-bottom { transform: translateY(100%); }
+
+    .intro-spark {
+      position: absolute; bottom: -12px; width: 3px; height: 3px; border-radius: 50%;
+      background: var(--intro-accent-1);
+      box-shadow: 0 0 10px 2px var(--intro-accent-1), 0 0 18px 4px var(--intro-accent-2);
+      opacity: 0;
+      animation: sparkRise var(--dur, 3s) linear var(--delay, 0s) infinite;
+    }
+    @keyframes sparkRise {
+      0% { transform: translateY(0) translateX(0); opacity: 0; }
+      18% { opacity: 0.95; }
+      100% { transform: translateY(-92vh) translateX(var(--drift, 28px)); opacity: 0; }
+    }
+
+    .intro-stage {
+      position: relative; z-index: 10; width: 100%; max-width: 1040px;
+      padding: 0 16px; text-align: center; transform-style: preserve-3d;
+    }
+    .intro-title-3d {
+      font-family: var(--intro-font), 'Montserrat', sans-serif;
+      font-weight: 900;
+      font-size: clamp(2.1rem, 9.6vw, 5.8rem);
+      letter-spacing: 0.06em; line-height: 1.06;
+      color: var(--intro-accent-1);
+      text-shadow: 0 2px 0 #9E7312, 0 4px 0 #5E4108, 0 12px 26px rgba(0, 0, 0, 0.92), 0 0 32px rgba(226, 180, 59, 0.52);
+      text-shadow:
+        0 2px 0 color-mix(in srgb, var(--intro-accent-1) 66%, #000),
+        0 4px 0 color-mix(in srgb, var(--intro-accent-1) 46%, #000),
+        0 6px 0 color-mix(in srgb, var(--intro-accent-1) 28%, #000),
+        0 12px 26px rgba(0, 0, 0, 0.92),
+        0 0 34px color-mix(in srgb, var(--intro-accent-1) 52%, transparent),
+        0 0 54px color-mix(in srgb, var(--intro-accent-2) 38%, transparent);
+    }
+
+    #cinemaIntro.istyle-cyber-glitch .intro-title-3d {
+      text-shadow: -3px 0 0 #FF2A85, 3px 0 0 #00F0FF, 0 5px 0 #082F49, 0 0 34px rgba(0,240,255,0.75);
+      animation: introGlitchPulse 0.9s steps(3, end) infinite alternate;
+    }
+    @keyframes introGlitchPulse {
+      0%, 75% { transform: skewX(0deg); }
+      85% { transform: skewX(-5deg) translateX(-3px); }
+      100% { transform: skewX(4deg) translateX(3px); }
+    }
+    #cinemaIntro.istyle-liquid-glass .intro-center-card {
+      padding: 28px 34px; border-radius: 32px;
+      background: linear-gradient(145deg, rgba(255,255,255,0.16), rgba(16,29,56,0.46));
+      backdrop-filter: blur(22px); -webkit-backdrop-filter: blur(22px);
+      border: 1px solid rgba(255,255,255,0.34);
+      box-shadow: 0 24px 70px rgba(0,0,0,0.65), inset 0 1px 2px rgba(255,255,255,0.55);
+      display: inline-block;
+    }
+    #cinemaIntro.istyle-royal-cinema .intro-center-card {
+      padding: 26px 34px;
+      border-top: 2px solid var(--intro-accent-1);
+      border-bottom: 2px solid var(--intro-accent-1);
+      display: inline-block;
+    }
+    #cinemaIntro.istyle-solar-fire .intro-backdrop {
+      background: radial-gradient(circle at 50% 50%, rgba(255, 115, 0, 0.36) 0%, rgba(45, 12, 5, 0.85) 45%, #090402 82%);
+    }
+
+    /* 5 3D Models */
+    .intro-model-host {
+      display: flex; align-items: center; justify-content: center;
+      margin: 0 auto 14px; perspective: 900px;
+    }
+    .intro-model-host:empty { display: none; }
+    .cube3d-scene { width: 92px; height: 92px; perspective: 600px; margin-bottom: 6px; }
+    .cube3d-box {
+      width: 100%; height: 100%; position: relative;
+      transform-style: preserve-3d; animation: spinCube3d 5s linear infinite;
+    }
+    .cube3d-face {
+      position: absolute; width: 92px; height: 92px;
+      display: flex; align-items: center; justify-content: center;
+      font-family: var(--intro-font), sans-serif; font-weight: 900; font-size: 16px;
+      color: var(--intro-accent-1);
+      background: linear-gradient(145deg, rgba(16,29,56,0.92), rgba(5,5,8,0.96));
+      border: 2px solid var(--intro-accent-1);
+      box-shadow: inset 0 0 20px color-mix(in srgb, var(--intro-accent-2) 45%, transparent);
+    }
+    .cf-front { transform: rotateY(0deg) translateZ(46px); }
+    .cf-back { transform: rotateY(180deg) translateZ(46px); }
+    .cf-right { transform: rotateY(90deg) translateZ(46px); }
+    .cf-left { transform: rotateY(-90deg) translateZ(46px); }
+    .cf-top { transform: rotateX(90deg) translateZ(46px); }
+    .cf-bottom { transform: rotateX(-90deg) translateZ(46px); }
+    @keyframes spinCube3d {
+      0% { transform: rotateX(-18deg) rotateY(0deg); }
+      100% { transform: rotateX(342deg) rotateY(360deg); }
+    }
+
+    .orbit3d-wrap {
+      position: relative; width: 112px; height: 112px;
+      transform-style: preserve-3d; display: flex; align-items: center; justify-content: center;
+    }
+    .orbit3d-ring {
+      position: absolute; inset: 0; border-radius: 999px;
+      border: 3px solid transparent;
+      border-top-color: var(--intro-accent-1);
+      border-bottom-color: var(--intro-accent-2);
+      animation: orbitSpinA 2.8s linear infinite;
+    }
+    .orbit3d-ring.r2 {
+      inset: 12px; border-top-color: var(--intro-accent-2); border-right-color: var(--intro-accent-1);
+      animation: orbitSpinB 2.2s linear infinite;
+    }
+    .orbit3d-ring.r3 {
+      inset: 26px; border: 2px dashed var(--intro-accent-1);
+      animation: orbitSpinC 3.6s linear infinite;
+    }
+    @keyframes orbitSpinA { to { transform: rotateX(68deg) rotateZ(360deg); } }
+    @keyframes orbitSpinB { to { transform: rotateY(70deg) rotateZ(-360deg); } }
+    @keyframes orbitSpinC { to { transform: rotateX(40deg) rotateY(360deg); } }
+
+    .sk-expand {
+      display: inline-block; overflow: hidden; max-width: 0; opacity: 0;
+      vertical-align: baseline;
+      transition: max-width 0.9s cubic-bezier(0.22,1,0.36,1), opacity 0.5s ease;
+    }
+    #cinemaIntro.phase-expand .sk-expand { max-width: 9em; opacity: 1; }
+
+    #cinemaIntro.imodel-monolith-flip .intro-center-card {
+      transform: rotateY(88deg) scale(0.8); opacity: 0;
+      transition: transform 0.9s cubic-bezier(0.16,1,0.3,1), opacity 0.45s ease;
+    }
+    #cinemaIntro.imodel-monolith-flip.phase-ms .intro-center-card {
+      transform: rotateY(0deg) scale(1); opacity: 1;
+    }
+
+    .tunnel-frame {
+      position: absolute; top: 50%; left: 50%;
+      border: 2px solid color-mix(in srgb, var(--intro-accent-1) 55%, transparent);
+      border-radius: 18px; transform: translate(-50%, -50%) scale(0.15); opacity: 0;
+      animation: tunnelZoom 2.8s ease-in infinite;
+    }
+    @keyframes tunnelZoom {
+      0% { width: 120px; height: 70px; opacity: 0; transform: translate(-50%,-50%) scale(0.2) rotate(0deg); }
+      35% { opacity: 0.72; }
+      100% { width: 120vw; height: 110vh; opacity: 0; transform: translate(-50%,-50%) scale(1.25) rotate(8deg); }
+    }
+
+    /* Floating Studio Customize Key Icon (Visible on Mobile & Laptop) */
+    #floatingKeyBtn {
+      position: fixed;
+      bottom: max(18px, env(safe-area-inset-bottom));
+      left: 16px;
+      z-index: 45;
+      width: 44px; height: 44px; border-radius: 14px;
+      background: rgb(var(--navy-rgb) / 0.88);
+      backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgb(var(--gold-rgb) / 0.45);
+      color: var(--gold);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 18px;
+      box-shadow: 0 10px 26px rgba(0,0,0,0.62);
+      cursor: pointer;
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+    #floatingKeyBtn:hover { transform: scale(1.08); background: var(--crimson); color: #fff; }
+    body.admin-mode #floatingKeyBtn { background: var(--crimson); color: #fff; border-color: var(--gold); }
+
+    #floatingBookFab {
+      position: fixed;
+      bottom: max(18px, env(safe-area-inset-bottom));
+      right: 16px;
+      z-index: 45;
+    }
+
+    /* Studio Customize Drawer */
+    #designStudioDrawer {
+      position: fixed; top: 0; right: 0; bottom: 0;
+      width: min(440px, 100vw); z-index: 78;
+      background: rgba(7, 10, 18, 0.97);
+      backdrop-filter: blur(22px); -webkit-backdrop-filter: blur(22px);
+      border-left: 1px solid rgb(var(--gold-rgb) / 0.36);
+      box-shadow: -20px 0 60px rgba(0,0,0,0.88);
+      transform: translateX(106%);
+      transition: transform 0.32s cubic-bezier(0.16, 1, 0.3, 1);
+      display: flex; flex-direction: column;
+    }
+    #designStudioDrawer.drawer-open { transform: translateX(0); }
+    @media (max-width: 767px) {
+      #designStudioDrawer {
+        top: auto; left: 0; right: 0; width: 100vw; height: 82vh;
+        border-left: none;
+        border-top: 1px solid rgb(var(--gold-rgb) / 0.45);
+        border-top-left-radius: 24px; border-top-right-radius: 24px;
+        transform: translateY(106%);
+      }
+      #designStudioDrawer.drawer-open { transform: translateY(0); }
+    }
+
+    .modal-scroll { -webkit-overflow-scrolling: touch; overscroll-behavior: contain; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    @media (prefers-reduced-motion: reduce) {
+      #cinemaIntro { display: none !important; }
+      .kf-pending { opacity: 1 !important; transform: none !important; }
+    }
+
+    /* ============================================================
+       AUTO LIVE CALENDAR & CLIMATE ATMOSPHERE + PARTICLES
+       ============================================================ */
+    #climateAtmosphereTint {
+      position: fixed; inset: 0; z-index: 4; pointer-events: none;
+      opacity: 0; transition: opacity 0.7s ease, background 0.7s ease;
+    }
+    #climateAtmosphereTint.tint-winter {
+      opacity: 1;
+      background:
+        radial-gradient(ellipse at 50% -10%, rgba(127, 255, 212, 0.14) 0%, transparent 55%),
+        radial-gradient(circle at 12% 92%, rgba(165, 243, 252, 0.08) 0%, transparent 45%),
+        radial-gradient(circle at 88% 88%, rgba(127, 255, 212, 0.08) 0%, transparent 45%);
+    }
+    #climateAtmosphereTint.tint-summer {
+      opacity: 1;
+      background:
+        radial-gradient(ellipse at 86% -8%, rgba(255, 183, 3, 0.17) 0%, rgba(255, 77, 38, 0.07) 36%, transparent 66%),
+        radial-gradient(circle at 15% 95%, rgba(255, 140, 0, 0.07) 0%, transparent 45%);
+    }
+    #climateAtmosphereTint.tint-monsoon {
+      opacity: 1;
+      background:
+        linear-gradient(180deg, rgba(0, 194, 255, 0.11) 0%, transparent 34%, rgba(5, 12, 24, 0.24) 100%),
+        radial-gradient(circle at 80% 18%, rgba(114, 239, 221, 0.09) 0%, transparent 46%);
+    }
+    #climateAtmosphereTint.tint-autumn {
+      opacity: 1;
+      background:
+        radial-gradient(ellipse at 18% -8%, rgba(232, 93, 4, 0.14) 0%, transparent 52%),
+        radial-gradient(circle at 84% 88%, rgba(244, 201, 93, 0.10) 0%, transparent 48%);
+    }
+    #climateAtmosphereTint.tint-spring {
+      opacity: 1;
+      background:
+        radial-gradient(ellipse at 20% 0%, rgba(255, 77, 141, 0.11) 0%, transparent 50%),
+        radial-gradient(circle at 85% 90%, rgba(94, 242, 194, 0.11) 0%, transparent 50%);
+    }
+    #climateFxCanvas {
+      position: fixed; inset: 0; width: 100vw; height: 100vh;
+      z-index: 41; pointer-events: none;
+      transition: opacity 0.45s ease;
+    }
+
+    /* Floating Live Climate HUD Badge */
+    #liveClimateBadge {
+      position: fixed;
+      top: 78px; left: 16px;
+      z-index: 38;
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 6px 12px 6px 7px;
+      border-radius: 14px;
+      background: linear-gradient(145deg, rgb(var(--navy-rgb) / 0.84), rgb(var(--obsidian-rgb) / 0.90));
+      backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgb(var(--gold-rgb) / 0.34);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.5);
+      cursor: pointer;
+      transition: opacity 0.3s ease, transform 0.25s ease, border-color 0.25s ease;
+    }
+    #liveClimateBadge:hover { border-color: var(--gold); transform: translateY(-1px); }
+    #liveClimateBadge.badge-hidden { opacity: 0; pointer-events: none; transform: translateY(-8px); }
+    @media (max-width: 767px) {
+      #liveClimateBadge {
+        top: auto;
+        bottom: max(18px, env(safe-area-inset-bottom));
+        left: 68px;
+        padding: 5px 10px 5px 6px;
+      }
+      #liveClimateBadge.badge-hidden { transform: translateY(10px); }
+    }
+
+    /* God Mode Screen Overlay Textures + Live FX Canvas */
+    #godModeOverlay {
+      position: fixed; inset: 0; z-index: 5; pointer-events: none;
+      opacity: 0; transition: opacity 0.45s ease;
+    }
+    #godModeFxCanvas {
+      position: fixed; inset: 0; width: 100vw; height: 100vh;
+      z-index: 6; pointer-events: none;
+      opacity: 0; transition: opacity 0.45s ease;
+    }
+    body.gm-fx-on #godModeFxCanvas { opacity: 1; }
+
+    /* Shared God Mode Icon SVG styling inside cards */
+    .gm-svg-icon { width: 24px; height: 24px; display: block; }
+    .gm-svg-icon-lg { width: 26px; height: 26px; display: block; }
+
+    /* ============================================================
+       GOD MODE 1: AVENGERS HERO (Marvel Cinematic Armor HUD)
+       ============================================================ */
+    @keyframes avengersSheen {
+      0%   { transform: translateX(-140%) skewX(-22deg); opacity: 0; }
+      18%  { opacity: 0.55; }
+      45%  { transform: translateX(240%) skewX(-22deg); opacity: 0; }
+      100% { transform: translateX(240%) skewX(-22deg); opacity: 0; }
+    }
+    @keyframes reactorPulse {
+      0%, 100% { box-shadow: 0 0 14px rgba(56, 189, 248, 0.35), inset 0 0 14px rgba(56, 189, 248, 0.25); }
+      50%      { box-shadow: 0 0 32px rgba(56, 189, 248, 0.72), 0 0 56px rgba(242, 193, 78, 0.26), inset 0 0 24px rgba(56, 189, 248, 0.45); }
+    }
+    @keyframes heroTitleSweep {
+      0%, 70%, 100% { filter: drop-shadow(0 0 12px rgba(242, 193, 78, 0.35)); }
+      82%           { filter: drop-shadow(0 0 28px rgba(56, 189, 248, 0.75)) drop-shadow(0 0 42px rgba(217, 30, 54, 0.55)); }
+    }
+    @keyframes hudScanLine {
+      0%   { transform: translateY(-100%); }
+      100% { transform: translateY(100vh); }
+    }
+    body.god-marvel #godModeOverlay {
+      opacity: 1;
+      background:
+        radial-gradient(circle at 80% 18%, rgba(56, 189, 248, 0.16) 0%, transparent 38%),
+        radial-gradient(circle at 14% 82%, rgba(217, 30, 54, 0.22) 0%, transparent 46%),
+        repeating-linear-gradient(-45deg, rgba(242, 193, 78, 0.03) 0px, rgba(242, 193, 78, 0.03) 1px, transparent 1px, transparent 22px);
+    }
+    body.god-marvel #godModeOverlay::after {
+      content: ''; position: absolute; left: 0; right: 0; height: 2px;
+      background: linear-gradient(90deg, transparent, rgba(56, 189, 248, 0.55), rgba(242, 193, 78, 0.75), transparent);
+      animation: hudScanLine 7.5s linear infinite;
+      opacity: 0.45;
+    }
+    body.god-marvel .glass-panel,
+    body.god-marvel .showcase-card {
+      position: relative; overflow: hidden;
+      border-radius: 6px !important;
+      border-top-right-radius: 18px !important; border-bottom-left-radius: 18px !important;
+      border: 1.5px solid rgba(242, 193, 78, 0.46) !important;
+      border-left: 4px solid #D91E36 !important;
+      background: linear-gradient(155deg, rgba(24, 28, 44, 0.90), rgba(8, 10, 18, 0.96)) !important;
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.78), inset 0 1px 0 rgba(242, 193, 78, 0.28) !important;
+    }
+    body.god-marvel .glass-panel-hover::after,
+    body.god-marvel .showcase-card::after {
+      content: ''; position: absolute; top: 0; bottom: 0; width: 38%; left: 0;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.14), rgba(56, 189, 248, 0.14), transparent);
+      pointer-events: none;
+      animation: avengersSheen 6.5s ease-in-out infinite;
+    }
+    body.god-marvel .glass-panel-hover:hover,
+    body.god-marvel .showcase-card:hover {
+      border-color: #38BDF8 !important;
+      box-shadow: 0 22px 50px rgba(0, 0, 0, 0.85), 0 0 28px rgba(56, 189, 248, 0.34), 0 0 18px rgba(242, 193, 78, 0.26) !important;
+    }
+    body.god-marvel .glass-squircle {
+      border-radius: 10px !important;
+      border: 1.5px solid #38BDF8 !important;
+      background: radial-gradient(circle, rgba(56, 189, 248, 0.22), rgba(15, 23, 42, 0.95)) !important;
+      animation: reactorPulse 3.2s ease-in-out infinite;
+    }
+    body.god-marvel .hero-3d-gold {
+      font-family: 'Barlow Condensed', 'Oswald', 'Bebas Neue', sans-serif !important;
+      text-transform: uppercase;
+      font-weight: 800 !important;
+      letter-spacing: 0.10em !important;
+      text-shadow: 0 2px 0 #8F6B18, 0 5px 0 #422D05, 0 8px 0 #1C0F06, 0 16px 34px rgba(0, 0, 0, 0.92), 0 0 28px rgba(56, 189, 248, 0.35) !important;
+      animation: heroTitleSweep 5.5s ease-in-out infinite;
+    }
+    body.god-marvel h2, body.god-marvel h3 {
+      font-family: 'Barlow Condensed', 'Rajdhani', sans-serif !important;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+    body.god-marvel .btn-crimson,
+    body.god-marvel .btn-gold,
+    body.god-marvel .btn-glass {
+      border-radius: 4px !important;
+      border-top-right-radius: 12px !important; border-bottom-left-radius: 12px !important;
+      font-family: 'Rajdhani', 'Barlow Condensed', sans-serif !important;
+      font-weight: 700 !important;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+    }
+    body.god-marvel #designStudioDrawer,
+    body.god-marvel #studioManagerModal .glass-panel,
+    body.god-marvel #studioKeyModal .glass-panel {
+      clip-path: none !important;
+      background: linear-gradient(175deg, #131B2E 0%, #070A12 58%, #1C0D12 100%) !important;
+      border-left: 3px solid #F2C14E !important;
+      border-top-color: #38BDF8 !important;
+      box-shadow: -20px 0 60px rgba(56, 189, 248, 0.20), -6px 0 22px rgba(217, 30, 54, 0.30) !important;
+    }
+    body.god-marvel .ds-tab.pill-active,
+    body.god-marvel .mm-tab.pill-active {
+      background: linear-gradient(90deg, #B91C1C, #D91E36) !important;
+      border-bottom: 2px solid #F2C14E !important;
+      border-radius: 3px !important;
+    }
+    body.god-marvel .studio-switch { border-radius: 3px !important; border-color: #38BDF8 !important; }
+    body.god-marvel .studio-switch::after { border-radius: 2px !important; }
+    body.god-marvel #floatingKeyBtn {
+      border-radius: 10px !important;
+      border: 2px solid #F2C14E !important;
+      background: radial-gradient(circle, #1E3A5F, #0B1020) !important;
+      animation: reactorPulse 2.8s ease-in-out infinite;
+    }
+
+    /* ============================================================
+       GOD MODE 2: ANIME STUDIO — SOLO LEVELING & BLUE LOCK
+       Sub-modes: fusion (both), solo (Shadow Monarch), bluelock (Egoist Striker)
+       ============================================================ */
+    @keyframes sysWindowPulse {
+      0%, 100% { box-shadow: 0 0 18px rgba(var(--anime-glow-rgb, 56, 189, 248), 0.30), inset 0 0 14px rgba(var(--anime-glow2-rgb, 139, 92, 246), 0.16); }
+      50%      { box-shadow: 0 0 34px rgba(var(--anime-glow-rgb, 56, 189, 248), 0.58), inset 0 0 24px rgba(var(--anime-glow2-rgb, 139, 92, 246), 0.28); }
+    }
+    @keyframes egoSlash {
+      0%   { transform: translateX(-120%) skewX(-28deg); opacity: 0; }
+      40%  { opacity: 0.7; }
+      100% { transform: translateX(220%) skewX(-28deg); opacity: 0; }
+    }
+    @keyframes auraBreathe {
+      0%, 100% { filter: drop-shadow(0 0 10px rgba(var(--anime-glow-rgb, 56, 189, 248), 0.55)); }
+      50%      { filter: drop-shadow(0 0 26px rgba(var(--anime-glow-rgb, 56, 189, 248), 0.90)) drop-shadow(0 0 38px rgba(var(--anime-glow2-rgb, 139, 92, 246), 0.70)); }
+    }
+    body.god-anime { --anime-glow-rgb: 56, 189, 248; --anime-glow2-rgb: 139, 92, 246; }
+    body.god-anime.anime-sub-solo { --anime-glow-rgb: 168, 85, 247; --anime-glow2-rgb: 56, 189, 248; }
+    body.god-anime.anime-sub-bluelock { --anime-glow-rgb: 0, 240, 255; --anime-glow2-rgb: 37, 99, 235; }
+
+    body.god-anime #godModeOverlay {
+      opacity: 1;
+      background:
+        conic-gradient(from 0deg at 50% 50%,
+          transparent 0deg 9deg, rgba(0, 240, 255, 0.045) 9deg 10deg,
+          transparent 10deg 22deg, rgba(139, 92, 246, 0.055) 22deg 23deg,
+          transparent 23deg 36deg),
+        radial-gradient(circle at 18% 16%, rgba(var(--anime-glow2-rgb), 0.22) 0%, transparent 44%),
+        radial-gradient(circle at 82% 84%, rgba(var(--anime-glow-rgb), 0.18) 0%, transparent 48%);
+    }
+    body.god-anime .glass-panel,
+    body.god-anime .showcase-card {
+      position: relative; overflow: hidden;
+      border-radius: 6px !important;
+      border-top-left-radius: 16px !important; border-bottom-right-radius: 16px !important;
+      border: 1.5px solid rgba(var(--anime-glow-rgb), 0.68) !important;
+      background: linear-gradient(155deg, rgba(12, 10, 34, 0.90), rgba(5, 4, 16, 0.96)) !important;
+      box-shadow: 0 0 22px rgba(var(--anime-glow-rgb), 0.22), inset 0 2px 0 rgba(var(--anime-glow-rgb), 0.45), inset 0 0 28px rgba(var(--anime-glow2-rgb), 0.14) !important;
+    }
+    body.god-anime .glass-panel-hover:hover,
+    body.god-anime .showcase-card:hover {
+      transform: translateY(-5px) skewX(-1deg) !important;
+      border-color: var(--gold) !important;
+      animation: sysWindowPulse 1.8s ease-in-out infinite;
+    }
+    body.god-anime .glass-panel-hover:hover::before,
+    body.god-anime .showcase-card:hover::before {
+      content: ''; position: absolute; top: 0; bottom: 0; width: 45%; left: 0;
+      background: linear-gradient(90deg, transparent, rgba(var(--anime-glow-rgb), 0.26), transparent);
+      animation: egoSlash 0.75s ease forwards;
+      pointer-events: none; z-index: 4;
+    }
+    body.god-anime .glass-squircle {
+      border-radius: 8px !important;
+      border: 1.5px solid rgba(var(--anime-glow-rgb), 0.85) !important;
+      background: linear-gradient(145deg, rgba(var(--anime-glow2-rgb), 0.35), rgba(5, 6, 18, 0.96)) !important;
+      box-shadow: 0 0 18px rgba(var(--anime-glow-rgb), 0.36) !important;
+    }
+    body.god-anime .hero-3d-gold {
+      font-family: 'Russo One', 'Chakra Petch', 'Orbitron', sans-serif !important;
+      font-style: italic;
+      transform: scale(var(--hero-scale)) skewX(-7deg) !important;
+      letter-spacing: 0.05em !important;
+      text-shadow: 3px 3px 0 rgba(var(--anime-glow2-rgb), 1), 6px 6px 0 rgba(var(--anime-glow-rgb), 1), 0 14px 30px rgba(0, 0, 0, 0.92) !important;
+      animation: auraBreathe 2.6s ease-in-out infinite;
+    }
+    body.god-anime h2, body.god-anime h3 {
+      font-family: 'Chakra Petch', 'Russo One', sans-serif !important;
+      font-style: italic;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      text-shadow: 0 0 16px rgba(var(--anime-glow-rgb), 0.42);
+    }
+    body.god-anime .btn-crimson,
+    body.god-anime .btn-gold {
+      border-radius: 4px !important;
+      transform: skewX(-9deg);
+      font-family: 'Chakra Petch', sans-serif !important;
+      font-weight: 700 !important;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      border: 1px solid rgba(var(--anime-glow-rgb), 0.9) !important;
+      box-shadow: 4px 4px 0 rgba(var(--anime-glow-rgb), 0.8), 0 0 22px rgba(var(--anime-glow2-rgb), 0.45) !important;
+    }
+    body.god-anime #designStudioDrawer,
+    body.god-anime #studioManagerModal .glass-panel,
+    body.god-anime #studioKeyModal .glass-panel {
+      clip-path: none !important;
+      background: linear-gradient(170deg, #0D0A28 0%, #050412 58%, #160A33 100%) !important;
+      border-left: 3px solid rgba(var(--anime-glow-rgb), 1) !important;
+      border-top: 2px solid rgba(var(--anime-glow2-rgb), 1) !important;
+      box-shadow: -14px 0 38px rgba(var(--anime-glow2-rgb), 0.35), -4px 0 0 rgba(var(--anime-glow-rgb), 0.55) !important;
+      font-family: 'Chakra Petch', 'Rajdhani', sans-serif !important;
+    }
+    body.god-anime .ds-tab.pill-active,
+    body.god-anime .mm-tab.pill-active {
+      background: linear-gradient(135deg, rgba(var(--anime-glow2-rgb), 1), rgba(var(--anime-glow-rgb), 1)) !important;
+      color: #050412 !important;
+      font-weight: 800 !important;
+      border-radius: 4px !important;
+    }
+    body.god-anime .studio-switch[aria-checked="true"] {
+      background: rgba(var(--anime-glow2-rgb), 1) !important;
+      border-color: rgba(var(--anime-glow-rgb), 1) !important;
+      box-shadow: 0 0 12px rgba(var(--anime-glow-rgb), 0.7);
+    }
+    body.god-anime #floatingKeyBtn {
+      border-radius: 8px !important;
+      border: 2px solid rgba(var(--anime-glow-rgb), 1) !important;
+      background: linear-gradient(135deg, rgba(var(--anime-glow2-rgb), 1), #09061F) !important;
+      box-shadow: 0 0 22px rgba(var(--anime-glow-rgb), 0.65) !important;
+    }
+
+    /* ============================================================
+       GOD MODE 3: CYBER MATRIX (Sci-Fi Terminal Root HUD)
+       ============================================================ */
+    body.god-cyber #godModeOverlay {
+      opacity: 1;
+      background:
+        repeating-linear-gradient(0deg, rgba(0, 255, 136, 0.04) 0px, rgba(0, 255, 136, 0.04) 1px, transparent 1px, transparent 4px),
+        linear-gradient(90deg, rgba(0, 255, 136, 0.03) 1px, transparent 1px),
+        linear-gradient(0deg, rgba(0, 229, 255, 0.03) 1px, transparent 1px);
+      background-size: 100% 4px, 36px 36px, 36px 36px;
+    }
+    body.god-cyber .glass-panel,
+    body.god-cyber .showcase-card {
+      border-radius: 4px !important;
+      border: 1px solid rgba(0, 255, 136, 0.45) !important;
+      background: linear-gradient(160deg, rgba(5, 24, 16, 0.92), rgba(2, 10, 7, 0.96)) !important;
+      box-shadow: 0 0 22px rgba(0, 255, 136, 0.14), inset 0 0 18px rgba(0, 229, 255, 0.06) !important;
+    }
+    body.god-cyber .glass-panel-hover:hover,
+    body.god-cyber .showcase-card:hover {
+      border-color: #00FF88 !important;
+      box-shadow: 0 0 32px rgba(0, 255, 136, 0.36), inset 0 0 24px rgba(0, 229, 255, 0.14) !important;
+    }
+    body.god-cyber .hero-3d-gold {
+      font-family: 'Orbitron', 'Share Tech Mono', monospace !important;
+      letter-spacing: 0.10em !important;
+      text-shadow: 0 0 14px rgba(0, 255, 136, 0.72), 0 0 34px rgba(0, 229, 255, 0.45) !important;
+    }
+    body.god-cyber .btn-crimson,
+    body.god-cyber .btn-gold,
+    body.god-cyber .btn-glass {
+      border-radius: 4px !important;
+      font-family: 'Share Tech Mono', ui-monospace, Menlo, monospace !important;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+    body.god-cyber #designStudioDrawer,
+    body.god-cyber #studioManagerModal .glass-panel,
+    body.god-cyber #studioKeyModal .glass-panel {
+      background: linear-gradient(180deg, #041810 0%, #020A07 100%) !important;
+      border-left: 2px solid #00FF88 !important;
+      font-family: 'Share Tech Mono', ui-monospace, Menlo, monospace !important;
+      box-shadow: -16px 0 50px rgba(0, 255, 136, 0.22) !important;
+    }
+    body.god-cyber .ds-tab.pill-active,
+    body.god-cyber .mm-tab.pill-active {
+      background: #00FF88 !important;
+      color: #020A07 !important;
+      border-radius: 2px !important;
+    }
+    body.god-cyber .studio-switch { border-radius: 2px !important; border-color: #00FF88 !important; }
+    body.god-cyber .studio-switch[aria-checked="true"] { background: #00FF88 !important; }
+    body.god-cyber .studio-switch[aria-checked="true"]::after { background: #020A07 !important; border-radius: 1px !important; }
+    body.god-cyber #floatingKeyBtn {
+      border-radius: 4px !important;
+      border: 1.5px solid #00FF88 !important;
+      background: #041A11 !important;
+      color: #00FF88 !important;
+      box-shadow: 0 0 22px rgba(0, 255, 136, 0.5) !important;
+    }
+
+    /* ============================================================
+       GOD MODE 4: DISNEY MAGIC CINEMA (Royal Fairy-Tale Starlight)
+       ============================================================ */
+    @keyframes disneyShimmer {
+      0%, 100% { filter: drop-shadow(0 0 14px rgba(253, 230, 138, 0.45)) drop-shadow(0 0 28px rgba(96, 165, 250, 0.35)); }
+      50%      { filter: drop-shadow(0 0 26px rgba(253, 230, 138, 0.85)) drop-shadow(0 0 46px rgba(244, 114, 182, 0.45)); }
+    }
+    @keyframes starArcGlow {
+      0%, 100% { opacity: 0.45; }
+      50%      { opacity: 0.9; }
+    }
+    body.god-disney #godModeOverlay {
+      opacity: 1;
+      background:
+        radial-gradient(ellipse at 50% -6%, rgba(96, 165, 250, 0.28) 0%, rgba(244, 114, 182, 0.08) 38%, transparent 66%),
+        radial-gradient(circle at 20% 85%, rgba(253, 230, 138, 0.14) 0%, transparent 44%),
+        radial-gradient(circle at 82% 80%, rgba(167, 139, 250, 0.16) 0%, transparent 48%);
+    }
+    body.god-disney #godModeOverlay::before {
+      content: ''; position: fixed; top: -8%; left: 10%; right: 10%; height: 48vh;
+      border-top: 2px solid rgba(253, 230, 138, 0.38);
+      border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+      box-shadow: 0 -6px 26px rgba(253, 230, 138, 0.24);
+      animation: starArcGlow 4.2s ease-in-out infinite;
+      pointer-events: none;
+    }
+    body.god-disney .glass-panel,
+    body.god-disney .showcase-card {
+      border-radius: 28px !important;
+      border: 1.5px solid rgba(253, 230, 138, 0.45) !important;
+      background: linear-gradient(160deg, rgba(16, 35, 87, 0.78), rgba(7, 16, 46, 0.92)) !important;
+      box-shadow: 0 20px 48px rgba(4, 10, 32, 0.72), 0 0 24px rgba(147, 197, 253, 0.12), inset 0 1px 0 rgba(254, 243, 199, 0.38) !important;
+    }
+    body.god-disney .glass-panel-hover:hover,
+    body.god-disney .showcase-card:hover {
+      transform: translateY(-6px) !important;
+      border-color: #FDE68A !important;
+      box-shadow: 0 26px 56px rgba(4, 10, 32, 0.8), 0 0 36px rgba(253, 230, 138, 0.38), 0 0 22px rgba(244, 114, 182, 0.24) !important;
+    }
+    body.god-disney .glass-squircle {
+      border-radius: 999px !important;
+      border: 1.5px solid rgba(253, 230, 138, 0.65) !important;
+      background: radial-gradient(circle at 30% 30%, rgba(254, 243, 199, 0.32), rgba(29, 78, 216, 0.52), rgba(7, 16, 46, 0.92)) !important;
+      box-shadow: 0 0 20px rgba(253, 230, 138, 0.28) !important;
+    }
+    body.god-disney .hero-3d-gold {
+      font-family: 'Cinzel Decorative', 'Playfair Display', serif !important;
+      letter-spacing: 0.04em !important;
+      text-shadow: 0 2px 0 #A16207, 0 5px 12px rgba(7, 16, 46, 0.95), 0 0 30px rgba(253, 230, 138, 0.65) !important;
+      animation: disneyShimmer 3.8s ease-in-out infinite;
+    }
+    body.god-disney #heroSubBrand {
+      font-family: 'Great Vibes', 'Cormorant Garamond', serif !important;
+      text-transform: none !important;
+      letter-spacing: 0.06em !important;
+      font-size: clamp(1.9rem, 4.2vw, 2.8rem) !important;
+      color: #FEF3C7 !important;
+      text-shadow: 0 0 20px rgba(253, 230, 138, 0.55);
+    }
+    body.god-disney h2 {
+      font-family: 'Cinzel Decorative', 'Cormorant Garamond', serif !important;
+      letter-spacing: 0.03em;
+    }
+    body.god-disney .btn-crimson {
+      border-radius: 999px !important;
+      background: linear-gradient(135deg, #2563EB 0%, #4F46E5 55%, #7C3AED 100%) !important;
+      border: 1px solid rgba(253, 230, 138, 0.65) !important;
+      box-shadow: 0 10px 28px rgba(59, 130, 246, 0.45), 0 0 18px rgba(253, 230, 138, 0.28) !important;
+    }
+    body.god-disney .btn-gold {
+      border-radius: 999px !important;
+      background: linear-gradient(135deg, #FFFBEB 0%, #FDE68A 48%, #D97706 100%) !important;
+    }
+    body.god-disney #designStudioDrawer,
+    body.god-disney #studioManagerModal .glass-panel,
+    body.god-disney #studioKeyModal .glass-panel {
+      background: linear-gradient(172deg, #102357 0%, #07102E 58%, #1E1348 100%) !important;
+      border-left: 3px solid #FDE68A !important;
+      box-shadow: -20px 0 60px rgba(96, 165, 250, 0.28), inset 1px 0 0 rgba(253, 230, 138, 0.42) !important;
+    }
+    body.god-disney .ds-tab.pill-active,
+    body.god-disney .mm-tab.pill-active {
+      background: linear-gradient(135deg, #FDE68A, #F59E0B) !important;
+      color: #07102E !important;
+      border-radius: 999px !important;
+    }
+    body.god-disney .studio-switch { border-radius: 999px !important; border-color: #FDE68A !important; }
+    body.god-disney .studio-switch[aria-checked="true"] { background: linear-gradient(135deg, #3B82F6, #EC4899) !important; }
+    body.god-disney #floatingKeyBtn {
+      border-radius: 999px !important;
+      border: 2px solid #FDE68A !important;
+      background: radial-gradient(circle, #1D4ED8, #0B1945) !important;
+      box-shadow: 0 0 24px rgba(253, 230, 138, 0.52) !important;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      body.god-marvel .glass-panel-hover::after,
+      body.god-marvel .showcase-card::after,
+      body.god-marvel #godModeOverlay::after,
+      body.god-marvel .glass-squircle,
+      body.god-marvel .hero-3d-gold,
+      body.god-anime .hero-3d-gold,
+      body.god-disney .hero-3d-gold,
+      body.god-disney #godModeOverlay::before { animation: none !important; }
+    }
+
+    /* Quick God Mode Pills inside Control Panel Header */
+    .gm-chip {
+      padding: 4px 8px;
+      border-radius: 8px;
+      font-size: 10px;
+      font-weight: 800;
+      border: 1px solid rgb(var(--gold-rgb) / 0.3);
+      background: rgba(8, 12, 22, 0.72);
+      color: var(--slate);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .gm-chip:hover { color: #fff; border-color: var(--gold); }
+    .gm-chip.gm-active {
+      background: var(--crimson);
+      color: #fff;
+      border-color: var(--gold);
+      box-shadow: 0 0 12px rgb(var(--crimson-rgb) / 0.45);
+    }
+
+    /* Optional Custom Uploaded CSS Slot for Active God Mode */
+  
+
+
+]*>([\s\S]*?)<\/style>/gi)].map((m) => m[1]).join('\n');
+          const fontMatch = raw.match(/href=["'](https:\/\/fonts\.googleapis\.com\/css2[^"']+)["']/i);
+          const fontFam = raw.match(/font-family\s*:\s*['"]?([A-Za-z0-9 ]{3,24})/i);
+          pack = {
+            label: f.name.replace(/\.(html|htm)$/i, '') + ' Pack',
+            customCss: styles,
+            fontHref: fontMatch ? fontMatch[1] : ''
+          };
+          if (hexes[0]) pack.obsidian = hexes[0];
+          if (hexes[1]) pack.navy = hexes[1];
+          if (hexes[2]) pack.crimson = hexes[2];
+          if (hexes[3]) pack.gold = hexes[3];
+          if (fontFam?.[1]) pack.fontDisplay = fontFam[1].trim();
+        }
+        STATE.godMode.customPacks[slot] = pack;
+        setGodMode(slot);
+        showToast(`Loaded "${f.name}" into ${slot.toUpperCase()} God Mode slot!`);
+      };
+      reader.readAsText(f);
+      ev.target.value = '';
+    }
+
+    function exportActiveGodModePack() {
+      const slot = document.getElementById('gmUploadSlot')?.value || 'marvel';
+      const custom = STATE.godMode?.customPacks?.[slot];
+      const data = { ...GOD_MODES[slot], ...(custom || {}) };
+      const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `ms-godmode-${slot}.json`;
+      a.click();
+      showToast(`Exported ${slot.toUpperCase()} style pack (.json)!`);
+    }
+
+    function resetGodModeSlot() {
+      const slot = document.getElementById('gmUploadSlot')?.value || 'marvel';
+      if (STATE.godMode?.customPacks) STATE.godMode.customPacks[slot] = null;
+      if (STATE.godMode?.active === slot) setGodMode(slot);
+      else { syncAdminInputs(); saveState(true); }
+      showToast(`${slot.toUpperCase()} slot reset to built-in design!`);
+    }
+
+    /* ============================================================
+       AUTO LIVE CALENDAR & WEATHER CLIMATE ENGINE
+       ============================================================ */
+    const CLIMATE_PRESETS = {
+      winter:  { label: 'WINTER SNOW', icon: '❄️', obsidian: '#071014', navy: '#0D2229', crimson: '#14B8A6', gold: '#7FFFD4', crisp: '#F0FDFA', slate: '#99C2C0', fontDisplay: 'Cinzel', fontHeading: 'Outfit' },
+      summer:  { label: 'SUMMER SUN',  icon: '☀️', obsidian: '#0E0805', navy: '#26130A', crimson: '#F97316', gold: '#FFB703', crisp: '#FFFBF0', slate: '#D6BE9C', fontDisplay: 'Bebas Neue', fontHeading: 'Rajdhani' },
+      monsoon: { label: 'MONSOON RAIN',icon: '🌧️', obsidian: '#050B12', navy: '#0D1F33', crimson: '#0EA5E9', gold: '#72EFDD', crisp: '#F0F9FF', slate: '#93B8CC', fontDisplay: 'Orbitron', fontHeading: 'Rajdhani' },
+      autumn:  { label: 'AUTUMN LEAVES',icon: '🍂', obsidian: '#0C0706', navy: '#24120C', crimson: '#E85D04', gold: '#F4C95D', crisp: '#FFF8EB', slate: '#CEB49D', fontDisplay: 'Playfair Display', fontHeading: 'Outfit' },
+      spring:  { label: 'SPRING PETALS',icon: '🌸', obsidian: '#0A070D', navy: '#1D1326', crimson: '#FF4D8D', gold: '#5EF2C2', crisp: '#FFF5F8', slate: '#C4B3CE', fontDisplay: 'Montserrat', fontHeading: 'Poppins' }
+    };
+
+    let LIVE_WEATHER_INFO = { season: null, tempC: null, desc: 'Calendar Sync', fetchedAt: 0 };
+    let CLIMATE_PARTS = [];
+    let CLIMATE_RAF_STARTED = false;
+    let CLIMATE_ACTIVE_SEASON = 'winter';
+
+    function getCalendarSeason(dt = new Date()) {
+      const m = dt.getMonth(); // 0=Jan ... 11=Dec
+      if (m === 11 || m === 0 || m === 1) return 'winter';
+      if (m >= 2 && m <= 4) return 'summer';
+      if (m >= 5 && m <= 8) return 'monsoon';
+      return 'autumn';
+    }
+
+    function resolveActiveClimateSeason() {
+      const cl = STATE.climate || {};
+      if (!cl.enabled) return 'off';
+      if (cl.mode && cl.mode !== 'auto' && CLIMATE_PRESETS[cl.mode]) return cl.mode;
+      if (cl.liveWeather && LIVE_WEATHER_INFO.season) return LIVE_WEATHER_INFO.season;
+      return cl.autoCalendar !== false ? getCalendarSeason() : 'winter';
+    }
+
+    function mapWmoToSeason(code, tempC) {
+      if ((code >= 71 && code <= 77) || code === 85 || code === 86) return 'winter';
+      if ((code >= 51 && code <= 67) || (code >= 80 && code <= 82) || code >= 95) return 'monsoon';
+      if (typeof tempC === 'number' && tempC >= 32) return 'summer';
+      if (typeof tempC === 'number' && tempC <= 22) return 'winter';
+      return getCalendarSeason();
+    }
+
+    async function fetchLiveWeatherClimate(manual = false) {
+      const cl = STATE.climate || {};
+      if (!cl.enabled || (!cl.liveWeather && !manual)) return;
+      const lat = Number(cl.lat ?? 10.3673);
+      const lon = Number(cl.lon ?? 77.9803);
+      const statusEl = document.getElementById('dsLiveWeatherReadout');
+      if (statusEl) statusEl.textContent = 'Syncing...';
+      try {
+        const ctrl = new AbortController();
+        const tid = setTimeout(() => ctrl.abort(), 4500);
+        const url = `https://api.open-meteo.com/v1/forecast?latitude=${encodeURIComponent(lat)}&longitude=${encodeURIComponent(lon)}&current=temperature_2m,weather_code`;
+        const res = await fetch(url, { signal: ctrl.signal });
+        clearTimeout(tid);
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const data = await res.json();
+        const tempC = data?.current?.temperature_2m;
+        const code = Number(data?.current?.weather_code ?? 0);
+        const season = mapWmoToSeason(code, tempC);
+        LIVE_WEATHER_INFO = {
+          season,
+          tempC: typeof tempC === 'number' ? Math.round(tempC) : null,
+          desc: code >= 51 ? 'Rain/Cloud' : (code >= 71 ? 'Snow' : (tempC >= 32 ? 'Sunny' : 'Clear')),
+          fetchedAt: Date.now()
+        };
+        applyClimateVisuals();
+        applyThemeAndBg();
+        if (manual) showToast(`Live weather synced: ${LIVE_WEATHER_INFO.tempC ?? '--'}°C (${CLIMATE_PRESETS[season].label})`);
+      } catch (err) {
+        if (statusEl) statusEl.textContent = 'Calendar Only';
+        if (manual) showToast('Offline or blocked — using Live Calendar season.');
+      }
+    }
+
+    function useDeviceGpsWeather() {
+      if (!navigator.geolocation) return showToast('GPS unavailable in this browser.');
+      navigator.geolocation.getCurrentPosition(
+        (pos) => {
+          STATE.climate.lat = Number(pos.coords.latitude.toFixed(4));
+          STATE.climate.lon = Number(pos.coords.longitude.toFixed(4));
+          STATE.climate.locationLabel = 'My GPS';
+          syncAdminInputs(); saveState(true); fetchLiveWeatherClimate(true);
+        },
+        () => showToast('Location permission denied — keeping saved city.')
+      );
+    }
+
+    function saveClimateCoords() {
+      STATE.climate.locationLabel = document.getElementById('clLocLabel').value.trim() || 'Dindigul, TN';
+      STATE.climate.lat = Number(document.getElementById('clLat').value || 10.3673);
+      STATE.climate.lon = Number(document.getElementById('clLon').value || 77.9803);
+      saveState(true); fetchLiveWeatherClimate(true);
+    }
+
+    function toggleClimateField(k) {
+      if (!STATE.climate) STATE.climate = { enabled: true, mode: 'auto', autoCalendar: true, liveWeather: true, particles: true, autoDesign: false, showBadge: true, intensity: 100 };
+      STATE.climate[k] = !STATE.climate[k];
+      applyClimateVisuals(); applyThemeAndBg(); syncAdminInputs(); saveState(true);
+      if (k === 'liveWeather' && STATE.climate.liveWeather) fetchLiveWeatherClimate(false);
+    }
+
+    function selectClimateMode(mode) {
+      STATE.climate.mode = mode;
+      applyClimateVisuals(); applyThemeAndBg(); syncAdminInputs(); saveState(true);
+      if (mode === 'auto' && STATE.climate.liveWeather) fetchLiveWeatherClimate(false);
+    }
+
+    function updateClimateIntensity(val) {
+      STATE.climate.intensity = Number(val || 100);
+      const lbl = document.getElementById('lblClIntensity');
+      if (lbl) lbl.textContent = STATE.climate.intensity + '%';
+      initClimateParticles();
+      saveState(false);
+    }
+
+    function openClimateFromBadge() {
+      if (IS_ADMIN) {
+        syncAdminInputs(); openStudioTab('theme');
+        document.getElementById('designStudioDrawer').classList.add('drawer-open');
+      } else {
+        openKeyOrStudio();
+      }
+    }
+
+    function applyClimateVisuals() {
+      const cl = STATE.climate || {};
+      const season = resolveActiveClimateSeason();
+      const tintEl = document.getElementById('climateAtmosphereTint');
+      const badgeEl = document.getElementById('liveClimateBadge');
+      const canvasEl = document.getElementById('climateFxCanvas');
+      const now = new Date();
+      const dateStr = now.toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' });
+
+      if (season === 'off' || !cl.enabled) {
+        if (tintEl) tintEl.className = '';
+        if (canvasEl) canvasEl.style.opacity = '0';
+        if (badgeEl) badgeEl.classList.add('badge-hidden');
+        CLIMATE_ACTIVE_SEASON = 'off';
+      } else {
+        const preset = CLIMATE_PRESETS[season] || CLIMATE_PRESETS.winter;
+        if (tintEl) tintEl.className = `tint-${season}`;
+        if (canvasEl) canvasEl.style.opacity = cl.particles !== false ? '1' : '0';
+        if (badgeEl) {
+          badgeEl.classList.toggle('badge-hidden', cl.showBadge === false);
+          document.getElementById('liveClimateIcon').textContent = preset.icon;
+          document.getElementById('liveClimateLabel').textContent = preset.label;
+          const tempPart = (cl.liveWeather && LIVE_WEATHER_INFO.tempC !== null) ? `${LIVE_WEATHER_INFO.tempC}°C • ` : '';
+          document.getElementById('liveClimateMeta').textContent = `${tempPart}${dateStr}`;
+        }
+        if (CLIMATE_ACTIVE_SEASON !== season) {
+          CLIMATE_ACTIVE_SEASON = season;
+          initClimateParticles();
+        }
+      }
+
+      const dtRead = document.getElementById('dsLiveDateReadout');
+      const wxRead = document.getElementById('dsLiveWeatherReadout');
+      const dsIcon = document.getElementById('dsClimateIcon');
+      const dsTitle = document.getElementById('dsClimateTitle');
+      if (dtRead) dtRead.textContent = `Calendar: ${dateStr}`;
+      if (wxRead) {
+        wxRead.textContent = (cl.liveWeather && LIVE_WEATHER_INFO.tempC !== null)
+          ? `${cl.locationLabel || 'City'} • ${LIVE_WEATHER_INFO.tempC}°C ${LIVE_WEATHER_INFO.desc}`
+          : (cl.mode === 'auto' ? 'Auto Calendar Active' : 'Manual Season');
+      }
+      if (season !== 'off' && CLIMATE_PRESETS[season]) {
+        if (dsIcon) dsIcon.textContent = CLIMATE_PRESETS[season].icon;
+        if (dsTitle) dsTitle.textContent = `${CLIMATE_PRESETS[season].label} • ${cl.enabled ? 'Active' : 'OFF'}`;
+      } else {
+        if (dsIcon) dsIcon.textContent = '🌙';
+        if (dsTitle) dsTitle.textContent = 'Climate Engine • OFF';
+      }
+
+      document.querySelectorAll('.cl-mode-btn').forEach((b) => {
+        b.classList.toggle('pill-active', b.dataset.clBtn === (cl.mode || 'auto'));
+      });
+    }
+
+    function initClimateParticles() {
+      const season = CLIMATE_ACTIVE_SEASON;
+      const mult = Math.max(0.3, Math.min(1.5, Number(STATE.climate?.intensity || 100) / 100));
+      let base = 0;
+      if (season === 'winter') base = 42;
+      else if (season === 'monsoon') base = 68;
+      else if (season === 'autumn') base = 24;
+      else if (season === 'spring') base = 28;
+      else if (season === 'summer') base = 22;
+      const count = Math.round(base * mult);
+      CLIMATE_PARTS = Array.from({ length: count }, () => ({
+        x: Math.random(),
+        y: Math.random(),
+        s: 2 + Math.random() * 5,
+        vy: season === 'monsoon' ? (0.015 + Math.random() * 0.012) : (0.001 + Math.random() * 0.0022),
+        vx: season === 'monsoon' ? -0.004 : ((Math.random() - 0.5) * 0.0016),
+        a: 0.25 + Math.random() * 0.55,
+        rot: Math.random() * Math.PI * 2,
+        vr: (Math.random() - 0.5) * 0.05
+      }));
+    }
+
+    function initClimateCanvas() {
+      const canvas = document.getElementById('climateFxCanvas');
+      if (!canvas || CLIMATE_RAF_STARTED) return;
+      CLIMATE_RAF_STARTED = true;
+      const ctx = canvas.getContext('2d');
+      const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      let w = 0, h = 0;
+      const resize = () => { w = canvas.width = window.innerWidth; h = canvas.height = window.innerHeight; };
+      resize(); window.addEventListener('resize', resize);
+      initClimateParticles();
+
+      function tick() {
+        ctx.clearRect(0, 0, w, h);
+        const cl = STATE.climate || {};
+        const season = CLIMATE_ACTIVE_SEASON;
+        if (!prefersReduced && cl.enabled && cl.particles !== false && season !== 'off') {
+          if (season === 'summer') {
+            const beam = ctx.createRadialGradient(w * 0.88, -h * 0.05, 10, w * 0.88, -h * 0.05, Math.max(w, h) * 0.65);
+            beam.addColorStop(0, 'rgba(255, 209, 102, 0.20)');
+            beam.addColorStop(0.5, 'rgba(255, 123, 0, 0.06)');
+            beam.addColorStop(1, 'transparent');
+            ctx.fillStyle = beam; ctx.fillRect(0, 0, w, h);
+          }
+          for (const p of CLIMATE_PARTS) {
+            p.x += p.vx; p.y += p.vy; p.rot += p.vr;
+            if (p.y > 1.06) { p.y = -0.05; p.x = Math.random(); }
+            if (p.x < -0.05) p.x = 1.05;
+            if (p.x > 1.05) p.x = -0.05;
+            const px = p.x * w, py = p.y * h;
+            ctx.save();
+            ctx.globalAlpha = p.a;
+            if (season === 'winter') {
+              ctx.fillStyle = p.s > 4.5 ? '#A7FFF0' : '#FFFFFF';
+              ctx.beginPath(); ctx.arc(px, py, p.s * 0.52, 0, Math.PI * 2); ctx.fill();
+            } else if (season === 'monsoon') {
+              ctx.strokeStyle = 'rgba(114, 239, 221, 0.72)';
+              ctx.lineWidth = 1.25;
+              ctx.beginPath(); ctx.moveTo(px, py); ctx.lineTo(px - 7, py + 22); ctx.stroke();
+            } else if (season === 'autumn') {
+              ctx.translate(px, py); ctx.rotate(p.rot);
+              ctx.fillStyle = p.s > 4.5 ? '#F4C95D' : '#E85D04';
+              ctx.beginPath(); ctx.ellipse(0, 0, p.s * 1.15, p.s * 0.55, 0, 0, Math.PI * 2); ctx.fill();
+            } else if (season === 'spring') {
+              ctx.translate(px, py); ctx.rotate(p.rot);
+              ctx.fillStyle = p.s > 4.2 ? '#FF75A0' : '#FBCFE8';
+              ctx.beginPath(); ctx.ellipse(0, 0, p.s * 0.95, p.s * 0.45, 0, 0, Math.PI * 2); ctx.fill();
+            } else if (season === 'summer') {
+              ctx.fillStyle = '#FFE066';
+              ctx.beginPath(); ctx.arc(px, py, p.s * 0.45, 0, Math.PI * 2); ctx.fill();
+            }
+            ctx.restore();
+          }
+        }
+        requestAnimationFrame(tick);
+      }
+      requestAnimationFrame(tick);
+    }
+
+    function applyThemeAndBg() {
+      const r = document.documentElement.style;
+      const t = STATE.theme || {};
+      const gm = getActiveGodPack();
+      const cl = STATE.climate || {};
+      const season = resolveActiveClimateSeason();
+      const clPreset = (cl.enabled && cl.autoDesign && season !== 'off') ? CLIMATE_PRESETS[season] : null;
+      const useDef = t.useDefault !== false;
+      const adaptOn = !!STATE.adapt?.enabled;
+
+      // Priority: God Mode > HTML Adapt > Climate Auto-Design > Custom Theme > Default Mass Studio
+      let obs = '#0A0A0D', nav = '#101D38', cri = '#D91E36', gol = '#E2B43B', txt = '#F5F7FA', slt = '#A6B3C9';
+      let fDisp = 'Montserrat', fHead = 'Outfit', fBody = 'Inter', rad = 24, blur = 18;
+
+      if (!useDef || adaptOn) {
+        obs = t.obsidian || obs; nav = t.navy || nav; cri = t.crimson || cri; gol = t.gold || gol; txt = t.crisp || txt; slt = t.slate || slt;
+        fDisp = t.fontDisplay || fDisp; fHead = t.fontHeading || fHead; fBody = t.fontBody || fBody;
+        rad = t.cardRadius ?? rad; blur = t.glassBlur ?? blur;
+      }
+      if (clPreset && !gm) {
+        obs = clPreset.obsidian; nav = clPreset.navy; cri = clPreset.crimson; gol = clPreset.gold; txt = clPreset.crisp; slt = clPreset.slate;
+        fDisp = clPreset.fontDisplay; fHead = clPreset.fontHeading;
+      }
+      if (gm) {
+        obs = gm.obsidian; nav = gm.navy; cri = gm.crimson; gol = gm.gold; txt = gm.crisp; slt = gm.slate;
+        fDisp = gm.fontDisplay; fHead = gm.fontHeading; fBody = gm.fontBody;
+        rad = gm.cardRadius; blur = gm.glassBlur;
+      }
+
+      document.body.classList.remove('god-marvel', 'god-anime', 'god-cyber', 'god-disney', 'anime-sub-fusion', 'anime-sub-solo', 'anime-sub-bluelock', 'gm-fx-on');
+      if (gm) {
+        document.body.classList.add(`god-${gm.key}`);
+        if (gm.key === 'anime') document.body.classList.add(`anime-sub-${STATE.godMode?.animeSub || 'fusion'}`);
+        if (STATE.godMode?.fxEnabled !== false) document.body.classList.add('gm-fx-on');
+      }
+
+      const gmCssEl = document.getElementById('godModeCustomCss');
+      const gmFontEl = document.getElementById('godModeFontLink');
+      if (gmCssEl) gmCssEl.textContent = gm?.customCss || '';
+      if (gmFontEl) gmFontEl.href = gm?.fontHref || '';
+
+      // Update Control Panel Drawer Branding & Floating Key Icon dynamically for God Mode
+      const pBadge = document.getElementById('studioPanelBadge');
+      const pTitle = document.getElementById('studioPanelTitle');
+      const keyBtn = document.getElementById('floatingKeyBtn');
+      if (pBadge) pBadge.textContent = gm ? gm.panelBadge : '🔑 Studio Unlocked';
+      if (pTitle) pTitle.textContent = gm ? gm.panelTitle : 'Full Website Control Panel';
+      if (keyBtn) keyBtn.textContent = gm ? gm.keyEmoji : '🔑';
+
+      document.querySelectorAll('[data-gm-btn]').forEach((b) => {
+        b.classList.toggle('gm-active', b.dataset.gmBtn === (gm ? gm.key : 'off'));
+      });
+
+      r.setProperty('--obsidian', obs); r.setProperty('--obsidian-rgb', hexToRgbTriplet(obs));
+      r.setProperty('--navy', nav); r.setProperty('--navy-rgb', hexToRgbTriplet(nav));
+      r.setProperty('--crimson', cri); r.setProperty('--crimson-rgb', hexToRgbTriplet(cri));
+      r.setProperty('--gold', gol); r.setProperty('--gold-rgb', hexToRgbTriplet(gol));
+      r.setProperty('--crisp', txt); r.setProperty('--crisp-rgb', hexToRgbTriplet(txt));
+      r.setProperty('--slate', slt); r.setProperty('--slate-rgb', hexToRgbTriplet(slt));
+      r.setProperty('--font-display', `'${fDisp}'`);
+      r.setProperty('--font-heading', `'${fHead}'`);
+      r.setProperty('--font-body', `'${fBody}'`);
+      r.setProperty('--card-radius', `${rad}px`);
+      r.setProperty('--glass-blur', `${blur}px`);
+
+      const bg = STATE.bg || {};
+      const wrap = document.getElementById('bgLoopVideoWrap');
+      const vid = document.getElementById('bgLoopVideo');
+      r.setProperty('--bg-video-opacity', `${(bg.loopVideoOpacity ?? 62) / 100}`);
+      r.setProperty('--bg-video-scrim', `${(bg.loopVideoScrim ?? 56) / 100}`);
+      r.setProperty('--bg-video-blur', `${bg.loopVideoBlur ?? 0}px`);
+      r.setProperty('--lively-opacity', bg.livelyEnabled === false ? '0' : `${(bg.livelyOpacity ?? 85) / 100}`);
+
+      const resolvedLoopUrl = resolveLoopVideoSrc(bg.loopVideoUrl);
+      if (bg.loopVideoEnabled && resolvedLoopUrl) {
+        if (vid.getAttribute('src') !== resolvedLoopUrl) {
+          vid.src = resolvedLoopUrl;
+          vid.load();
+        }
+        vid.playbackRate = Number(bg.loopVideoSpeed || 1);
+        vid.muted = true;
+        vid.playsInline = true;
+        wrap.classList.add('video-on');
+        vid.play().catch(() => {});
+      } else {
+        wrap.classList.remove('video-on');
+        vid.pause();
+      }
+
+      // Global HTML Adapt Injection (Main Skin + Multi-Module Slots)
+      const cssEl = document.getElementById('adaptedCustomCss');
+      const fontEl = document.getElementById('adaptedFontLink');
+      const slots = {
+        'top-banner': document.getElementById('customSlotTopBanner'),
+        'after-hero': document.getElementById('customSlotAfterHero'),
+        'before-showcase': document.getElementById('customSlotBeforeShowcase'),
+        'before-packages': document.getElementById('customSlotBeforePackages'),
+        'before-stores': document.getElementById('customSlotBeforeStores'),
+        'before-book': document.getElementById('customSlotBeforeBook'),
+        'after-book': document.getElementById('customSlotAfterBook')
+      };
+      Object.values(slots).forEach((s) => { if (s) s.innerHTML = ''; });
+
+      const appendAdaptBlock = (target, rawHtml, rawCss, mode, label) => {
+        if (!target || !rawHtml) return;
+        const cleanHtml = STATE.adapt?.sanitizeHtml !== false ? sanitizeAdaptHtml(rawHtml) : rawHtml;
+        if (mode === 'iframe') {
+          const ifr = document.createElement('iframe');
+          ifr.setAttribute('sandbox', 'allow-same-origin');
+          ifr.setAttribute('title', label || 'Adapted Module');
+          ifr.className = 'w-full min-h-[320px] rounded-3xl border border-gold/30 my-6 bg-white';
+          ifr.srcdoc = `<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>${String(rawCss || '').replace(/<\/style/gi, '<\/style')}</style>
 </head>
 <body class="antialiased selection:bg-crimson selection:text-crisp">
 
