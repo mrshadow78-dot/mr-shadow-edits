@@ -5640,339 +5640,794 @@
       STATE.brand.tagline = document.getElementById('bzTag').value.trim();
       renderBrand(); saveState(true);
     }
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0A0A0D" />
+  <title>MS CREATION | MR.SHADOW EDITS — By Mishavel</title>
+  <meta name="description" content="MS CREATION (MR.SHADOW EDITS) by Mishavel — High-Retention Reels, YouTube Editing, Wedding & Anniversary Memories, AI VFX & Graphic Design." />
+  <meta property="og:title" content="MS CREATION | MR.SHADOW EDITS — By Mishavel" />
+  <meta property="og:description" content="High-Retention Edits, Cinematic Memories, AI VFX & Bold Visual Design. Book your project directly." />
+  <meta property="og:type" content="website" />
 
-    async function changeStudioPasskey() {
-      const nk = document.getElementById('newPasskeyInput').value;
-      if (nk.length < 4) return showToast('Use at least 4 characters.');
-      STATE.security.passkeyHash = await sha256Hex(nk);
-      document.getElementById('newPasskeyInput').value = '';
-      saveState(true); showToast('Passkey updated! Push Live to commit.');
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Bebas+Neue&family=Chakra+Petch:ital,wght@0,500;0,600;0,700;1,700&family=Cinzel+Decorative:wght@700;900&family=Cinzel:wght@700;800;900&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Great+Vibes&family=Inter:wght@400;500;600;700&family=Montserrat:wght@700;800;900&family=Orbitron:wght@700;800;900&family=Oswald:wght@600;700&family=Outfit:wght@500;600;700;800&family=Playfair+Display:ital,wght@0,700;0,800;1,700&family=Poppins:wght@400;500;600;700;800&family=Rajdhani:wght@600;700&family=Russo+One&family=Share+Tech+Mono&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            obsidian: 'rgb(var(--obsidian-rgb) / <alpha-value>)',
+            navy: 'rgb(var(--navy-rgb) / <alpha-value>)',
+            crimson: 'rgb(var(--crimson-rgb) / <alpha-value>)',
+            gold: 'rgb(var(--gold-rgb) / <alpha-value>)',
+            crisp: 'rgb(var(--crisp-rgb) / <alpha-value>)',
+            slateSoft: 'rgb(var(--slate-rgb) / <alpha-value>)',
+          },
+          fontFamily: {
+            display: ['var(--font-display)', 'Montserrat', 'Outfit', 'system-ui', 'sans-serif'],
+            outfit: ['var(--font-heading)', 'Outfit', 'Inter', 'system-ui', 'sans-serif'],
+            sans: ['var(--font-body)', 'Inter', 'system-ui', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <!-- Baked Live Studio State (Updated Automatically via GitHub REST API Sync) -->
+  <script id="studio-baked-config" type="application/json">
+{
+  "brand": {
+    "name": "MS CREATION",
+    "subBrand": "MR.SHADOW EDITS",
+    "owner": "Mishavel",
+    "heroRole": "Freelance Video Editor & Graphic Designer",
+    "tagline": "High-Retention Edits, Cinematic Memories, AI VFX & Bold Visual Design — built to stop the scroll and bring clients to your brand.",
+    "location": "Dindigul, Tamil Nadu, India",
+    "availability": "Open for Bookings",
+    "logo": "",
+    "portrait": ""
+  },
+  "contact": {
+    "whatsapp": "",
+    "email": "",
+    "instagram": ""
+  },
+  "stats": [
+    { "value": "4K 60fps", "label": "Master Export Quality" },
+    { "value": "24-48h", "label": "Typical Reel Delivery" },
+    { "value": "6 Pro Tools", "label": "Dedicated Pipeline" },
+    { "value": "Direct", "label": "WhatsApp & Gmail Desk" }
+  ],
+  "theme": {
+    "useDefault": true,
+    "obsidian": "#0A0A0D",
+    "navy": "#101D38",
+    "crimson": "#D91E36",
+    "gold": "#E2B43B",
+    "crisp": "#F5F7FA",
+    "slate": "#A6B3C9",
+    "fontDisplay": "Montserrat",
+    "fontHeading": "Outfit",
+    "fontBody": "Inter",
+    "cardRadius": 24,
+    "glassBlur": 18,
+    "heroScale": 100,
+    "heroTracking": 5
+  },
+  "bg": {
+    "loopVideoEnabled": false,
+    "loopVideoUrl": "",
+    "loopVideoOpacity": 62,
+    "loopVideoScrim": 56,
+    "loopVideoBlur": 0,
+    "loopVideoSpeed": 1.0,
+    "livelyEnabled": true,
+    "livelyOpacity": 85
+  },
+  "intro": {
+    "allEnabled": true,
+    "style": "mass-gold",
+    "model3d": "extruded-morph",
+    "kicker": "MS CREATION PRESENTS",
+    "shortText": "MS",
+    "fullText": "MR.SHADOW",
+    "subtitle": "MISHAVEL",
+    "roleLine": "Video Editor • VFX • Graphic Designer",
+    "accent1": "#E2B43B",
+    "accent2": "#D91E36",
+    "bgColor": "#050508",
+    "font": "Montserrat",
+    "durationMs": 3800,
+    "sparks": true,
+    "shutters": true
+  },
+  "adapt": {
+    "enabled": false,
+    "title": "",
+    "customCss": "",
+    "customHtml": "",
+    "customFontHref": "",
+    "placement": "before-book",
+    "renderMode": "seamless",
+    "sanitizeHtml": true,
+    "modules": []
+  },
+  "security": {
+    "passkeyHash": "0b67acf326c72324ef26a13f0820e6ab046658d34bb608fc369aea0c4781a14a"
+  },
+  "services": [
+    { "id": "reels", "icon": "⚡", "title": "High-Retention Reels & Shorts", "turnaround": "24-48h", "bestFor": "Creators & Brands", "desc": "Hook-first cuts, beat-synced transitions, speed ramping, kinetic Thanglish/English captions & bass drops engineered for Instagram reach." },
+    { "id": "wedding", "icon": "💍", "title": "Wedding & Anniversary Memories", "turnaround": "3-5 Days", "bestFor": "Families & Studios", "desc": "Emotional cinematic story edits, optical flow slow-motion, warm film grading & seamless Tamil BGM mixing for timeless memories." },
+    { "id": "youtube", "icon": "▶", "title": "YouTube Video Editing", "turnaround": "2-4 Days", "bestFor": "YouTubers & Educators", "desc": "Retention-driven pacing, crisp B-roll overlays, clean audio mastering, chapter titles & click-worthy Photoshop thumbnails." },
+    { "id": "promos", "icon": "🏪", "title": "Store Opening & Business Promos", "turnaround": "24-72h", "bestFor": "Local Shops & Brands", "desc": "High-impact commercial reels, product launch ads, festive offer posters & print-ready visiting cards that drive customer calls." },
+    { "id": "aivfx", "icon": "✦", "title": "AI Videos & VFX Edits", "turnaround": "2-4 Days", "bestFor": "Launches & Concepts", "desc": "Multi-scene AI visuals, mass movie-style 3D title intros, glow composites & futuristic transitions for standout campaigns." },
+    { "id": "design", "icon": "🎨", "title": "Photo Retouching & Print Design", "turnaround": "24-48h", "bestFor": "Events & Businesses", "desc": "12x36 wedding album sheets, double-exposure portraits, luxury invitations, logos & crisp CorelDRAW vector branding." }
+  ],
+  "showcase": [
+    {
+      "id": "wk-cinematic-01",
+      "title": "Cinematic Edit — Nightfall Showreel",
+      "category": "reels",
+      "type": "video",
+      "badge": "CINEMATIC EDIT",
+      "src": "https://assets.mixkit.co/videos/preview/mixkit-cinematic-shot-of-a-dark-street-at-night-41576-large.mp4",
+      "poster": "https://images.pexels.com/photos/3945317/pexels-photo-3945317.jpeg?auto=compress&cs=tinysrgb&w=1200",
+      "tools": ["DaVinci Resolve", "CapCut"],
+      "accent1": "#D91E36",
+      "accent2": "#E2B43B",
+      "desc1": "Moody theatrical grading, layered sound design, and smooth optical-flow transitions crafted for high-impact brand stories.",
+      "desc2": "Ready for 9:16 Reels or 16:9 widescreen hero previews."
+    },
+    {
+      "id": "wk-reels-01",
+      "title": "Mass Beat-Sync & Velocity Reel",
+      "category": "reels",
+      "type": "video",
+      "badge": "TRENDING REEL",
+      "src": "",
+      "poster": "",
+      "tools": ["CapCut", "DaVinci Resolve"],
+      "accent1": "#D91E36",
+      "accent2": "#E2B43B",
+      "desc1": "Precision velocity ramps timed to heavy Tamil BGM beats with crisp impact shakes, kinetic 2-4 word captions, and clean H.264 mastering for Instagram Reels.",
+      "desc2": "Built to hook viewers in the first 1.5 seconds and boost watch-through retention for creators and event launches."
+    },
+    {
+      "id": "wk-wedding-01",
+      "title": "Royal Wedding & Anniversary Highlight",
+      "category": "wedding",
+      "type": "video",
+      "badge": "CINEMA FILM",
+      "src": "",
+      "poster": "",
+      "tools": ["DaVinci Resolve", "CapCut"],
+      "accent1": "#B8861B",
+      "accent2": "#F6DA84",
+      "desc1": "Warm golden film LUTs, optical flow slow-motion, smooth J/L-cut dialogue overlaps, and emotional Tamil soundtrack layering crafted for families and wedding studios.",
+      "desc2": "Delivered in clean 16:9 widescreen master plus a shareable 9:16 WhatsApp/Instagram highlight reel."
+    },
+    {
+      "id": "wk-youtube-01",
+      "title": "High-Retention YouTube Story Cut",
+      "category": "youtube",
+      "type": "video",
+      "badge": "YOUTUBE PRO",
+      "src": "",
+      "poster": "",
+      "tools": ["DaVinci Resolve", "Adobe Photoshop"],
+      "accent1": "#1E3A8A",
+      "accent2": "#E2B43B",
+      "desc1": "Structured storytelling with dynamic pattern interrupts, crisp sound effects, motion callouts, and bold Photoshop thumbnail key art designed for higher CTR.",
+      "desc2": "Optimized pacing keeps long-form audiences engaged without jarring jump-cut fatigue."
+    },
+    {
+      "id": "wk-aivfx-01",
+      "title": "Mass Movie-Style 3D Title & AI VFX",
+      "category": "aivfx",
+      "type": "video",
+      "badge": "AI + VFX",
+      "src": "",
+      "poster": "",
+      "tools": ["CapCut", "Adobe Photoshop"],
+      "accent1": "#D91E36",
+      "accent2": "#00D4FF",
+      "desc1": "Theatrical 3D metallic reveal sequences paired with AI-generated scene extensions, anamorphic lens flares, and sub-bass riser sound design.",
+      "desc2": "Ideal for brand reveal teasers, creator channel intros, and cinematic product drops."
+    },
+    {
+      "id": "wk-promo-01",
+      "title": "Commercial Offer Promo & Product Ad",
+      "category": "promos",
+      "type": "photo",
+      "badge": "BRAND AD",
+      "src": "",
+      "poster": "",
+      "tools": ["Adobe Photoshop", "CorelDRAW"],
+      "accent1": "#D91E36",
+      "accent2": "#F3CE6A",
+      "desc1": "Dark-studio high-contrast commercial poster and ad creative engineered for instant price readability, offer urgency, and WhatsApp lead generation.",
+      "desc2": "Delivered in Instagram Post, Story, WhatsApp Status, and print-ready 300 DPI layouts."
+    },
+    {
+      "id": "wk-design-01",
+      "title": "12x36 Album Sheet & Luxury Visiting Card",
+      "category": "design",
+      "type": "photo",
+      "badge": "PRINT & VECTOR",
+      "src": "",
+      "poster": "",
+      "tools": ["Adobe Photoshop", "CorelDRAW"],
+      "accent1": "#7C2D12",
+      "accent2": "#E2B43B",
+      "desc1": "Balanced typographic hierarchy, metallic gold accents, vector-crisp iconography, and calibrated CMYK/RGB exports for wedding albums, invitations, and visiting cards.",
+      "desc2": "Ready for both digital sharing and direct offset/lab printing with zero pixelation."
     }
-
-    function clearLocalDrafts() {
-      localStorage.removeItem(LS_STATE);
-      DRAFT_ASSETS.clear();
-      STATE = loadInitialState();
-      applyThemeAndBg(); renderBrand(); renderServices(); renderTools(); renderShowcase(); renderPackages(); renderFuturePlans(); renderHighlights(); syncAdminInputs();
-      showToast('Local drafts cleared — showing live file state.');
-    }
-
-    /* DIRECT GITHUB REST API SYNC */
-    function getGhConfig() { return safeJsonParse(localStorage.getItem(LS_GH), { owner:'', repo:'', branch:'main', path:'index.html', token:'', autoSync:false }); }
-
-    function saveGitHubConfig() {
-      const cfg = {
-        owner: document.getElementById('ghOwner').value.trim(),
-        repo: document.getElementById('ghRepo').value.trim(),
-        branch: document.getElementById('ghBranch').value.trim() || 'main',
-        path: document.getElementById('ghPath').value.trim().replace(/^\/+/, '') || 'index.html',
-        token: document.getElementById('ghToken').value.trim(),
-        autoSync: getGhConfig().autoSync
-      };
-      localStorage.setItem(LS_GH, JSON.stringify(cfg));
-      document.getElementById('ghSyncStatus').textContent = `Saved locally: ${cfg.owner}/${cfg.repo} (${cfg.branch}) → ${cfg.path}`;
-      showToast('GitHub connection saved in this browser!');
-    }
-
-    function toggleGhAutoSync() {
-      const cfg = getGhConfig();
-      cfg.autoSync = !cfg.autoSync;
-      localStorage.setItem(LS_GH, JSON.stringify(cfg));
-      setSw('swGhAuto', cfg.autoSync);
-      showToast(cfg.autoSync ? 'Auto-Push to GitHub ON!' : 'Auto-Push OFF');
-    }
-
-    function encodeRepoPath(p) {
-      return p.split('/').filter(Boolean).map(encodeURIComponent).join('/');
-    }
-
-    function utf8ToBase64(str) {
-      const bytes = new TextEncoder().encode(str);
-      let bin = '';
-      for (let i = 0; i < bytes.length; i += 0x8000) bin += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000));
-      return btoa(bin);
-    }
-
-    function base64ToUtf8(b64) {
-      const bin = atob(b64.replace(/\s/g, ''));
-      const bytes = new Uint8Array(bin.length);
-      for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
-      return new TextDecoder().decode(bytes);
-    }
-
-    function arrayBufToBase64(buf) {
-      const bytes = new Uint8Array(buf);
-      let bin = '';
-      for (let i = 0; i < bytes.length; i += 0x8000) bin += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000));
-      return btoa(bin);
-    }
-
-    async function ghGetFile(cfg, repoPath) {
-      const url = `https://api.github.com/repos/${encodeURIComponent(cfg.owner)}/${encodeURIComponent(cfg.repo)}/contents/${encodeRepoPath(repoPath)}?ref=${encodeURIComponent(cfg.branch)}`;
-      const res = await fetch(url, { headers: { Authorization: `Bearer ${cfg.token}`, Accept: 'application/vnd.github+json' }, cache: 'no-store' });
-      if (!res.ok) return null;
-      return res.json();
-    }
-
-    async function ghPutFile(cfg, repoPath, base64Content, message, existingSha) {
-      const url = `https://api.github.com/repos/${encodeURIComponent(cfg.owner)}/${encodeURIComponent(cfg.repo)}/contents/${encodeRepoPath(repoPath)}`;
-      const headers = { Authorization: `Bearer ${cfg.token}`, Accept: 'application/vnd.github+json', 'Content-Type': 'application/json' };
-      let sha = existingSha;
-      if (!sha) {
-        const info = await ghGetFile(cfg, repoPath);
-        if (info?.sha) sha = info.sha;
+  ],
+  "packages": [
+    { "id": "pkg-branch", "name": "Branch Pack", "badge": "STARTER", "price": "₹899–₹999", "unit": "1 Reel", "popular": false, "features": ["1 High-Retention Vertical Reel (9:16)", "Beat-Sync Cuts & Velocity Ramping", "Captions & Clean Sound Mix", "Color Grading & H.264 4K Export", "1 Polish Revision Included"] },
+    { "id": "pkg-platinum", "name": "Platinum Pack", "badge": "CREATOR GROWTH", "price": "₹8,999", "unit": "10 Reels", "popular": false, "features": ["10 High-Retention Reels (9:16)", "Consistent Brand Color & Fonts", "Kinetic Captions & SFX Layering", "Priority Editing Queue", "2 Revisions Per Reel"] },
+    { "id": "pkg-premium", "name": "Premium Pack", "badge": "POPULAR", "price": "₹15,999", "unit": "15 Reels", "popular": true, "features": ["15 Cinematic & Viral Reels", "Custom DaVinci Color Grade + VFX", "Advanced Sound Design & Tamil BGM", "Matching Cover Posters / Thumbnails", "Dedicated WhatsApp Project Desk"] },
+    { "id": "pkg-bundle30", "name": "30-Reel Bundle", "badge": "BEST VALUE", "price": "₹19,999", "unit": "30 Reels", "popular": false, "features": ["30 Reels + 1 Free Bonus Reel", "1 Special Delivery Highlight Video", "Full Monthly Brand Consistency", "Reels + Shorts Ready Exports", "Priority Turnaround Support"] }
+  ],
+  "shop": {
+    "enabled": false,
+    "theme": "luxury-gold",
+    "title": "MS Gift Studio & Custom Shop",
+    "banner": "✨ Personalized Gifts • Custom Orders Open",
+    "tagline": "Handcrafted photo frames, LED memory lamps, custom mugs, hampers & festive wear — tap to add to your Gift Bag and order directly via WhatsApp or Gmail.",
+    "currency": "₹",
+    "products": []
+  },
+  "highlights": [
+    { "quote": "Every edit starts with a sharp first-2-seconds hook, clean pacing, and sound layering tailored for Instagram Reels and YouTube retention.", "name": "Hook-First Editing", "role": "Built for Reach & Inquiries", "rating": 5 },
+    { "quote": "From logos and promo posters to Reels and wedding highlights, every deliverable follows a cohesive color grade and typography system.", "name": "Consistent Brand Identity", "role": "Video + Print Together", "rating": 5 },
+    { "quote": "Work directly with the editor on WhatsApp or Gmail — clear schedules, preview drafts for polish, and clean high-bitrate exports.", "name": "Direct Creator Collaboration", "role": "No Middleman Delays", "rating": 5 }
+  ],
+  "tools": [
+    { "id": "capcut", "badge": "✂", "name": "CapCut", "tag": "Reels & Beat Sync", "desc": "High-Retention Reels, Mass Cuts, Speed Ramps, Kinetic Captions & Beat Sync." },
+    { "id": "davinci", "badge": "◈", "name": "DaVinci Resolve", "tag": "Color & Finishing", "desc": "Cinematic Color Grading, Node Pipeline, Audio Mixing & 4K Pro Finishing." },
+    { "id": "premiere", "badge": "Pr", "name": "Adobe Premiere Pro", "tag": "Pro Timeline & Long-Form", "desc": "Multi-Cam Editing, Dynamic Link VFX, Documentary Pacing, Commercial Cuts & Broadcast Exports." },
+    { "id": "photoshop", "badge": "Ps", "name": "Adobe Photoshop", "tag": "Retouch & Key Art", "desc": "Photo Retouching, Double Exposure, 12x36 Album Sheets, Posters & Click-Worthy Thumbnails." },
+    { "id": "coreldraw", "badge": "✒", "name": "CorelDRAW", "tag": "Vector & Print", "desc": "Vector Logos, Luxury Invitations, Visiting Cards, Shop Banners & Print-Ready Layouts." },
+    { "id": "msoffice", "badge": "MS", "name": "Microsoft Office", "tag": "Docs, Sheets & Decks", "desc": "Structured Word Schedules, Excel Trackers & Formulas (COUNTIF/SUM), Resumes & Client Presentations." }
+  ],
+  "climate": {
+    "enabled": true,
+    "mode": "auto",
+    "autoCalendar": true,
+    "liveWeather": true,
+    "particles": true,
+    "autoDesign": false,
+    "showBadge": true,
+    "intensity": 100,
+    "locationLabel": "Dindigul, TN",
+    "lat": 10.3673,
+    "lon": 77.9803
+  },
+  "godMode": {
+    "active": "off",
+    "animeSub": "fusion",
+    "allowVisitorKeys": true,
+    "fxEnabled": true,
+    "customPacks": { "marvel": null, "anime": null, "cyber": null, "disney": null }
+  },
+  "futurePlans": {
+    "plans": [
+      {
+        "id": "gift-studio", "emoji": "🎁", "navLabel": "Gift Shop", "enabled": false, "theme": "luxury-gold",
+        "title": "MS Gift Studio & Custom Shop", "banner": "✨ Personalized Gifts • Custom Orders Open",
+        "tagline": "Handcrafted photo frames, LED memory lamps, custom mugs, hampers & festive wear.",
+        "currency": "₹", "notePlaceholder": "Optional name / date / engraving message...", "accent1": "#D91E36", "accent2": "#E2B43B",
+        "categories": ["Photo Frames", "LED Lamps", "Mugs & Gifts", "Gift Hampers"], "products": []
+      },
+      {
+        "id": "saree-boutique", "emoji": "👗", "navLabel": "Sarees & Dresses", "enabled": false, "theme": "silk-royal",
+        "title": "MS Silk Sarees & Dress Boutique", "banner": "✨ Festive Collection • Direct WhatsApp Orders",
+        "tagline": "Handpicked silk sarees, soft cotton daily wear & festive designer dresses.",
+        "currency": "₹", "notePlaceholder": "Blouse size / dress size (S/M/L/XL) / color preference...", "accent1": "#881337", "accent2": "#F2C14E",
+        "categories": ["Silk Sarees", "Cotton & Daily Wear", "Party & Festive Dresses", "Bridal Collection"], "products": []
       }
-      const body = { message, content: base64Content, branch: cfg.branch };
-      if (sha) body.sha = sha;
-      const putRes = await fetch(url, { method: 'PUT', headers, body: JSON.stringify(body) });
-      if (!putRes.ok) {
-        const err = await putRes.json().catch(() => ({}));
-        throw new Error(err.message || `HTTP ${putRes.status}`);
-      }
-      return putRes.json();
+    ]
+  }
+}
+  </script>
+
+  <style>
+    :root {
+      --obsidian: #0A0A0D; --obsidian-rgb: 10 10 13;
+      --navy: #101D38; --navy-rgb: 16 29 56;
+      --crimson: #D91E36; --crimson-rgb: 217 30 54;
+      --gold: #E2B43B; --gold-rgb: 226 180 59;
+      --crisp: #F5F7FA; --crisp-rgb: 245 247 250;
+      --slate: #A6B3C9; --slate-rgb: 166 179 201;
+      --font-display: 'Montserrat'; --font-heading: 'Outfit'; --font-body: 'Inter';
+      --glass-blur: 18px; --card-radius: 24px; --hero-scale: 1; --hero-tracking: 0.05em;
+      --bg-video-opacity: 0.62; --bg-video-scrim: 0.56; --bg-video-blur: 0px; --lively-opacity: 0.85;
+      --intro-accent-1: #E2B43B; --intro-accent-2: #D91E36; --intro-bg: #050508; --intro-font: 'Montserrat';
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      background-color: var(--obsidian); color: var(--crisp);
+      font-family: var(--font-body), 'Inter', system-ui, sans-serif;
+      overflow-x: hidden; -webkit-tap-highlight-color: transparent; min-height: 100%;
+    }
+    #scrollPlayhead {
+      position: fixed; top: 0; left: 0; height: 3px; width: 0%; z-index: 90;
+      background: linear-gradient(90deg, var(--crimson) 0%, var(--gold) 70%, #FFF5CC 100%);
+      box-shadow: 0 0 12px rgb(var(--gold-rgb) / 0.75); pointer-events: none;
+    }
+    .ambient-studio {
+      position: fixed; inset: 0; z-index: 0; pointer-events: none;
+      background-color: var(--obsidian);
+      background-image: radial-gradient(circle at 50% 42%, rgb(var(--navy-rgb) / 0.24) 0%, rgb(var(--obsidian-rgb) / 0.96) 68%, #040407 100%);
+    }
+    #bgLoopVideoWrap {
+      position: fixed; inset: 0; z-index: 1; pointer-events: none; overflow: hidden;
+      opacity: 0; visibility: hidden; transition: opacity 0.55s ease, visibility 0.55s ease;
+    }
+    #bgLoopVideoWrap.video-on { opacity: 1; visibility: visible; }
+    #bgLoopVideo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: var(--bg-video-opacity); filter: blur(var(--bg-video-blur)); transform: scale(1.03); }
+    #bgLoopScrim {
+      position: absolute; inset: 0;
+      background: linear-gradient(180deg, rgba(5,5,8,var(--bg-video-scrim)) 0%, rgba(5,5,8,calc(var(--bg-video-scrim) * 0.85)) 50%, rgba(5,5,8,0.92) 100%);
+    }
+    #livelyBgCanvas { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: 2; pointer-events: none; opacity: var(--lively-opacity); }
+    #mainPortfolioShell { position: relative; z-index: 3; }
+    body:not(.admin-mode) .admin-only { display: none !important; }
+    body.admin-mode .public-only { display: none !important; }
+
+    .nav-glass { background: rgb(var(--obsidian-rgb) / 0.88); backdrop-filter: blur(18px); border-bottom: 1px solid rgb(var(--gold-rgb) / 0.18); }
+    .glass-panel {
+      background: linear-gradient(155deg, rgb(var(--navy-rgb) / 0.74), rgb(var(--obsidian-rgb) / 0.88));
+      backdrop-filter: blur(var(--glass-blur)); border: 1px solid rgb(var(--gold-rgb) / 0.22);
+      border-radius: var(--card-radius); box-shadow: 0 18px 42px rgba(0,0,0,0.56);
+    }
+    .gold-metallic {
+      background: linear-gradient(135deg, #FFF7D6 0%, var(--gold) 42%, #B8861B 72%, #F6DA84 100%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+    }
+    .btn-crimson { background: linear-gradient(135deg, var(--crimson) 0%, #8E1122 100%); color: #F5F7FA; }
+    .btn-gold { background: linear-gradient(135deg, #FFF0B3 0%, var(--gold) 55%, #B8861B 100%); color: #0A0A0D; }
+    .btn-glass { background: rgb(var(--navy-rgb) / 0.68); border: 1px solid rgb(var(--gold-rgb) / 0.34); color: var(--crisp); }
+    .pill-active { background: var(--crimson) !important; color: #F5F7FA !important; border-color: var(--crimson) !important; }
+
+    /* Highlight + Cinematic Edit Feature Strip */
+    .showcase-highlight-strip {
+      display: grid; grid-template-columns: 1.2fr 1fr; gap: 22px; margin-bottom: 24px;
+    }
+    .showcase-featured-card {
+      display: grid; grid-template-columns: 1.15fr 1fr; gap: 18px; align-items: center;
+      background: linear-gradient(135deg, rgba(16,29,56,0.9), rgba(10,10,13,0.96));
+      border: 1.5px solid var(--gold); border-radius: var(--card-radius); padding: 18px;
+      box-shadow: 0 0 28px rgba(226,180,59,0.16);
+    }
+    .showcase-cinematic-card {
+      background: linear-gradient(155deg, rgba(16,29,56,0.78), rgba(10,10,13,0.95));
+      border: 1.5px solid rgba(217,30,54,0.62); border-radius: var(--card-radius); padding: 16px;
+      display: flex; flex-direction: column; justify-content: space-between; gap: 12px;
+    }
+    .showcase-video-frame {
+      position: relative; width: 100%; aspect-ratio: 16 / 9;
+      border-radius: 14px; overflow: hidden; background: #000;
+      border: 1px solid rgba(255,255,255,0.16);
+    }
+    .showcase-video-frame video { width: 100%; height: 100%; object-fit: cover; display: block; }
+    @media (max-width: 1023px) { .showcase-highlight-strip { grid-template-columns: 1fr; } }
+    @media (max-width: 640px) { .showcase-featured-card { grid-template-columns: 1fr; } }
+
+    .showcase-card {
+      display: flex; flex-direction: column;
+      background: linear-gradient(160deg, rgb(var(--navy-rgb) / 0.78) 0%, rgb(var(--obsidian-rgb) / 0.94) 100%);
+      border: 1px solid rgb(var(--gold-rgb) / 0.22); border-radius: var(--card-radius); overflow: hidden;
+    }
+    .showcase-media-stage { position: relative; width: 100%; aspect-ratio: 16 / 9; background: #06070B; overflow: hidden; }
+    .showcase-media-stage img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+    #cinemaIntro {
+      position: fixed; inset: 0; z-index: 9999; background: var(--intro-bg);
+      display: flex; align-items: center; justify-content: center; overflow: hidden;
+      transition: opacity 0.55s ease, visibility 0.55s ease;
+    }
+    #cinemaIntro.intro-exit { opacity: 0; visibility: hidden; pointer-events: none; }
+    #cinemaIntro.intro-gone { display: none !important; }
+    .intro-title-3d { font-family: var(--intro-font), 'Montserrat', sans-serif; font-weight: 900; font-size: clamp(2.2rem, 9vw, 5.4rem); color: var(--intro-accent-1); }
+
+    #floatingKeyBtn {
+      position: fixed; bottom: 18px; left: 16px; z-index: 45; width: 44px; height: 44px;
+      border-radius: 14px; background: rgb(var(--navy-rgb) / 0.9); border: 1px solid rgb(var(--gold-rgb) / 0.45);
+      color: var(--gold); display: flex; align-items: center; justify-content: center; cursor: pointer;
+    }
+    #floatingBookFab { position: fixed; bottom: 18px; right: 16px; z-index: 45; }
+    #designStudioDrawer {
+      position: fixed; top: 0; right: 0; bottom: 0; width: min(420px, 100vw); z-index: 78;
+      background: rgba(7, 10, 18, 0.97); border-left: 1px solid rgb(var(--gold-rgb) / 0.36);
+      transform: translateX(106%); transition: transform 0.3s ease; display: flex; flex-direction: column;
+    }
+    #designStudioDrawer.drawer-open { transform: translateX(0); }
+    .kf-pending { opacity: 0; transform: translateY(18px); }
+    .kf-reveal { transition: opacity 0.5s ease, transform 0.5s ease; }
+    .kf-visible { opacity: 1 !important; transform: translateY(0) !important; }
+  </style>
+  <link id="godModeFontLink" rel="stylesheet" href="" />
+  <style id="godModeCustomCss"></style>
+  <link id="adaptedFontLink" rel="stylesheet" href="" />
+  <style id="adaptedCustomCss"></style>
+</head>
+<body class="antialiased selection:bg-crimson selection:text-crisp">
+  <div id="scrollPlayhead"></div>
+  <div class="ambient-studio"></div>
+  <div id="bgLoopVideoWrap" aria-hidden="true">
+    <video id="bgLoopVideo" autoplay muted loop playsinline webkit-playsinline preload="auto"></video>
+    <div id="bgLoopScrim"></div>
+  </div>
+  <canvas id="livelyBgCanvas" aria-hidden="true"></canvas>
+
+  <div id="cinemaIntro" role="dialog" aria-label="Brand Intro">
+    <div class="text-center px-4">
+      <p id="introKicker" class="text-xs font-bold tracking-[0.3em] uppercase mb-2 text-gold">MS CREATION PRESENTS</p>
+      <div id="introTitleContainer" class="intro-title-3d">MS</div>
+      <p id="introSubtitle" class="font-outfit font-extrabold text-lg tracking-[0.35em] text-crisp uppercase mt-2">MISHAVEL</p>
+      <button type="button" onclick="finishCinemaIntro(true)" class="mt-5 px-4 py-1.5 rounded-full bg-navy/90 border border-gold/40 text-xs font-bold text-gold">Skip Intro ▸</button>
+    </div>
+  </div>
+
+  <div id="mainPortfolioShell">
+    <header class="nav-glass fixed top-0 left-0 right-0 z-40">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex items-center justify-between gap-3">
+        <a href="#hero" class="flex items-center gap-3 shrink-0">
+          <div class="w-10 h-10 rounded-xl border border-gold/50 bg-navy/90 flex items-center justify-center overflow-hidden">
+            <img id="navLogoImg" alt="MS Creation Logo" class="hidden w-full h-full object-cover" />
+            <span id="navLogoFallback" class="font-display font-black text-sm gold-metallic">MS</span>
+          </div>
+          <div class="leading-tight">
+            <span id="navBrandName" class="block font-display font-black text-base sm:text-lg gold-metallic">MS CREATION</span>
+            <span id="navSubBrand" class="block text-[10px] tracking-[0.22em] text-slateSoft uppercase">MR.SHADOW EDITS</span>
+          </div>
+        </a>
+        <nav class="hidden lg:flex items-center gap-6 text-sm font-medium">
+          <a href="#services" class="hover:text-gold">Services</a>
+          <a href="#showcase" class="hover:text-gold">Showcase</a>
+          <a href="#packages" class="hover:text-gold">Packages</a>
+          <a href="#book" class="hover:text-gold">Book</a>
+        </nav>
+        <a href="#book" class="btn-crimson px-4 py-2 rounded-xl text-xs sm:text-sm font-bold">Book Now</a>
+      </div>
+    </header>
+
+    <section id="hero" class="pt-28 pb-14 px-4 sm:px-6 lg:px-8">
+      <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <div class="lg:col-span-7 space-y-4 text-center lg:text-left">
+          <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-navy/85 border border-gold/35">
+            <span class="w-2 h-2 rounded-full bg-crimson animate-pulse"></span>
+            <span id="heroRoleBadge" class="text-[11px] font-bold tracking-[0.18em] text-gold uppercase">Freelance Video Editor &amp; Graphic Designer</span>
+          </div>
+          <h1 id="heroTitle" class="font-display font-black text-4xl sm:text-6xl gold-metallic">MS CREATION</h1>
+          <p id="heroSubBrand" class="font-outfit font-extrabold text-xl tracking-[0.22em] text-crisp uppercase">MR.SHADOW EDITS</p>
+          <p id="heroTagline" class="text-slateSoft text-sm sm:text-base max-w-2xl"></p>
+          <div id="heroStatsBar" class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2"></div>
+        </div>
+        <div class="lg:col-span-5">
+          <div class="glass-panel p-4 text-center">
+            <img id="heroPortraitImg" alt="Creative Director" class="hidden w-full aspect-[4/5] object-cover rounded-2xl" />
+            <div id="heroPortraitArt" class="aspect-[4/5] rounded-2xl bg-navy/70 flex flex-col items-center justify-center p-6">
+              <span class="font-display font-black text-5xl gold-metallic">MS</span>
+              <p id="heroCardOwner" class="font-outfit font-bold text-xl text-crisp mt-3">Mishavel</p>
+              <span id="heroAvailBadge" class="mt-3 px-3 py-1 rounded-full bg-crimson text-xs font-bold uppercase">Open for Bookings</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="services" class="py-12 px-4 sm:px-6 lg:px-8 kf-reveal">
+      <div class="max-w-7xl mx-auto">
+        <span class="text-xs font-bold tracking-[0.24em] text-crimson uppercase">Studio Services</span>
+        <h2 class="font-display font-black text-3xl gold-metallic mt-1 mb-6">What We Deliver</h2>
+        <div id="servicesGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+      </div>
+    </section>
+
+    <!-- WORK SHOWCASE WITH HIGHLIGHT + CINEMATIC EDIT -->
+    <section id="showcase" class="py-14 px-4 sm:px-6 lg:px-8">
+      <div class="max-w-7xl mx-auto">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-7">
+          <div>
+            <span class="text-xs font-bold tracking-[0.24em] text-crimson uppercase">Curated Portfolio</span>
+            <h2 class="font-display font-black text-3xl sm:text-5xl gold-metallic mt-1">Work Showcase</h2>
+          </div>
+          <div class="glass-panel p-2 flex flex-wrap gap-2">
+            <div id="showcaseCategoryFilters" class="flex flex-wrap gap-1.5"></div>
+            <button type="button" data-type="all" onclick="setShowcaseType('all')" class="sc-type-btn pill-active px-3 py-1.5 rounded-lg text-xs font-bold">All</button>
+            <button type="button" data-type="video" onclick="setShowcaseType('video')" class="sc-type-btn px-3 py-1.5 rounded-lg text-xs font-bold text-slateSoft">Videos</button>
+            <button type="button" data-type="photo" onclick="setShowcaseType('photo')" class="sc-type-btn px-3 py-1.5 rounded-lg text-xs font-bold text-slateSoft">Images</button>
+          </div>
+        </div>
+
+        <div class="showcase-highlight-strip">
+          <!-- Highlighted Showcase Item (Thumbnail + Video + Small Paragraph) -->
+          <div class="showcase-featured-card">
+            <div class="showcase-video-frame">
+              <video controls preload="metadata" poster="https://images.pexels.com/photos/257904/pexels-photo-257904.jpeg?auto=compress&cs=tinysrgb&w=1200">
+                <source src="https://assets.mixkit.co/videos/preview/mixkit-editing-a-video-on-a-computer-41878-large.mp4" type="video/mp4" />
+              </video>
+            </div>
+            <div class="space-y-2">
+              <span class="inline-block px-3 py-1 rounded-full bg-crimson text-white text-[10px] font-extrabold uppercase tracking-wider">★ Showcase Highlight</span>
+              <h3 class="font-display font-black text-xl text-gold">High-Retention Signature Edit</h3>
+              <p class="text-xs sm:text-sm text-slateSoft leading-relaxed">
+                Crisp beat-sync cuts, bold 2-to-4-word captions, and cinema grading built to hook viewers in the first 2 seconds.
+              </p>
+            </div>
+          </div>
+
+          <!-- Cinematic Edit Card -->
+          <div class="showcase-cinematic-card">
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="font-outfit font-bold text-lg text-crisp">Cinematic Edit</h3>
+              <span class="px-2.5 py-0.5 rounded-full border border-gold/50 text-[10px] font-bold text-gold uppercase">4K • Graded</span>
+            </div>
+            <div class="showcase-video-frame">
+              <video controls preload="metadata" poster="https://images.pexels.com/photos/3945317/pexels-photo-3945317.jpeg?auto=compress&cs=tinysrgb&w=1200">
+                <source src="https://assets.mixkit.co/videos/preview/mixkit-cinematic-shot-of-a-dark-street-at-night-41576-large.mp4" type="video/mp4" />
+              </video>
+            </div>
+            <p class="text-xs text-slateSoft leading-relaxed">
+              Moody night tones, layered SFX, and smooth optical-flow motion for commercial launches.
+            </p>
+          </div>
+        </div>
+
+        <div id="showcaseGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+      </div>
+    </section>
+
+    <section id="packages" class="py-12 px-4 sm:px-6 lg:px-8 kf-reveal">
+      <div class="max-w-7xl mx-auto">
+        <h2 class="font-display font-black text-3xl gold-metallic mb-6">Client Packages</h2>
+        <div id="packagesGrid" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-6"></div>
+      </div>
+    </section>
+
+    <section id="book" class="py-14 px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl mx-auto glass-panel p-6 sm:p-8 space-y-4">
+        <h2 class="font-display font-black text-3xl gold-metallic text-center">Book Your Project</h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <input id="bookName" type="text" placeholder="Your Name / Brand" class="rounded-xl bg-obsidian border border-gold/30 px-4 py-3 text-sm" />
+          <input id="bookPhone" type="tel" placeholder="Phone / WhatsApp" class="rounded-xl bg-obsidian border border-gold/30 px-4 py-3 text-sm" />
+        </div>
+        <select id="bookPackage" class="w-full rounded-xl bg-obsidian border border-gold/30 px-4 py-3 text-sm"></select>
+        <textarea id="bookNotes" rows="3" placeholder="Share clip links, style, or deadline..." class="w-full rounded-xl bg-obsidian border border-gold/30 px-4 py-3 text-sm"></textarea>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <button type="button" onclick="sendBooking('whatsapp')" class="btn-crimson py-3 rounded-xl font-bold text-sm">💬 Book on WhatsApp</button>
+          <button type="button" onclick="sendBooking('gmail')" class="btn-gold py-3 rounded-xl font-extrabold text-sm">📧 Book on Gmail</button>
+        </div>
+      </div>
+    </section>
+
+    <footer class="border-t border-gold/15 bg-obsidian/95 py-6 px-4 text-center text-xs text-slateSoft">
+      <span id="footerBrand" class="font-display font-extrabold text-gold">MS CREATION</span> • By <span id="footerOwner" class="text-crisp">Mishavel</span>
+    </footer>
+  </div>
+
+  <!-- Studio Quick Drawer -->
+  <aside id="designStudioDrawer" aria-label="Studio Quick Panel">
+    <div class="p-4 border-b border-gold/25 flex items-center justify-between">
+      <span class="font-display font-black text-sm gold-metallic">Studio Controls</span>
+      <button type="button" onclick="document.getElementById('designStudioDrawer').classList.remove('drawer-open')" class="px-2.5 py-1 rounded bg-navy text-xs font-bold">✕</button>
+    </div>
+    <div class="p-4 space-y-3 text-xs">
+      <button type="button" onclick="replayIntro()" class="btn-crimson w-full py-2.5 rounded-xl font-bold">▶ Replay 3D Intro</button>
+      <button type="button" onclick="downloadUpdatedHtml()" class="btn-gold w-full py-2.5 rounded-xl font-extrabold">⬇️ Download HTML</button>
+    </div>
+  </aside>
+
+  <!-- Lightbox -->
+  <div id="lightboxModal" class="hidden fixed inset-0 z-[70] bg-black/90 flex flex-col justify-between p-4">
+    <div class="flex items-center justify-between max-w-5xl w-full mx-auto">
+      <h4 id="lbTitle" class="font-outfit font-bold text-lg text-crisp"></h4>
+      <button type="button" onclick="closeLightbox()" class="px-3 py-1.5 rounded-lg bg-navy text-crisp text-xs font-bold">✕</button>
+    </div>
+    <div id="lbStage" class="flex-1 flex items-center justify-center my-4 max-w-5xl w-full mx-auto"></div>
+    <div class="max-w-5xl w-full mx-auto glass-panel p-4 text-xs text-slateSoft">
+      <p id="lbDesc1" class="text-crisp"></p>
+      <p id="lbDesc2" class="mt-1"></p>
+    </div>
+  </div>
+
+  <button type="button" id="floatingKeyBtn" onclick="document.getElementById('designStudioDrawer').classList.toggle('drawer-open')" title="Studio Panel">🔑</button>
+  <a id="floatingBookFab" href="#book" class="btn-crimson px-4 py-2.5 rounded-2xl text-xs font-extrabold">💬 Book</a>
+
+  <div id="toast" class="fixed top-20 left-1/2 -translate-x-1/2 z-[95] opacity-0 pointer-events-none transition-all duration-300">
+    <div class="glass-panel px-4 py-2.5 rounded-2xl border border-gold/55 text-xs font-bold text-crisp"><span id="toastMsg">Saved!</span></div>
+  </div>
+
+  <script>
+    const LS_STATE = 'ms_studio_state_v7';
+    let ACTIVE_CAT = 'all';
+    let ACTIVE_TYPE = 'all';
+
+    function safeJsonParse(str, fb) { try { return str ? JSON.parse(str) : fb; } catch { return fb; } }
+    function escHtml(s) { return String(s || '').replace(/[<>&"']/g, (m) => ({ '<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;',"'":'&#39;' }[m])); }
+    function getYtId(url) {
+      const m = String(url || '').match(/(?:youtube\.com\/(?:watch\?v=|shorts\/|embed\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/);
+      return m ? m[1] : null;
+    }
+    function makePosterDataUri(title, badge, c1 = '#D91E36', c2 = '#E2B43B') {
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450"><rect width="800" height="450" fill="#0B1120"/><rect x="24" y="24" width="752" height="402" rx="20" fill="none" stroke="${c2}" stroke-opacity="0.4" stroke-width="2"/><text x="58" y="115" fill="${c2}" font-family="Arial,sans-serif" font-size="18" font-weight="800">${escHtml(badge).toUpperCase()}</text><text x="58" y="230" fill="#F5F7FA" font-family="Arial,sans-serif" font-size="38" font-weight="900">${escHtml(String(title).slice(0,26))}</text><circle cx="690" cy="335" r="40" fill="${c1}" fill-opacity="0.35" stroke="${c2}" stroke-width="2.5"/></svg>`;
+      return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
     }
 
-    async function testGitHubConnection() {
-      saveGitHubConfig();
-      const cfg = getGhConfig();
-      const stEl = document.getElementById('ghSyncStatus');
-      if (!cfg.owner || !cfg.repo || !cfg.token) return showToast('Enter Owner, Repo & Token first!');
-      try {
-        stEl.textContent = 'Testing connection...';
-        const info = await ghGetFile(cfg, cfg.path || 'index.html');
-        stEl.textContent = info ? `✓ Connected! Found ${cfg.path} (sha ${info.sha.slice(0,7)})` : `Connected to repo, but "${cfg.path}" not created yet (Push Live will create it).`;
-        showToast('GitHub connection verified!');
-      } catch (err) {
-        stEl.textContent = `Error: ${err.message}`;
-        showToast('GitHub check failed: ' + err.message);
+    const baked = safeJsonParse(document.getElementById('studio-baked-config')?.textContent, {});
+    const local = safeJsonParse(localStorage.getItem(LS_STATE), null);
+    const STATE = Object.assign({}, baked, local || {});
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      const tx = document.getElementById('toastMsg');
+      if (!el || !tx) return;
+      tx.textContent = msg;
+      el.classList.remove('opacity-0');
+      clearTimeout(el._t);
+      el._t = setTimeout(() => el.classList.add('opacity-0'), 2800);
+    }
+
+    function renderBrand() {
+      const b = STATE.brand || {};
+      document.getElementById('navBrandName').textContent = b.name || 'MS CREATION';
+      document.getElementById('navSubBrand').textContent = b.subBrand || 'MR.SHADOW EDITS';
+      document.getElementById('heroTitle').textContent = b.name || 'MS CREATION';
+      document.getElementById('heroSubBrand').textContent = b.subBrand || 'MR.SHADOW EDITS';
+      document.getElementById('heroTagline').textContent = b.tagline || '';
+      document.getElementById('heroCardOwner').textContent = b.owner || 'Mishavel';
+      document.getElementById('footerBrand').textContent = b.name || 'MS CREATION';
+      document.getElementById('footerOwner').textContent = b.owner || 'Mishavel';
+      document.getElementById('heroStatsBar').innerHTML = (STATE.stats || []).map((s) => `
+        <div class="glass-panel p-3 text-center">
+          <span class="block font-display font-black text-base text-gold">${escHtml(s.value)}</span>
+          <span class="block text-[10px] text-slateSoft uppercase">${escHtml(s.label)}</span>
+        </div>`).join('');
+    }
+
+    function renderServices() {
+      document.getElementById('servicesGrid').innerHTML = (STATE.services || []).map((s) => `
+        <div class="glass-panel p-5 space-y-2">
+          <div class="flex items-center justify-between"><span class="text-xl">${escHtml(s.icon)}</span><span class="text-[10px] font-bold text-gold">${escHtml(s.turnaround || '')}</span></div>
+          <h3 class="font-outfit font-bold text-lg text-crisp">${escHtml(s.title)}</h3>
+          <p class="text-xs text-slateSoft leading-relaxed">${escHtml(s.desc)}</p>
+        </div>`).join('');
+    }
+
+    function renderShowcase() {
+      const cats = [['all','All'],['reels','Reels'],['wedding','Wedding'],['youtube','YouTube'],['aivfx','AI VFX'],['promos','Promos'],['design','Design']];
+      document.getElementById('showcaseCategoryFilters').innerHTML = cats.map(([k,l]) => `
+        <button type="button" onclick="ACTIVE_CAT='${k}';renderShowcase();" class="${ACTIVE_CAT===k?'pill-active':'bg-obsidian/80 text-slateSoft border-gold/25'} px-2.5 py-1 rounded-lg border text-xs font-bold">${l}</button>`).join('');
+      document.querySelectorAll('.sc-type-btn').forEach((b) => b.classList.toggle('pill-active', b.dataset.type === ACTIVE_TYPE));
+
+      const items = (STATE.showcase || []).filter((w) => (ACTIVE_CAT === 'all' || w.category === ACTIVE_CAT) && (ACTIVE_TYPE === 'all' || w.type === ACTIVE_TYPE));
+      document.getElementById('showcaseGrid').innerHTML = items.map((w) => {
+        const ytId = getYtId(w.src);
+        const fallback = makePosterDataUri(w.title, w.badge || w.category, w.accent1, w.accent2);
+        const poster = w.poster || (ytId ? `https://img.youtube.com/vi/${ytId}/hqdefault.jpg` : fallback);
+        return `
+          <article class="showcase-card cursor-pointer" onclick="openLightbox('${escHtml(w.id)}')">
+            <div class="showcase-media-stage">
+              <img src="${poster}" alt="${escHtml(w.title)}" loading="lazy" onerror="this.onerror=null;this.src='${fallback}'" />
+              <span class="absolute top-3 left-3 px-2.5 py-1 rounded-lg bg-obsidian/85 border border-gold/40 text-[10px] font-bold text-gold uppercase">${escHtml(w.badge || w.category)}</span>
+            </div>
+            <div class="p-4 flex-1 flex flex-col justify-between gap-2">
+              <div>
+                <h3 class="font-outfit font-bold text-base text-crisp">${escHtml(w.title)}</h3>
+                <p class="text-xs text-slateSoft mt-1">${escHtml(w.desc1 || '')}</p>
+              </div>
+              <div class="flex flex-wrap gap-1 pt-2 border-t border-gold/15">
+                ${(w.tools || []).map((t) => `<span class="px-2 py-0.5 rounded bg-obsidian/80 text-[10px] text-gold">${escHtml(t)}</span>`).join('')}
+              </div>
+            </div>
+          </article>`;
+      }).join('');
+    }
+
+    function setShowcaseType(t) { ACTIVE_TYPE = t; renderShowcase(); }
+
+    function openLightbox(id) {
+      const w = (STATE.showcase || []).find((x) => x.id === id);
+      if (!w) return;
+      document.getElementById('lbTitle').textContent = w.title;
+      document.getElementById('lbDesc1').textContent = w.desc1 || '';
+      document.getElementById('lbDesc2').textContent = w.desc2 || '';
+      const stage = document.getElementById('lbStage');
+      const ytId = getYtId(w.src);
+      if (ytId) stage.innerHTML = `<iframe class="w-full h-full min-h-[280px] rounded-xl" src="https://www.youtube.com/embed/${ytId}?autoplay=1" allowfullscreen></iframe>`;
+      else if (w.type === 'video' && w.src) stage.innerHTML = `<video src="${escHtml(w.src)}" poster="${escHtml(w.poster || '')}" controls autoplay playsinline class="max-h-[65vh] rounded-xl"></video>`;
+      else stage.innerHTML = `<img src="${escHtml(w.poster || w.src || makePosterDataUri(w.title, w.badge || 'WORK'))}" class="max-h-[65vh] rounded-xl object-contain" />`;
+      document.getElementById('lightboxModal').classList.remove('hidden');
+    }
+    function closeLightbox() { document.getElementById('lbStage').innerHTML = ''; document.getElementById('lightboxModal').classList.add('hidden'); }
+
+    function renderPackages() {
+      const pkgs = STATE.packages || [];
+      document.getElementById('packagesGrid').innerHTML = pkgs.map((p) => `
+        <div class="glass-panel p-5 flex flex-col justify-between ${p.popular ? 'border-2 border-gold' : ''}">
+          <div>
+            <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase ${p.popular ? 'bg-gold text-obsidian' : 'bg-crimson/20 text-crimson'}">${escHtml(p.badge || 'PLAN')}</span>
+            <h3 class="font-outfit font-bold text-lg text-crisp mt-2">${escHtml(p.name)}</h3>
+            <div class="mt-1"><span class="font-display font-black text-2xl gold-metallic">${escHtml(p.price)}</span> <span class="text-xs text-slateSoft">/ ${escHtml(p.unit)}</span></div>
+            <ul class="mt-4 space-y-1.5 text-xs">${(p.features || []).map((f) => `<li>✓ ${escHtml(f)}</li>`).join('')}</ul>
+          </div>
+          <a href="#book" class="${p.popular ? 'btn-gold' : 'btn-crimson'} mt-5 py-2.5 rounded-xl text-center text-xs font-bold">Choose Plan →</a>
+        </div>`).join('');
+      document.getElementById('bookPackage').innerHTML = pkgs.map((p) => `<option value="${escHtml(p.name)} (${escHtml(p.price)})">${escHtml(p.name)} — ${escHtml(p.price)}</option>`).join('');
+    }
+
+    function sendBooking(channel) {
+      const name = document.getElementById('bookName').value.trim() || 'Client';
+      const phone = document.getElementById('bookPhone').value.trim() || '-';
+      const pkg = document.getElementById('bookPackage').value;
+      const notes = document.getElementById('bookNotes').value.trim() || '-';
+      const body = `Hi ${STATE.brand?.owner || 'Mishavel'}, Name: ${name}, Phone: ${phone}, Package: ${pkg}, Notes: ${notes}`;
+      if (channel === 'whatsapp') {
+        const wa = (STATE.contact?.whatsapp || '').replace(/\D/g, '');
+        if (!wa) return showToast('WhatsApp number not configured yet.');
+        window.open(`https://wa.me/${wa}?text=${encodeURIComponent(body)}`, '_blank', 'noopener');
+      } else {
+        const em = (STATE.contact?.email || '').trim();
+        if (!em) return showToast('Email not configured yet.');
+        window.open(`mailto:${em}?subject=${encodeURIComponent('Project Inquiry')}&body=${encodeURIComponent(body)}`, '_blank');
       }
     }
 
-    function buildPublishStateSnapshot() {
-      const clone = JSON.parse(JSON.stringify(STATE));
-      if (clone.brand._logoGhPath) { clone.brand.logo = clone.brand._logoGhPath; delete clone.brand._logoGhPath; }
-      if (clone.brand._portraitGhPath) { clone.brand.portrait = clone.brand._portraitGhPath; delete clone.brand._portraitGhPath; }
-      if (clone.bg._loopGhPath) {
-        const cfg = typeof getGhConfig === 'function' ? getGhConfig() : null;
-        const targetPath = (cfg?.path || 'index.html');
-        const dirPrefix = targetPath.includes('/') ? targetPath.slice(0, targetPath.lastIndexOf('/') + 1) : '';
-        const rel = String(clone.bg._loopGhPath).replace(/^\/+/, '');
-        clone.bg.loopVideoUrl = rel.startsWith(dirPrefix) ? rel : (dirPrefix + rel);
-        delete clone.bg._loopGhPath;
-      }
-      (clone.showcase || []).forEach((w) => {
-        if (w._ghPath) { w.src = w._ghPath; if (w.type === 'photo') w.poster = w._ghPath; delete w._ghPath; }
-      });
-      // Map & sanitize all future store plans (Gift Shop, Sarees, Custom Plans)
-      (clone.futurePlans?.plans || []).forEach((pl) => {
-        (pl.products || []).forEach((p) => {
-          if (p._ghPath) { p.image = p._ghPath; delete p._ghPath; }
-          if (String(p.image || '').startsWith('blob:')) p.image = '';
-        });
-      });
-      // Mirror Gift Shop safely
-      const gift = (clone.futurePlans?.plans || []).find((p) => p.id === 'gift-studio');
-      if (gift) {
-        clone.shop = { enabled: !!gift.enabled, theme: gift.theme, title: gift.title, banner: gift.banner, tagline: gift.tagline, currency: gift.currency || '₹', products: gift.products || [] };
-      }
-      // Never bake temporary blob: URLs
-      if (String(clone.brand.logo || '').startsWith('blob:')) clone.brand.logo = '';
-      if (String(clone.brand.portrait || '').startsWith('blob:')) clone.brand.portrait = '';
-      if (String(clone.bg.loopVideoUrl || '').startsWith('blob:')) { clone.bg.loopVideoUrl = ''; clone.bg.loopVideoEnabled = false; }
-      (clone.showcase || []).forEach((w) => {
-        if (String(w.src || '').startsWith('blob:')) w.src = '';
-        if (String(w.poster || '').startsWith('blob:')) w.poster = '';
-      });
-      return clone;
-    }
-
-    function applyBakedHeadAndBodyTags(html, snap) {
-      // Bake meta title & theme-color
-      const brandName = snap.brand?.name || 'MS CREATION';
-      const subBrand = snap.brand?.subBrand || 'MR.SHADOW EDITS';
-      const owner = snap.brand?.owner || 'Mishavel';
-      html = html.replace(/<title>[\s\S]*?<\/title>/i, `<title>${escHtml(brandName)} | ${escHtml(subBrand)} — By ${escHtml(owner)}</title>`);
-
-      const gm = snap.godMode?.active && snap.godMode.active !== 'off' ? GOD_MODES[snap.godMode.active] : null;
-      const bakedObs = gm ? gm.obsidian : ((snap.theme?.useDefault !== false && !snap.adapt?.enabled) ? '#0A0A0D' : (snap.theme?.obsidian || '#0A0A0D'));
-      html = html.replace(/(<meta name="theme-color" content=")[^"]*(")/i, `$1${bakedObs}$2`);
-
-      // Bake God Mode CSS & Font Link directly (zero flicker on load)
-      const gmFontHref = (gm && (snap.godMode?.customPacks?.[snap.godMode.active]?.fontHref || gm.fontHref)) || '';
-      const gmCssText = ((gm && (snap.godMode?.customPacks?.[snap.godMode.active]?.customCss || gm.customCss)) || '').replace(/<\/style/gi, '<\\/style');
-      html = html.replace(/(<link id="godModeFontLink" rel="stylesheet" href=")[^"]*(")/i, `$1${escHtml(gmFontHref)}$2`);
-      html = html.replace(/(<style id="godModeCustomCss">)[\s\S]*?(<\/style>)/i, (_, o, c) => o + gmCssText + c);
-
-      // Bake Global HTML Adapt CSS & Google Font directly into committed index.html
-      const adaptCssParts = [];
-      if (snap.adapt?.enabled && snap.adapt?.customCss) adaptCssParts.push(snap.adapt.customCss);
-      (snap.adapt?.modules || []).filter((m) => m && m.enabled && m.css && m.renderMode !== 'iframe').forEach((m) => {
-        adaptCssParts.push(`/* Module: ${m.title || m.id} */\n${m.css}`);
-      });
-      const bakedAdaptCss = adaptCssParts.join('\n\n').replace(/<\/style/gi, '<\\/style');
-      const bakedAdaptFont = (snap.adapt?.enabled && snap.adapt?.customFontHref) ? snap.adapt.customFontHref : '';
-      html = html.replace(/(<link id="adaptedFontLink" rel="stylesheet" href=")[^"]*(")/i, `$1${escHtml(bakedAdaptFont)}$2`);
-      html = html.replace(/(<style id="adaptedCustomCss">)[\s\S]*?(<\/style>)/i, (_, o, c) => o + bakedAdaptCss + c);
-
-      // Bake public body classes cleanly (NEVER admin-mode)
-      const bodyClasses = ['antialiased', 'selection:bg-crimson', 'selection:text-crisp'];
-      if (gm) {
-        bodyClasses.push(`god-${snap.godMode.active}`);
-        if (snap.godMode.active === 'anime') bodyClasses.push(`anime-sub-${snap.godMode.animeSub || 'fusion'}`);
-        if (snap.godMode.fxEnabled !== false) bodyClasses.push('gm-fx-on');
-      }
-      html = html.replace(/<body[^>]*class="[^"]*"/i, `<body class="${bodyClasses.join(' ')}"`);
-      return html;
-    }
-
-    async function getCleanHtmlWithBakedState(existingGitHubHtml) {
-      const snap = buildPublishStateSnapshot();
-      const safeJson = JSON.stringify(snap, null, 2).replace(/<\/script/gi, '<\\/script');
-      let html = existingGitHubHtml || '';
-      if (!html && location.protocol.startsWith('http')) {
-        const res = await fetch(location.href, { cache: 'no-store' });
-        if (res.ok) html = await res.text();
-      }
-      if (!html) {
-        const cloneDoc = document.documentElement.cloneNode(true);
-        const body = cloneDoc.querySelector('body');
-        if (body) body.classList.remove('admin-mode');
-        cloneDoc.querySelector('#designStudioDrawer')?.classList.remove('drawer-open');
-        cloneDoc.querySelector('#studioManagerModal')?.classList.add('hidden');
-        cloneDoc.querySelector('#studioKeyModal')?.classList.add('hidden');
-        html = '<!DOCTYPE html>\n' + cloneDoc.outerHTML;
-      }
-      const rx = /(<script\s+id="studio-baked-config"\s+type="application\/json">)([\s\S]*?)(<\/script>)/i;
-      if (rx.test(html)) html = html.replace(rx, (_, o, __, c) => o + '\n' + safeJson + '\n' + c);
-      html = applyBakedHeadAndBodyTags(html, snap);
-      return html;
-    }
-
-    async function pushAllToGitHub(silent = false) {
-      if (GH_PUSH_LOCK) return;
-      const cfg = getGhConfig();
-      const stEl = document.getElementById('ghSyncStatus');
-      if (!cfg.owner || !cfg.repo || !cfg.token) {
-        if (!silent) { openStudioManager('github'); showToast('Enter GitHub Owner, Repo & Token first!'); }
-        return;
-      }
-      GH_PUSH_LOCK = true;
-      try {
-        if (stEl) stEl.textContent = 'Syncing assets & index.html to GitHub...';
-        if (!silent) showToast('Pushing changes to GitHub...');
-
-        const targetPath = cfg.path || 'index.html';
-        const dirPrefix = targetPath.includes('/') ? targetPath.slice(0, targetPath.lastIndexOf('/') + 1) : '';
-
-        // 1. Upload pending binary assets first
-        for (const [ghPath, file] of [...DRAFT_ASSETS.entries()]) {
-          const buf = await file.arrayBuffer();
-          await ghPutFile(cfg, dirPrefix + ghPath, arrayBufToBase64(buf), `Studio upload: ${ghPath}`);
-          DRAFT_ASSETS.delete(ghPath);
-        }
-
-        // 2. Fetch fresh index.html directly from GitHub API to avoid stale CDN overwrites
-        const existingInfo = await ghGetFile(cfg, targetPath);
-        const existingHtml = existingInfo?.content ? base64ToUtf8(existingInfo.content) : '';
-        const updatedHtml = await getCleanHtmlWithBakedState(existingHtml);
-        const res = await ghPutFile(cfg, targetPath, utf8ToBase64(updatedHtml), `Studio live update (${new Date().toISOString().slice(0,16)})`, existingInfo?.sha);
-
-        // Persist committed repo paths back into local STATE cleanly
-        const committedSnap = buildPublishStateSnapshot();
-        if (committedSnap.bg?.loopVideoUrl) {
-          STATE.bg.loopVideoUrl = committedSnap.bg.loopVideoUrl;
-          delete STATE.bg._loopGhPath;
-        }
-        saveState(false);
-        applyThemeAndBg();
-        const shortSha = res?.commit?.sha?.slice(0, 7) || 'OK';
-        if (stEl) stEl.textContent = `✓ Live synced (${shortSha}) at ${new Date().toLocaleTimeString()} — GitHub Pages updates in ~30–90s.`;
-        showToast(`✓ Pushed to GitHub (${shortSha})! Live for everyone shortly.`);
-      } catch (err) {
-        if (stEl) stEl.textContent = `Error: ${err.message}`;
-        showToast(`GitHub sync failed: ${err.message}`);
-      } finally {
-        GH_PUSH_LOCK = false;
-      }
-    }
-
-    async function downloadUpdatedHtml() {
-      const html = await getCleanHtmlWithBakedState('');
+    function downloadUpdatedHtml() {
+      const html = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
       const a = document.createElement('a');
       a.href = URL.createObjectURL(new Blob([html], { type: 'text/html' }));
       a.download = 'index.html';
       a.click();
-      showToast('Downloaded updated index.html!');
+      showToast('Downloaded index.html!');
     }
 
-    /* KEYBOARD SHORTCUTS */
-    document.addEventListener('keydown', (e) => {
-      const tag = (document.activeElement?.tagName || '').toLowerCase();
-      if (tag === 'input' || tag === 'textarea' || tag === 'select') return;
-      if (e.ctrlKey && e.key.toLowerCase() === 'm') {
-        e.preventDefault();
-        openStudioManager('media');
-      }
-      // God Mode Shortcuts (Alt+1/2/3/0 or Ctrl+Shift+1/2/3/0)
-      if ((e.altKey || (e.ctrlKey && e.shiftKey)) && (IS_ADMIN || STATE.godMode?.allowVisitorKeys !== false)) {
-        if (e.key === '1') { e.preventDefault(); toggleGodMode('marvel'); return; }
-        if (e.key === '2') { e.preventDefault(); toggleGodMode('anime'); return; }
-        if (e.key === '3') { e.preventDefault(); toggleGodMode('cyber'); return; }
-        if (e.key === '4') { e.preventDefault(); toggleGodMode('disney'); return; }
-        if (e.key === '0') { e.preventDefault(); setGodMode('off'); return; }
-      }
-      if (e.ctrlKey && e.shiftKey && e.key.toLowerCase() === 'k') {
-        e.preventDefault();
-        openKeyOrStudio();
-      }
-      if (e.key === 'Escape') {
-        closeLightbox();
-        toggleGiftCart(false);
-        document.getElementById('navShopsMenu')?.classList.add('hidden');
-        document.getElementById('studioManagerModal').classList.add('hidden');
-        document.getElementById('studioKeyModal').classList.add('hidden');
-      }
-    });
+    function finishCinemaIntro(skipped) {
+      const el = document.getElementById('cinemaIntro');
+      if (!el) return;
+      el.classList.add('intro-exit');
+      setTimeout(() => el.classList.add('intro-gone'), skipped ? 180 : 500);
+    }
+    function replayIntro() {
+      const el = document.getElementById('cinemaIntro');
+      if (!el) return;
+      el.classList.remove('intro-gone', 'intro-exit');
+      setTimeout(() => finishCinemaIntro(false), STATE.intro?.durationMs || 3200);
+    }
 
-    document.addEventListener('click', (e) => {
-      const dd = document.getElementById('navShopsDropdown');
-      const mn = document.getElementById('navShopsMenu');
-      if (mn && dd && !dd.contains(e.target)) mn.classList.add('hidden');
-    });
+    function initScrollFx() {
+      const ph = document.getElementById('scrollPlayhead');
+      window.addEventListener('scroll', () => {
+        const d = document.documentElement.scrollHeight - window.innerHeight;
+        if (ph) ph.style.width = (d > 0 ? (window.scrollY / d) * 100 : 0) + '%';
+      }, { passive: true });
+      const secs = document.querySelectorAll('.kf-reveal');
+      if ('IntersectionObserver' in window) {
+        const io = new IntersectionObserver((entries) => {
+          entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('kf-visible'); io.unobserve(e.target); } });
+        }, { threshold: 0.05 });
+        secs.forEach((s) => { s.classList.add('kf-pending'); io.observe(s); });
+        setTimeout(() => secs.forEach((s) => s.classList.add('kf-visible')), 900);
+      }
+    }
 
-    /* INIT (Resilient: every module isolated so intro never freezes) */
     function init() {
-      const steps = [
-        applyThemeAndBg, renderBrand, renderServices, renderTools, renderShowcase,
-        initBeforeAfterLab, renderPackages, renderFuturePlans, renderHighlights,
-        updateQuoteEstimate, initLivelyCanvas, initGodModeCanvas, initClimateCanvas, initScrollFx, runIntro
-      ];
-      steps.forEach((fn) => {
-        try { fn(); } catch (err) { console.error('Studio init error in', fn.name, err); }
-      });
-      const bgVidEl = document.getElementById('bgLoopVideo');
-      if (bgVidEl && !bgVidEl.dataset.errBound) {
-        bgVidEl.dataset.errBound = '1';
-        bgVidEl.addEventListener('error', () => {
-          if (IS_ADMIN) showToast('Loop video failed to load — use MP4 (H.264) & Push Live.');
-        });
-      }
-            if (STATE.climate?.enabled && STATE.climate?.liveWeather) {
-        setTimeout(() => { try { fetchLiveWeatherClimate(false); } catch {} }, 1200);
-      }
-      // Hard fail-safe: guarantee intro closes even if timers/animations misfire
-      setTimeout(() => {
-        const el = document.getElementById('cinemaIntro');
-        if (el && !el.classList.contains('intro-gone')) {
-          el.classList.add('intro-exit', 'intro-gone');
-        }
-      }, 6800);
+      renderBrand(); renderServices(); renderShowcase(); renderPackages(); initScrollFx();
+      setTimeout(() => finishCinemaIntro(false), STATE.intro?.durationMs || 3000);
+      setTimeout(() => document.getElementById('cinemaIntro')?.classList.add('intro-gone'), 6500);
     }
-    if (document.readyState === 'loading') {
-      document.addEventListener('DOMContentLoaded', init);
-    } else {
-      init();
-    }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
   </script>
 </body>
 </html>
