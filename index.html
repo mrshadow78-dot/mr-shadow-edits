@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="theme-color" content="#0A0A0D" />
+  <meta name="theme-color" content="#060512" />
   <title>MS CREATION | MR.SHADOW EDITS — By Mishavel</title>
   <meta name="description" content="MS CREATION (MR.SHADOW EDITS) by Mishavel — High-Retention Reels, YouTube Editing, Wedding & Anniversary Memories, AI VFX & Graphic Design." />
   <meta property="og:title" content="MS CREATION | MR.SHADOW EDITS — By Mishavel" />
@@ -77,7 +77,7 @@
     }
   ],
   "theme": {
-    "useDefault": false,
+    "useDefault": true,
     "obsidian": "#0A0A0D",
     "navy": "#101D38",
     "crimson": "#D91E36",
@@ -120,12 +120,12 @@
     "shutters": true
   },
   "adapt": {
-    "enabled": true,
-    "title": "Adapted Global Design",
-    "customCss": ":root {\n      --bg-obsidian: #0A0A0D;\n      --bg-navy: #101D38;\n      --accent-crimson: #D91E36;\n      --accent-gold: #E2B43B;\n      --text-main: #f4f6fb;\n      --text-muted: #c2cad8;\n      --glass-border: rgba(255, 255, 255, 0.14);\n    }\n\n    * { box-sizing: border-box; margin: 0; padding: 0; }\n\n    body {\n      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;\n      background: radial-gradient(circle at top right, #101D38 0%, #0A0A0D 60%);\n      color: var(--text-main);\n      min-height: 100vh;\n      padding-bottom: 60px;\n    }\n\n    /* Header */\n    header {\n      text-align: center;\n      padding: 46px 20px 28px;\n      border-bottom: 1px solid var(--glass-border);\n    }\n    header h1 {\n      font-size: clamp(28px, 5vw, 44px);\n      letter-spacing: 2px;\n      background: linear-gradient(90deg, #fff, var(--accent-gold), #fff);\n      -webkit-background-clip: text;\n      -webkit-text-fill-color: transparent;\n    }\n    header p {\n      color: var(--accent-gold);\n      font-size: 14px;\n      letter-spacing: 3px;\n      margin-top: 6px;\n      text-transform: uppercase;\n    }\n    .sub-name {\n      color: var(--text-muted);\n      font-size: 12px;\n      margin-top: 6px;\n      letter-spacing: 2px;\n    }\n\n    /* Container */\n    .showcase-container {\n      max-width: 1120px;\n      margin: 36px auto;\n      padding: 0 20px;\n      display: grid;\n      gap: 32px;\n    }\n\n    /* Highlight Card */\n    .highlight-card {\n      display: grid;\n      grid-template-columns: 1.15fr 1fr;\n      gap: 26px;\n      background: linear-gradient(135deg, rgba(16, 29, 56, 0.88), rgba(10, 10, 13, 0.96));\n      border: 1.5px solid var(--accent-gold);\n      border-radius: 18px;\n      padding: 22px;\n      box-shadow: 0 0 30px rgba(226, 180, 59, 0.16);\n      backdrop-filter: blur(12px);\n      align-items: center;\n    }\n\n    .highlight-card.reverse {\n      grid-template-columns: 1fr 1.15fr;\n    }\n\n    .media-box {\n      position: relative;\n      border-radius: 14px;\n      overflow: hidden;\n      border: 1px solid var(--glass-border);\n      background: #000;\n      aspect-ratio: 16 / 9;\n    }\n    .media-box video {\n      width: 100%;\n      height: 100%;\n      object-fit: cover;\n      display: block;\n    }\n\n    .badge {\n      display: inline-block;\n      background: linear-gradient(90deg, var(--accent-crimson), var(--accent-gold));\n      color: #fff;\n      font-size: 11px;\n      font-weight: 700;\n      letter-spacing: 1.5px;\n      padding: 5px 12px;\n      border-radius: 20px;\n      margin-bottom: 12px;\n      text-transform: uppercase;\n    }\n\n    .card-content h2 {\n      color: var(--accent-gold);\n      font-size: 24px;\n      margin-bottom: 12px;\n    }\n    .card-content p {\n      color: var(--text-muted);\n      font-size: 14.5px;\n      line-height: 1.68;\n      margin-bottom: 10px;\n    }\n    .card-content p:last-child { margin-bottom: 0; }\n\n    /* Cinematic Card */\n    .cinematic-card {\n      background: rgba(16, 29, 56, 0.58);\n      border: 1.5px solid rgba(217, 30, 54, 0.7);\n      border-radius: 18px;\n      padding: 22px;\n      box-shadow: 0 0 28px rgba(217, 30, 54, 0.18);\n      backdrop-filter: blur(12px);\n    }\n    .cinematic-header {\n      display: flex;\n      justify-content: space-between;\n      align-items: center;\n      margin-bottom: 14px;\n      flex-wrap: wrap;\n      gap: 10px;\n    }\n    .cinematic-header h2 { font-size: 22px; color: #fff; }\n    .tag-pill {\n      font-size: 11px;\n      color: var(--accent-gold);\n      border: 1px solid var(--accent-gold);\n      padding: 4px 12px;\n      border-radius: 14px;\n      letter-spacing: 1px;\n    }\n    .cinematic-card p {\n      color: var(--text-muted);\n      font-size: 14.5px;\n      line-height: 1.68;\n      margin-top: 14px;\n    }\n\n    /* Customize Floating Button */\n    .studio-fab {\n      position: fixed;\n      bottom: 22px;\n      right: 22px;\n      background: linear-gradient(135deg, var(--accent-crimson), var(--accent-gold));\n      color: #fff;\n      border: none;\n      border-radius: 50px;\n      padding: 12px 18px;\n      font-weight: 700;\n      font-size: 13px;\n      cursor: pointer;\n      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.5);\n      z-index: 999;\n    }\n\n    /* Admin Modal (Ctrl+M) */\n    .modal-overlay {\n      position: fixed;\n      inset: 0;\n      background: rgba(5, 6, 10, 0.85);\n      backdrop-filter: blur(8px);\n      display: none;\n      align-items: center;\n      justify-content: center;\n      z-index: 1000;\n      padding: 16px;\n    }\n    .modal-overlay.active { display: flex; }\n\n    .modal-panel {\n      background: #101D38;\n      border: 1.5px solid var(--accent-gold);\n      border-radius: 18px;\n      width: 100%;\n      max-width: 580px;\n      max-height: 90vh;\n      overflow-y: auto;\n      padding: 24px;\n    }\n    .modal-panel h3 {\n      color: var(--accent-gold);\n      margin-bottom: 16px;\n      display: flex;\n      justify-content: space-between;\n      align-items: center;\n    }\n    .close-btn {\n      background: none;\n      border: none;\n      color: #fff;\n      font-size: 22px;\n      cursor: pointer;\n    }\n    .form-group { margin-bottom: 14px; }\n    .form-group label {\n      display: block;\n      font-size: 12px;\n      color: var(--accent-gold);\n      margin-bottom: 5px;\n      letter-spacing: 0.5px;\n    }\n    .form-group input,\n    .form-group select,\n    .form-group textarea {\n      width: 100%;\n      padding: 9px 12px;\n      border-radius: 8px;\n      border: 1px solid var(--glass-border);\n      background: #0A0A0D;\n      color: #fff;\n      font-size: 13px;\n    }\n    .form-group textarea { min-height: 68px; resize: vertical; }\n    .save-btn {\n      width: 100%;\n      padding: 12px;\n      border: none;\n      border-radius: 10px;\n      background: linear-gradient(90deg, var(--accent-crimson), var(--accent-gold));\n      color: #fff;\n      font-weight: 700;\n      cursor: pointer;\n      margin-top: 8px;\n    }\n\n    @media (max-width: 780px) {\n      .highlight-card,\n      .highlight-card.reverse { grid-template-columns: 1fr; }\n    }",
-    "customHtml": "<header>\n    <h1>MS CREATION</h1>\n    <p>MR.SHADOW EDITS</p>\n    <div class=\"sub-name\">MISHAVEL • VIDEO EDITING & AI VFX</div>\n  </header>\n\n  <main class=\"showcase-container\">\n\n    <!-- Highlight 1 (2 Paragraphs + Video & Thumbnail) -->\n    <section class=\"highlight-card\">\n      <div class=\"media-box\">\n        <video id=\"vid-h1\" controls preload=\"metadata\" poster=\"https://images.pexels.com/photos/257904/pexels-photo-257904.jpeg?auto=compress&cs=tinysrgb&w=1200\">\n          <source id=\"src-h1\" src=\"https://assets.mixkit.co/videos/preview/mixkit-editing-a-video-on-a-computer-41878-large.mp4\" type=\"video/mp4\" />\n        </video>\n      </div>\n      <div class=\"card-content\">\n        <span class=\"badge\">★ Highlight 01</span>\n        <h2 id=\"title-h1\">High-Retention Signature Edit</h2>\n        <p id=\"p1-h1\">\n          Crisp beat-sync cuts, optical-flow speed ramps, and precision keyframe motion built to grab attention within the first two seconds of any Reel or YouTube video.\n        </p>\n        <p id=\"p2-h1\">\n          Every transition is custom-timed to the background score so the pacing feels smooth, punchy, and naturally engaging from start to finish.\n        </p>\n      </div>\n    </section>\n\n    <!-- Highlight 2 (2 Paragraphs + Video & Thumbnail) -->\n    <section class=\"highlight-card reverse\">\n      <div class=\"card-content\">\n        <span class=\"badge\">★ Highlight 02</span>\n        <h2 id=\"title-h2\">AI VFX & Creative Storytelling</h2>\n        <p id=\"p1-h2\">\n          Combining CapCut mastery, DaVinci Resolve color workflows, and AI visual effects to turn simple footage into high-impact promotional stories and brand intros.\n        </p>\n        <p id=\"p2-h2\">\n          Ideal for store openings, product launches, wedding memories, and creators who want a bold visual identity that stands out on mobile feeds.\n        </p>\n      </div>\n      <div class=\"media-box\">\n        <video id=\"vid-h2\" controls preload=\"metadata\" poster=\"https://images.pexels.com/photos/2608517/pexels-photo-2608517.jpeg?auto=compress&cs=tinysrgb&w=1200\">\n          <source id=\"src-h2\" src=\"https://assets.mixkit.co/videos/preview/mixkit-man-holding-neon-light-1238-large.mp4\" type=\"video/mp4\" />\n        </video>\n      </div>\n    </section>\n\n    <!-- Cinematic Edit Section -->\n    <section class=\"cinematic-card\">\n      <div class=\"cinematic-header\">\n        <h2 id=\"title-cine\">Cinematic Edit</h2>\n        <span class=\"tag-pill\">4K • Color Graded • Sound Design</span>\n      </div>\n      <div class=\"media-box\">\n        <video id=\"vid-cine\" controls preload=\"metadata\" poster=\"https://images.pexels.com/photos/3945317/pexels-photo-3945317.jpeg?auto=compress&cs=tinysrgb&w=1200\">\n          <source id=\"src-cine\" src=\"https://assets.mixkit.co/videos/preview/mixkit-cinematic-shot-of-a-dark-street-at-night-41576-large.mp4\" type=\"video/mp4\" />\n        </video>\n      </div>\n      <p id=\"p1-cine\">\n        Moody theatrical lighting, rich shadow contrast, and layered atmospheric sound design crafted to give raw clips a dramatic big-screen look.\n      </p>\n      <p id=\"p2-cine\">\n        Designed with film-style transitions and clean framing so every frame holds emotion and clarity on both mobile and desktop screens.\n      </p>\n    </section>\n\n  </main>\n\n  <!-- Floating Customize Button -->\n  <button class=\"studio-fab\" onclick=\"openModal()\">⚙ Customize (Ctrl+M)</button>\n\n  <!-- Customize Modal -->\n  <div class=\"modal-overlay\" id=\"adminModal\">\n    <div class=\"modal-panel\">\n      <h3>\n        Studio Customize Panel\n        <button class=\"close-btn\" onclick=\"closeModal()\">&times;</button>\n      </h3>\n\n      <div class=\"form-group\">\n        <label>Select Card to Edit</label>\n        <select id=\"cardSelect\" onchange=\"loadCardFields()\">\n          <option value=\"h1\">Highlight 01 (Signature Edit)</option>\n          <option value=\"h2\">Highlight 02 (AI VFX & Storytelling)</option>\n          <option value=\"cine\">Cinematic Edit</option>\n        </select>\n      </div>\n\n      <div class=\"form-group\">\n        <label>Title</label>\n        <input type=\"text\" id=\"inputTitle\" />\n      </div>\n\n      <div class=\"form-group\">\n        <label>Paragraph 1</label>\n        <textarea id=\"inputP1\"></textarea>\n      </div>\n\n      <div class=\"form-group\">\n        <label>Paragraph 2</label>\n        <textarea id=\"inputP2\"></textarea>\n      </div>\n\n      <div class=\"form-group\">\n        <label>Thumbnail URL (or Upload Image Below)</label>\n        <input type=\"text\" id=\"inputThumbUrl\" placeholder=\"https://... or images/thumb.jpg\" />\n        <input type=\"file\" id=\"inputThumbFile\" accept=\"image/*\" style=\"margin-top:6px;\" />\n      </div>\n\n      <div class=\"form-group\">\n        <label>Video URL (or Upload MP4 Below)</label>\n        <input type=\"text\" id=\"inputVideoUrl\" placeholder=\"https://... or videos/edit.mp4\" />\n        <input type=\"file\" id=\"inputVideoFile\" accept=\"video/*\" style=\"margin-top:6px;\" />\n      </div>\n\n      <button class=\"save-btn\" onclick=\"applyChanges()\">Apply Changes</button>\n    </div>\n  </div>",
+    "enabled": false,
+    "title": "",
+    "customCss": "",
+    "customHtml": "",
     "customFontHref": "",
-    "placement": "before-showcase",
+    "placement": "before-book",
     "renderMode": "seamless",
     "sanitizeHtml": true,
     "modules": []
@@ -485,7 +485,7 @@
     "lon": 77.9826
   },
   "godMode": {
-    "active": "off",
+    "active": "anime",
     "animeSub": "fusion",
     "allowVisitorKeys": true,
     "fxEnabled": true,
@@ -1872,247 +1872,9 @@
   <link id="godModeFontLink" rel="stylesheet" href="" />
   <style id="godModeCustomCss"></style>
   <link id="adaptedFontLink" rel="stylesheet" href="" />
-  <style id="adaptedCustomCss">:root {
-      --bg-obsidian: #0A0A0D;
-      --bg-navy: #101D38;
-      --accent-crimson: #D91E36;
-      --accent-gold: #E2B43B;
-      --text-main: #f4f6fb;
-      --text-muted: #c2cad8;
-      --glass-border: rgba(255, 255, 255, 0.14);
-    }
-
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-
-    body {
-      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
-      background: radial-gradient(circle at top right, #101D38 0%, #0A0A0D 60%);
-      color: var(--text-main);
-      min-height: 100vh;
-      padding-bottom: 60px;
-    }
-
-    /* Header */
-    header {
-      text-align: center;
-      padding: 46px 20px 28px;
-      border-bottom: 1px solid var(--glass-border);
-    }
-    header h1 {
-      font-size: clamp(28px, 5vw, 44px);
-      letter-spacing: 2px;
-      background: linear-gradient(90deg, #fff, var(--accent-gold), #fff);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-    header p {
-      color: var(--accent-gold);
-      font-size: 14px;
-      letter-spacing: 3px;
-      margin-top: 6px;
-      text-transform: uppercase;
-    }
-    .sub-name {
-      color: var(--text-muted);
-      font-size: 12px;
-      margin-top: 6px;
-      letter-spacing: 2px;
-    }
-
-    /* Container */
-    .showcase-container {
-      max-width: 1120px;
-      margin: 36px auto;
-      padding: 0 20px;
-      display: grid;
-      gap: 32px;
-    }
-
-    /* Highlight Card */
-    .highlight-card {
-      display: grid;
-      grid-template-columns: 1.15fr 1fr;
-      gap: 26px;
-      background: linear-gradient(135deg, rgba(16, 29, 56, 0.88), rgba(10, 10, 13, 0.96));
-      border: 1.5px solid var(--accent-gold);
-      border-radius: 18px;
-      padding: 22px;
-      box-shadow: 0 0 30px rgba(226, 180, 59, 0.16);
-      backdrop-filter: blur(12px);
-      align-items: center;
-    }
-
-    .highlight-card.reverse {
-      grid-template-columns: 1fr 1.15fr;
-    }
-
-    .media-box {
-      position: relative;
-      border-radius: 14px;
-      overflow: hidden;
-      border: 1px solid var(--glass-border);
-      background: #000;
-      aspect-ratio: 16 / 9;
-    }
-    .media-box video {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    .badge {
-      display: inline-block;
-      background: linear-gradient(90deg, var(--accent-crimson), var(--accent-gold));
-      color: #fff;
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 1.5px;
-      padding: 5px 12px;
-      border-radius: 20px;
-      margin-bottom: 12px;
-      text-transform: uppercase;
-    }
-
-    .card-content h2 {
-      color: var(--accent-gold);
-      font-size: 24px;
-      margin-bottom: 12px;
-    }
-    .card-content p {
-      color: var(--text-muted);
-      font-size: 14.5px;
-      line-height: 1.68;
-      margin-bottom: 10px;
-    }
-    .card-content p:last-child { margin-bottom: 0; }
-
-    /* Cinematic Card */
-    .cinematic-card {
-      background: rgba(16, 29, 56, 0.58);
-      border: 1.5px solid rgba(217, 30, 54, 0.7);
-      border-radius: 18px;
-      padding: 22px;
-      box-shadow: 0 0 28px rgba(217, 30, 54, 0.18);
-      backdrop-filter: blur(12px);
-    }
-    .cinematic-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 14px;
-      flex-wrap: wrap;
-      gap: 10px;
-    }
-    .cinematic-header h2 { font-size: 22px; color: #fff; }
-    .tag-pill {
-      font-size: 11px;
-      color: var(--accent-gold);
-      border: 1px solid var(--accent-gold);
-      padding: 4px 12px;
-      border-radius: 14px;
-      letter-spacing: 1px;
-    }
-    .cinematic-card p {
-      color: var(--text-muted);
-      font-size: 14.5px;
-      line-height: 1.68;
-      margin-top: 14px;
-    }
-
-    /* Customize Floating Button */
-    .studio-fab {
-      position: fixed;
-      bottom: 22px;
-      right: 22px;
-      background: linear-gradient(135deg, var(--accent-crimson), var(--accent-gold));
-      color: #fff;
-      border: none;
-      border-radius: 50px;
-      padding: 12px 18px;
-      font-weight: 700;
-      font-size: 13px;
-      cursor: pointer;
-      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.5);
-      z-index: 999;
-    }
-
-    /* Admin Modal (Ctrl+M) */
-    .modal-overlay {
-      position: fixed;
-      inset: 0;
-      background: rgba(5, 6, 10, 0.85);
-      backdrop-filter: blur(8px);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      z-index: 1000;
-      padding: 16px;
-    }
-    .modal-overlay.active { display: flex; }
-
-    .modal-panel {
-      background: #101D38;
-      border: 1.5px solid var(--accent-gold);
-      border-radius: 18px;
-      width: 100%;
-      max-width: 580px;
-      max-height: 90vh;
-      overflow-y: auto;
-      padding: 24px;
-    }
-    .modal-panel h3 {
-      color: var(--accent-gold);
-      margin-bottom: 16px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-    .close-btn {
-      background: none;
-      border: none;
-      color: #fff;
-      font-size: 22px;
-      cursor: pointer;
-    }
-    .form-group { margin-bottom: 14px; }
-    .form-group label {
-      display: block;
-      font-size: 12px;
-      color: var(--accent-gold);
-      margin-bottom: 5px;
-      letter-spacing: 0.5px;
-    }
-    .form-group input,
-    .form-group select,
-    .form-group textarea {
-      width: 100%;
-      padding: 9px 12px;
-      border-radius: 8px;
-      border: 1px solid var(--glass-border);
-      background: #0A0A0D;
-      color: #fff;
-      font-size: 13px;
-    }
-    .form-group textarea { min-height: 68px; resize: vertical; }
-    .save-btn {
-      width: 100%;
-      padding: 12px;
-      border: none;
-      border-radius: 10px;
-      background: linear-gradient(90deg, var(--accent-crimson), var(--accent-gold));
-      color: #fff;
-      font-weight: 700;
-      cursor: pointer;
-      margin-top: 8px;
-    }
-
-    @media (max-width: 780px) {
-      .highlight-card,
-      .highlight-card.reverse { grid-template-columns: 1fr; }
-    }</style>
+  <style id="adaptedCustomCss"></style>
 </head>
-<body class="antialiased selection:bg-crimson selection:text-crisp">
+<body class="antialiased selection:bg-crimson selection:text-crisp god-anime anime-sub-fusion gm-fx-on">
 
   <div id="scrollPlayhead"></div>
 
