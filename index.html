@@ -77,7 +77,7 @@
     }
   ],
   "theme": {
-    "useDefault": true,
+    "useDefault": false,
     "obsidian": "#0A0A0D",
     "navy": "#101D38",
     "crimson": "#D91E36",
@@ -120,10 +120,10 @@
     "shutters": true
   },
   "adapt": {
-    "enabled": false,
-    "title": "",
+    "enabled": true,
+    "title": "Adapted Global Design",
     "customCss": "",
-    "customHtml": "",
+    "customHtml": "<section class=\"ms-showcase-studio\" id=\"ms-highlight-studio\">\n  <!-- Highlights Render Area -->\n  <div class=\"ms-highlight-grid\" id=\"msHighlightGrid\"></div>\n\n  <!-- Customize Highlight Video, Thumbnail & 1-2 Paragraphs -->\n  <div class=\"ms-customizer\" id=\"msCustomizerPanel\">\n    <h4>Customize Highlight &amp; Showcase Thumbnail</h4>\n\n    <div class=\"ms-form-grid\">\n      <div class=\"ms-field\">\n        <label for=\"hlSelect\">Select Highlight Slot</label>\n        <select id=\"hlSelect\"></select>\n      </div>\n\n      <div class=\"ms-field\">\n        <label for=\"hlTitle\">Highlight Title</label>\n        <input id=\"hlTitle\" type=\"text\" placeholder=\"Ex: Cinematic Edit\" />\n      </div>\n\n      <div class=\"ms-field\">\n        <label for=\"hlVideoUrl\">Highlight Video URL / Path</label>\n        <input id=\"hlVideoUrl\" type=\"text\" placeholder=\"videos/cinematic.mp4 or https://...\" />\n      </div>\n\n      <div class=\"ms-field\">\n        <label for=\"hlVideoFile\">Or Upload Highlight Video (Local Preview)</label>\n        <input id=\"hlVideoFile\" type=\"file\" accept=\"video/*\" />\n      </div>\n\n      <div class=\"ms-field\">\n        <label for=\"hlThumbUrl\">Showcase Thumbnail URL / Path</label>\n        <input id=\"hlThumbUrl\" type=\"text\" placeholder=\"images/thumb-cinematic.jpg or https://...\" />\n      </div>\n\n      <div class=\"ms-field\">\n        <label for=\"hlThumbFile\">Or Upload Showcase Thumbnail (Local Preview)</label>\n        <input id=\"hlThumbFile\" type=\"file\" accept=\"image/*\" />\n      </div>\n\n      <div class=\"ms-field full\">\n        <label for=\"hlPara1\">Paragraph 1 (Core Hook &amp; Editing Craft)</label>\n        <textarea id=\"hlPara1\" rows=\"2\"></textarea>\n      </div>\n\n      <div class=\"ms-field full\">\n        <label for=\"hlPara2\">Paragraph 2 (Optional — Outcome, Tools &amp; Delivery)</label>\n        <textarea id=\"hlPara2\" rows=\"2\"></textarea>\n      </div>\n    </div>\n\n    <div class=\"ms-actions\">\n      <button type=\"button\" class=\"ms-btn ms-btn-gold\" id=\"saveHighlightBtn\">Apply &amp; Save (Browser)</button>\n      <button type=\"button\" class=\"ms-btn ms-btn-red\" id=\"addHighlightBtn\">+ New Highlight</button>\n      <button type=\"button\" class=\"ms-btn ms-btn-ghost\" id=\"exportJsonBtn\">Export Config JSON</button>\n    </div>\n\n    <textarea class=\"ms-output\" id=\"msConfigExport\" readonly placeholder=\"Exported highlight config will appear here...\"></textarea>\n  </div>\n</section>",
     "customFontHref": "",
     "placement": "before-book",
     "renderMode": "seamless",
