@@ -6263,5 +6263,64 @@
       init();
     }
   </script>
+  <section class="ms-showcase-studio" id="ms-highlight-studio">
+  <!-- Highlights Render Area -->
+  <div class="ms-highlight-grid" id="msHighlightGrid"></div>
+
+  <!-- Customize Highlight Video, Thumbnail & 1-2 Paragraphs -->
+  <div class="ms-customizer" id="msCustomizerPanel">
+    <h4>Customize Highlight &amp; Showcase Thumbnail</h4>
+
+    <div class="ms-form-grid">
+      <div class="ms-field">
+        <label for="hlSelect">Select Highlight Slot</label>
+        <select id="hlSelect"></select>
+      </div>
+
+      <div class="ms-field">
+        <label for="hlTitle">Highlight Title</label>
+        <input id="hlTitle" type="text" placeholder="Ex: Cinematic Edit" />
+      </div>
+
+      <div class="ms-field">
+        <label for="hlVideoUrl">Highlight Video URL / Path</label>
+        <input id="hlVideoUrl" type="text" placeholder="videos/cinematic.mp4 or https://..." />
+      </div>
+
+      <div class="ms-field">
+        <label for="hlVideoFile">Or Upload Highlight Video (Local Preview)</label>
+        <input id="hlVideoFile" type="file" accept="video/*" />
+      </div>
+
+      <div class="ms-field">
+        <label for="hlThumbUrl">Showcase Thumbnail URL / Path</label>
+        <input id="hlThumbUrl" type="text" placeholder="images/thumb-cinematic.jpg or https://..." />
+      </div>
+
+      <div class="ms-field">
+        <label for="hlThumbFile">Or Upload Showcase Thumbnail (Local Preview)</label>
+        <input id="hlThumbFile" type="file" accept="image/*" />
+      </div>
+
+      <div class="ms-field full">
+        <label for="hlPara1">Paragraph 1 (Core Hook &amp; Editing Craft)</label>
+        <textarea id="hlPara1" rows="2"></textarea>
+      </div>
+
+      <div class="ms-field full">
+        <label for="hlPara2">Paragraph 2 (Optional — Outcome, Tools &amp; Delivery)</label>
+        <textarea id="hlPara2" rows="2"></textarea>
+      </div>
+    </div>
+
+    <div class="ms-actions">
+      <button type="button" class="ms-btn ms-btn-gold" id="saveHighlightBtn">Apply &amp; Save (Browser)</button>
+      <button type="button" class="ms-btn ms-btn-red" id="addHighlightBtn">+ New Highlight</button>
+      <button type="button" class="ms-btn ms-btn-ghost" id="exportJsonBtn">Export Config JSON</button>
+    </div>
+
+    <textarea class="ms-output" id="msConfigExport" readonly placeholder="Exported highlight config will appear here..."></textarea>
+  </div>
+</section>
 </body>
 </html>
