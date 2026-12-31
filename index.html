@@ -122,7 +122,7 @@
   "adapt": {
     "enabled": true,
     "title": "Adapted Global Design",
-    "customCss": "",
+    "customCss": ".ms-showcase-studio {\n  max-width: 1140px;\n  margin: 36px auto;\n  padding: 0 18px;\n  color: #f3f5fa;\n  font-family: system-ui, -apple-system, sans-serif;\n}\n\n.ms-highlight-grid {\n  display: grid;\n  gap: 24px;\n}\n\n.ms-highlight-card {\n  display: grid;\n  grid-template-columns: 1.15fr 1fr;\n  gap: 22px;\n  background: linear-gradient(145deg, rgba(16, 29, 56, 0.92), rgba(10, 10, 13, 0.97));\n  border: 1.5px solid #E2B43B;\n  border-radius: 18px;\n  padding: 20px;\n  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);\n}\n\n.ms-media-box {\n  position: relative;\n  border-radius: 12px;\n  overflow: hidden;\n  border: 1px solid rgba(226, 180, 59, 0.35);\n  background: #050507;\n  aspect-ratio: 16 / 9;\n}\n\n.ms-media-box video {\n  width: 100%;\n  height: 100%;\n  object-fit: cover;\n  display: block;\n}\n\n.ms-thumb-chip {\n  position: absolute;\n  top: 10px;\n  left: 10px;\n  background: rgba(10, 10, 13, 0.82);\n  border: 1px solid rgba(255, 255, 255, 0.22);\n  color: #E2B43B;\n  font-size: 11px;\n  padding: 4px 10px;\n  border-radius: 999px;\n  backdrop-filter: blur(8px);\n}\n\n.ms-badge {\n  display: inline-block;\n  background: linear-gradient(90deg, #D91E36, #E2B43B);\n  color: #fff;\n  font-size: 11px;\n  font-weight: 700;\n  letter-spacing: 1.2px;\n  padding: 4px 12px;\n  border-radius: 999px;\n  margin-bottom: 10px;\n}\n\n.ms-copy h3 {\n  margin: 0 0 10px;\n  font-size: 22px;\n  color: #E2B43B;\n}\n\n.ms-copy p {\n  margin: 0 0 10px;\n  font-size: 14px;\n  line-height: 1.65;\n  color: #dce3ef;\n}\n\n.ms-customizer {\n  margin-top: 28px;\n  background: rgba(16, 29, 56, 0.72);\n  border: 1px solid rgba(217, 30, 54, 0.55);\n  border-radius: 16px;\n  padding: 20px;\n  backdrop-filter: blur(12px);\n}\n\n.ms-customizer h4 {\n  margin: 0 0 14px;\n  font-size: 18px;\n  color: #fff;\n}\n\n.ms-form-grid {\n  display: grid;\n  grid-template-columns: repeat(2, minmax(0, 1fr));\n  gap: 14px;\n}\n\n.ms-field {\n  display: flex;\n  flex-direction: column;\n  gap: 6px;\n}\n\n.ms-field.full {\n  grid-column: 1 / -1;\n}\n\n.ms-field label {\n  font-size: 12px;\n  color: #E2B43B;\n  font-weight: 600;\n}\n\n.ms-field input,\n.ms-field select,\n.ms-field textarea {\n  background: rgba(10, 10, 13, 0.85);\n  border: 1px solid rgba(255, 255, 255, 0.18);\n  color: #fff;\n  border-radius: 10px;\n  padding: 10px 12px;\n  font-size: 13.5px;\n}\n\n.ms-actions {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 10px;\n  margin-top: 14px;\n}\n\n.ms-btn {\n  border: none;\n  border-radius: 10px;\n  padding: 10px 16px;\n  font-weight: 700;\n  cursor: pointer;\n  font-size: 13px;\n}\n\n.ms-btn-gold {\n  background: #E2B43B;\n  color: #0A0A0D;\n}\n\n.ms-btn-red {\n  background: #D91E36;\n  color: #fff;\n}\n\n.ms-btn-ghost {\n  background: rgba(255, 255, 255, 0.08);\n  color: #fff;\n  border: 1px solid rgba(255, 255, 255, 0.2);\n}\n\n.ms-output {\n  margin-top: 12px;\n  width: 100%;\n  min-height: 110px;\n  background: #060608;\n  color: #9be7b8;\n  border: 1px solid rgba(255, 255, 255, 0.15);\n  border-radius: 10px;\n  padding: 10px;\n  font-family: ui-monospace, monospace;\n  font-size: 12px;\n}\n\n@media (max-width: 820px) {\n  .ms-highlight-card,\n  .ms-form-grid {\n    grid-template-columns: 1fr;\n  }\n}",
     "customHtml": "",
     "customFontHref": "",
     "placement": "before-showcase",
@@ -1872,7 +1872,183 @@
   <link id="godModeFontLink" rel="stylesheet" href="" />
   <style id="godModeCustomCss"></style>
   <link id="adaptedFontLink" rel="stylesheet" href="" />
-  <style id="adaptedCustomCss"></style>
+  <style id="adaptedCustomCss">.ms-showcase-studio {
+  max-width: 1140px;
+  margin: 36px auto;
+  padding: 0 18px;
+  color: #f3f5fa;
+  font-family: system-ui, -apple-system, sans-serif;
+}
+
+.ms-highlight-grid {
+  display: grid;
+  gap: 24px;
+}
+
+.ms-highlight-card {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  gap: 22px;
+  background: linear-gradient(145deg, rgba(16, 29, 56, 0.92), rgba(10, 10, 13, 0.97));
+  border: 1.5px solid #E2B43B;
+  border-radius: 18px;
+  padding: 20px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+}
+
+.ms-media-box {
+  position: relative;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid rgba(226, 180, 59, 0.35);
+  background: #050507;
+  aspect-ratio: 16 / 9;
+}
+
+.ms-media-box video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.ms-thumb-chip {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  background: rgba(10, 10, 13, 0.82);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  color: #E2B43B;
+  font-size: 11px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  backdrop-filter: blur(8px);
+}
+
+.ms-badge {
+  display: inline-block;
+  background: linear-gradient(90deg, #D91E36, #E2B43B);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  margin-bottom: 10px;
+}
+
+.ms-copy h3 {
+  margin: 0 0 10px;
+  font-size: 22px;
+  color: #E2B43B;
+}
+
+.ms-copy p {
+  margin: 0 0 10px;
+  font-size: 14px;
+  line-height: 1.65;
+  color: #dce3ef;
+}
+
+.ms-customizer {
+  margin-top: 28px;
+  background: rgba(16, 29, 56, 0.72);
+  border: 1px solid rgba(217, 30, 54, 0.55);
+  border-radius: 16px;
+  padding: 20px;
+  backdrop-filter: blur(12px);
+}
+
+.ms-customizer h4 {
+  margin: 0 0 14px;
+  font-size: 18px;
+  color: #fff;
+}
+
+.ms-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.ms-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.ms-field.full {
+  grid-column: 1 / -1;
+}
+
+.ms-field label {
+  font-size: 12px;
+  color: #E2B43B;
+  font-weight: 600;
+}
+
+.ms-field input,
+.ms-field select,
+.ms-field textarea {
+  background: rgba(10, 10, 13, 0.85);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  color: #fff;
+  border-radius: 10px;
+  padding: 10px 12px;
+  font-size: 13.5px;
+}
+
+.ms-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.ms-btn {
+  border: none;
+  border-radius: 10px;
+  padding: 10px 16px;
+  font-weight: 700;
+  cursor: pointer;
+  font-size: 13px;
+}
+
+.ms-btn-gold {
+  background: #E2B43B;
+  color: #0A0A0D;
+}
+
+.ms-btn-red {
+  background: #D91E36;
+  color: #fff;
+}
+
+.ms-btn-ghost {
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.ms-output {
+  margin-top: 12px;
+  width: 100%;
+  min-height: 110px;
+  background: #060608;
+  color: #9be7b8;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 10px;
+  padding: 10px;
+  font-family: ui-monospace, monospace;
+  font-size: 12px;
+}
+
+@media (max-width: 820px) {
+  .ms-highlight-card,
+  .ms-form-grid {
+    grid-template-columns: 1fr;
+  }
+}</style>
 </head>
 <body class="antialiased selection:bg-crimson selection:text-crisp">
 
